@@ -3,6 +3,11 @@
 ## Product
 Single physical study library. Website roles: Founder/Owner (same role) and Staff. Students do not log in; no student dashboard or self-registration in the initial release. Admission is offline by Owner or authorized Staff. Every student receives a permanent unique library ID and a generated ID-card image.
 
+## Current build status
+The repository currently contains a frontend-only interactive prototype. Sample records and newly added demo rows are stored in the current browser's local storage and are not production persistence. Owner/Staff switch is a visual preview, not real authentication or access control. Do not enter real student or payment information.
+
+The requested initial access is a temporary shared-password gate before the final Owner/Staff login is built. Implement that gate on the server/edge (Cloudflare Access or a Worker-validated secret); never put the password in client-side code. The final login will later use proper Owner/Staff accounts and server-side authorization.
+
 ## Hosting
 Current target: GitHub repository as source and preview. GitHub Pages only supports static output; it cannot run a dynamic Next.js server or Route Handlers. Later target: Cloudflare with a compatible Next.js/OpenNext deployment. Database selection is deferred. Keep domain logic behind database-independent repository interfaces.
 
@@ -41,6 +46,15 @@ Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Ma
 - No staff salary, birthday reminders or student login.
 - Theme and language preference per user. Responsive mobile/tablet/desktop and reduced-motion support.
 
+## Recommended application stack
+- Next.js App Router + React + TypeScript (strict)
+- Tailwind CSS for responsive styling
+- Framer Motion for restrained premium transitions and micro-interactions
+- Lucide React icons
+- Cloudflare Workers using the supported Next.js/OpenNext deployment adapter for dynamic server functionality
+- Database remains excluded/deferred by Owner decision; use repository interfaces and domain services so a database can be connected later without rewriting the UI
+- GitHub for source control; GitHub Pages is only a static preview target, not a production host for dynamic APIs
+
 ## Technical guardrails
 - Next.js App Router, React, TypeScript strict mode, Tailwind CSS; open-source packages only.
 - Frontend demo data is illustrative only. No real records or credentials.
@@ -51,7 +65,9 @@ Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Ma
 - Database is not included until separately selected and approved.
 
 ## Build phases
-1. Frontend shell, responsive layout, navigation, theme and language.
+1. Finish frontend shell and all responsive Owner/Staff screens; keep sample data clearly marked as demo.
+2. Add the temporary server-side shared-password access gate requested for the pre-login stage.
+3. Frontend shell, responsive layout, navigation, theme and language.
 2. Detailed forms/screens for all Owner and Staff subsections.
 3. Authentication and server-side permission enforcement.
 4. Domain types, validation and database-independent repository contracts.
