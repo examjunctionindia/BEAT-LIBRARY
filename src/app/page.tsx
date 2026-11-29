@@ -17,7 +17,6 @@ const formFields:Record<string,string[]>={
 "Add Shift":["Shift Name","Start Time","End Time"],
 "Create Backup":["Backup Name","Backup Type"],
 "Add Admission":["Name","Father Name","Mother Name","Mobile","Alternate Mobile","Date of Birth","Address","Admission Date","Membership Start Date","Duration Months","Seat","Shift","Initial Payment","Payment Mode"],
-"Add Notice":["Title","Description","Start Date","End Date","Status"],
 "Suggestions":["Title","Description"],
 "Issue Reports":["Title","Description","Screenshot URL"]
 };
