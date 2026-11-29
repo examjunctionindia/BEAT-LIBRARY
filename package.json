@@ -14,7 +14,6 @@
     "react": "latest",
     "react-dom": "latest",
     "lucide-react": "latest",
-    "motion": "latest",
     "recharts": "latest",
     "date-fns": "latest",
     "react-hook-form": "latest",
@@ -22,7 +21,8 @@
     "@hookform/resolvers": "latest",
     "@tanstack/react-table": "latest",
     "clsx": "latest",
-    "tailwind-merge": "latest"
+    "tailwind-merge": "latest",
+    "framer-motion": "latest"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
