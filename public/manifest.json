@@ -1,6 +1,6 @@
 {
-  "name": "BEAT Library",
-  "short_name": "BEAT",
+  "name": "SPIDY Physical Library",
+  "short_name": "SPIDY",
   "description": "Physical library management workspace",
   "start_url": "./",
   "scope": "./",
