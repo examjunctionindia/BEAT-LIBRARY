@@ -1,0 +1,8 @@
+"use client";
+import {FormEvent,useState} from "react";
+import {BookOpen,LockKeyhole,ArrowRight,ShieldCheck} from "lucide-react";
+export default function GatePage(){
+ const [password,setPassword]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/session/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password})});const data=await r.json();if(!r.ok)throw new Error(data.error==="GATE_NOT_CONFIGURED"?"Website access password is not configured yet.": "Incorrect password. Please try again.");window.location.replace("/");}catch(e){setError(e instanceof Error?e.message:"Unable to sign in.");}finally{setBusy(false)}}
+ return <main className="gate-page"><section className="gate-card"><div className="gate-logo"><BookOpen size={27}/></div><div className="gate-brand">SPIDY <span>LIBRARY</span></div><small className="gate-kicker">PRIVATE LIBRARY WORKSPACE</small><h1>Welcome back</h1><p>Enter your library access password to continue.</p><form onSubmit={submit}><label htmlFor="gate-password">Access password</label><div className="gate-input"><LockKeyhole size={17}/><input id="gate-password" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter access password" required/></div>{error&&<div className="gate-error" role="alert">{error}</div>}<button disabled={busy||!password}>{busy?"Checking…":"Continue"}<ArrowRight size={17}/></button></form><div className="gate-secure"><ShieldCheck size={15}/> Protected library access</div></section><footer>© 2026 SPIDY Physical Library</footer></main>
+}
