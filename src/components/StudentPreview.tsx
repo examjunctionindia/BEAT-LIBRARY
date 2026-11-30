@@ -1,6 +1,8 @@
 "use client";
 import {useEffect,useState} from "react";
 import Link from "next/link";
+import {useRouter} from "next/navigation";
+import {getBrowserSupabase} from "@/lib/supabase-browser";
 import {BookOpen,Home,Library,ClipboardCheck,Wallet,UserRound,Bell,Menu,X,ChevronDown,ChevronRight,Sun,Languages,LogOut,LockKeyhole,Settings,LifeBuoy,IdCard,FileText,Armchair,ReceiptText,CalendarCheck,MessageCircle,Phone,Mail,Send,ShieldCheck,WalletCards,Megaphone} from "lucide-react";
 import {libraryApi} from "@/lib/library-api";
 type StudentData={student_id?:string;full_name?:string;account_status?:string};
@@ -24,13 +26,15 @@ const sampleNotices=[
  {title:"Membership reminder",date:"Yesterday",body:"Keep your membership active to continue using your assigned seat and shift."}
 ];
 export default function StudentPreview(){
+ const router=useRouter();
  const [drawer,setDrawer]=useState(false),[expanded,setExpanded]=useState("Account"),[page,setPage]=useState("Home"),[themeMode,setThemeMode]=useState<"System"|"Light"|"Dark">("System"),[systemDark,setSystemDark]=useState(false),[language,setLanguage]=useState("English"),[notice,setNotice]=useState(""),[noticesOpen,setNoticesOpen]=useState(false);
  const [student,setStudent]=useState<StudentData|null>(null),[membership,setMembership]=useState<MembershipData|null>(null),[assignment,setAssignment]=useState<AssignmentData|null>(null),[payments,setPayments]=useState<PaymentData[]>([]),[attendance,setAttendance]=useState<AttendanceData[]>([]),[notices,setNotices]=useState<NoticeData[]>([]),[dbLoading,setDbLoading]=useState(true),[dbError,setDbError]=useState("");
  useEffect(()=>{let active=true;(async()=>{try{const [s,m,a,p,n,at]=await Promise.all([libraryApi<StudentData>({resource:"students"}),libraryApi<MembershipData>({resource:"memberships"}),libraryApi<AssignmentData>({resource:"assignments"}),libraryApi<PaymentData>({resource:"payments"}),libraryApi<NoticeData>({resource:"notices"}),libraryApi<AttendanceData>({resource:"attendance"})]);if(!active)return;setStudent(s[0]||null);setMembership(m[0]||null);setAssignment(a[0]||null);setPayments(p);setNotices(n);setAttendance(at);}catch(e){if(active)setDbError(e instanceof Error?e.message:"Unable to load student information");}finally{if(active)setDbLoading(false)}})();return()=>{active=false}},[]);
 
  useEffect(()=>{const media=window.matchMedia("(prefers-color-scheme: dark)");const update=()=>setSystemDark(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update)},[]);
  const dark=themeMode==="Dark"||(themeMode==="System"&&systemDark);
- const openPage=(label:string)=>{setPage(label);setDrawer(false)};
+ const openPage=(label:string)=>{const route=label==="Payment History"?"Payments":label==="Attendance History"?"Attendance":label==="My Seat & Shift"?"My Library":label;setPage(route);setDrawer(false)};
+ const logout=async()=>{await getBrowserSupabase().auth.signOut();router.replace("/student/login");};
  const flash=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(""),2600)};
  return <main className={"student-app "+(dark?"student-dark":"")}>
   <div className="student-preview-banner"><ShieldCheck size={15}/> STUDENT ACCOUNT · Supabase database connected</div>
@@ -44,7 +48,7 @@ export default function StudentPreview(){
   <div className="student-layout">
    <aside className="student-sidebar"><div className="student-side-caption">STUDENT SPACE</div>{primary.map(({name,icon:Icon})=><button key={name} className={page===name?"selected":""} onClick={()=>openPage(name)}><Icon size={18}/><span>{name}</span></button>)}
     <button onClick={()=>openPage("My Profile")} className={page==="My Profile"?"selected":""}><UserRound size={18}/><span>Profile</span></button>
-    <div className="student-sidebar-bottom"><div className="student-avatar">AS</div><span><b>Sample Student</b><small>LIB001</small></span></div>
+    <div className="student-sidebar-bottom"><div className="student-avatar">{(student?.full_name||"S").slice(0,1).toUpperCase()}</div><span><b>{student?.full_name||"Student"}</b><small>{student?.student_id||"—"}</small></span></div>
    </aside>
    <section className="student-main">
     <div className="student-page-heading"><div><small>SPIDY PHYSICAL LIBRARY / STUDENT</small><h1>{page}</h1><p>Your personal library space.</p></div></div>{dbLoading&&<p className="student-muted-note">Loading your library records…</p>}{dbError&&<p className="student-muted-note" role="alert">{dbError}</p>}
@@ -55,7 +59,7 @@ export default function StudentPreview(){
        <div className="student-welcome-avatar" aria-label="Sample student profile photo"><UserRound size={34}/></div>
       </section>
       <section className="student-membership-card">
-       <div className="student-home-card-head"><div className="student-home-icon"><WalletCards size={19}/></div><div><small>MEMBERSHIP CARD</small><h3>My Membership</h3></div><span className="student-status active">Active</span></div>
+       <div className="student-home-card-head"><div className="student-home-icon"><WalletCards size={19}/></div><div><small>MEMBERSHIP CARD</small><h3>My Membership</h3></div><span className="student-status active">{membership?.status||"Not assigned"}</span></div>
        <div className="student-membership-details">
         <div><small>MEMBERSHIP STATUS</small><b>{membership?.status||student?.account_status||"Not assigned"}</b></div>
         <div><small>SEAT NUMBER</small><b>{assignment?.seat_id||"Not assigned"}</b></div>
@@ -75,21 +79,21 @@ export default function StudentPreview(){
     </div>}
     {page!=="Home"&&<article className="student-panel"><div className="student-section-title"><div><small>STUDENT ACCOUNT</small><h2>{page}</h2></div></div>
       {page==="My Profile"&&<div className="student-record-list"><p><b>Library ID</b><span>{student?.student_id||"—"}</span></p><p><b>Name</b><span>{student?.full_name||"—"}</span></p><p><b>Account status</b><span>{student?.account_status||"—"}</span></p></div>}
-      {page==="My Library"&&<div className="student-record-list"><p><b>Membership</b><span>{membership?.plan_name||"Not assigned"}</span></p><p><b>Expiry</b><span>{membership?.expiry_date||"—"}</span></p><p><b>Seat ID</b><span>{assignment?.seat_id||"Not assigned"}</span></p><p><b>Shift ID</b><span>{assignment?.shift_id||"Not assigned"}</span></p></div>}
+      {(page==="My Library"||page==="My Seat & Shift")&&<div className="student-record-list"><p><b>Membership</b><span>{membership?.plan_name||"Not assigned"}</span></p><p><b>Expiry</b><span>{membership?.expiry_date||"—"}</span></p><p><b>Seat ID</b><span>{assignment?.seat_id||"Not assigned"}</span></p><p><b>Shift ID</b><span>{assignment?.shift_id||"Not assigned"}</span></p></div>}
       {page==="Attendance"&&<div className="student-record-list">{attendance.map((x,i)=><p key={i}><b>{x.attendance_date||"—"}</b><span>{x.status||"—"}</span></p>)}{attendance.length===0&&<p>No attendance records yet.</p>}</div>}
       {page==="Payments"&&<div className="student-record-list">{payments.map((x,i)=><p key={i}><b>{x.receipt_number||x.paid_at||"Payment"}</b><span>₹{x.amount||0} · {x.payment_status||"—"}</span></p>)}{payments.length===0&&<p>No payment records yet.</p>}</div>}
       {page==="Notifications"&&<div className="student-record-list">{notices.map((x,i)=><p key={i}><b>{x.title||"Notice"}</b><span>{x.body||""}</span></p>)}{notices.length===0&&<p>No new notices.</p>}</div>}
-      {!["My Profile","My Library","Attendance","Payments","Notifications"].includes(page)&&<p className="student-muted-note">This feature is being connected to the library database. Contact the library team if you need assistance.</p>}
+      {!["My Profile","My Library","My Seat & Shift","Attendance","Payments","Notifications"].includes(page)&&<p className="student-muted-note">This feature is being connected to the library database. Contact the library team if you need assistance.</p>}
     </article>}
    </section>
   </div>
   <nav className="student-bottom-nav">{primary.map(({name,icon:Icon})=><button key={name} className={page===name?"active":""} onClick={()=>openPage(name)}><Icon size={19}/><span>{name}</span></button>)}</nav>
   {drawer&&<div className="student-menu-layer" onClick={()=>setDrawer(false)}>
    <aside className="student-menu-panel" role="dialog" aria-modal="true" aria-label="Student profile menu" onClick={e=>e.stopPropagation()}>
-    <div className="student-menu-head"><div className="student-drawer-profile"><div className="student-avatar large">AS</div><div><small>STUDENT ACCOUNT</small><h2>Sample Student</h2><span>Library ID · LIB001</span></div></div><button onClick={()=>setDrawer(false)} aria-label="Close menu"><X/></button></div>
+    <div className="student-menu-head"><div className="student-drawer-profile"><div className="student-avatar large">{(student?.full_name||"S").slice(0,1).toUpperCase()}</div><div><small>STUDENT ACCOUNT</small><h2>{student?.full_name||"Student"}</h2><span>Library ID · {student?.student_id||"—"}</span></div></div><button onClick={()=>setDrawer(false)} aria-label="Close menu"><X/></button></div>
     <div className="student-menu-items student-accordion">{groups.map(({title,icon:Icon,items})=><section className="student-menu-group" key={title}>
       <button className={"student-menu-group-trigger "+(expanded===title?"expanded":"")} onClick={()=>setExpanded(expanded===title?"":title)} aria-expanded={expanded===title}><Icon size={19}/><span>{title}</span><ChevronDown className="student-group-chevron" size={17}/></button>
-      {expanded===title&&<div className="student-menu-subitems">{items.map(({label,icon:SubIcon})=><div className="student-menu-subitem-wrap" key={label}><button onClick={()=>label==="Language"?setLanguage(language==="English"?"Hindi":"English"):label==="Logout"?flash("Preview mode: no active session to log out."):label==="Theme"?undefined:openPage(label)}><SubIcon size={16}/><span>{label}</span>{label==="Language"&&<small>{language}</small>}{label!=="Theme"&&<ChevronRight size={15}/>}</button>{label==="Theme"&&<div className="student-theme-options" role="group" aria-label="Choose theme">{(["Light","Dark","System"] as const).map(mode=><button key={mode} type="button" className={themeMode===mode?"chosen":""} aria-pressed={themeMode===mode} onClick={()=>setThemeMode(mode)}>{mode}{themeMode===mode&&<span>✓</span>}</button>)}</div>}</div>)}</div>}
+      {expanded===title&&<div className="student-menu-subitems">{items.map(({label,icon:SubIcon})=><div className="student-menu-subitem-wrap" key={label}><button onClick={()=>label==="Language"?setLanguage(language==="English"?"Hindi":"English"):label==="Logout"?void logout():label==="Theme"?undefined:openPage(label)}><SubIcon size={16}/><span>{label}</span>{label==="Language"&&<small>{language}</small>}{label!=="Theme"&&<ChevronRight size={15}/>}</button>{label==="Theme"&&<div className="student-theme-options" role="group" aria-label="Choose theme">{(["Light","Dark","System"] as const).map(mode=><button key={mode} type="button" className={themeMode===mode?"chosen":""} aria-pressed={themeMode===mode} onClick={()=>setThemeMode(mode)}>{mode}{themeMode===mode&&<span>✓</span>}</button>)}</div>}</div>)}</div>}
      </section>)}</div>
     <div className="student-menu-footer"><span>SPIDY PHYSICAL LIBRARY</span><Link href="/" onClick={()=>setDrawer(false)}>← Back to Public Website</Link></div>
    </aside>
