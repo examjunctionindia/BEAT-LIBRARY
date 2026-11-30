@@ -1,6 +1,6 @@
 "use client";
 import {useMemo,useState} from "react";
-import {Activity,ArrowDownToLine,ArrowUpRight,CalendarDays,Check,ChevronDown,ChevronRight,Clock3,Download,Filter,Plus,Search,SlidersHorizontal,MoreHorizontal,Eye,Pencil,Trash2,Users,Wallet,Armchair,ClipboardCheck,GraduationCap,Bell,ShieldCheck,FileText,CalendarCheck,AlertCircle,RefreshCw,UserPlus,Receipt,Settings,LifeBuoy,Database,HardDrive,LockKeyhole} from "lucide-react";
+import {Activity,ArrowDownToLine,ArrowUpRight,CalendarDays,Check,ChevronDown,ChevronRight,Clock3,Download,Filter,Plus,Search,SlidersHorizontal,MoreHorizontal,Eye,Pencil,Trash2,Users,Wallet,Armchair,ClipboardCheck,GraduationCap,Bell,ShieldCheck,FileText,CalendarCheck,AlertCircle,RefreshCw,UserPlus,Receipt,Settings,LifeBuoy,Database,HardDrive,LockKeyhole,ShieldCheck} from "lucide-react";
 
 type Props={moduleName:string;sectionName:string;role:"Owner"|"Staff";onNotice:(message:string)=>void;onAdd?:()=>void};
 type Config={eyebrow:string;description:string;stats:[string,string,string][];columns:string[];rows:Record<string,string>[];filters?:string[];actions?:string[];primary?:string};
