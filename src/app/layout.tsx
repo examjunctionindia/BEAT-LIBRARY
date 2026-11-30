@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-export const metadata: Metadata = { title: "BEAT Library | Library Management", description: "Modern physical library management workspace", applicationName: "BEAT Library", manifest: "/manifest.json", themeColor: "#101b2d" };
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html>; }
+import PWARegister from "@/components/PWARegister";
+export const metadata: Metadata = { title: "SPIDY Physical Library", description: "A focused physical library and management workspace.", applicationName: "SPIDY Physical Library", manifest: "/manifest.json", themeColor: "#172640" };
+export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body><PWARegister/>{children}</body></html>; }
