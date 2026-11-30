@@ -326,3 +326,27 @@ tr:hover td{background:rgba(91,111,240,.025)}
  .sw-lower-grid{gap:9px}
 }
 @media(prefers-reduced-motion:reduce){.sw-primary,.sw-row-actions button{transition:none}}
+
+/* Student admission and generated ID card */
+.admission-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px;margin:16px 0}
+.admission-form-grid>label{display:flex;flex-direction:column;gap:7px;color:var(--text);font-size:12px;font-weight:650}
+.admission-form-grid input:not([type=file]),.admission-form-grid select,.admission-form-grid textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-weight:450;outline:none}
+.admission-form-grid input:focus,.admission-form-grid select:focus,.admission-form-grid textarea:focus{border-color:#25BAD6;box-shadow:0 0 0 3px #25BAD622}
+.admission-form-grid input[type=file]{width:100%;font-size:11px;color:var(--muted)}
+.admission-form-grid small{font-size:10px;color:var(--muted);font-weight:400}
+.admission-full,.admission-subhead{grid-column:1/-1}
+.admission-subhead{padding:12px 0 4px;border-bottom:1px solid var(--line);font-size:12px;font-weight:750;color:var(--text)}
+.admission-photo-preview{width:82px;height:92px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.admission-shifts{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px;color:var(--text);font-size:11px}
+.admission-shifts>span{width:100%;font-weight:700}
+.admission-shifts label{display:flex;align-items:center;gap:5px}
+.admission-shifts input{accent-color:#25BAD6}
+.admission-success-card{margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 8px 28px #071d2210}
+.admission-success-card small{font-size:10px;letter-spacing:.08em;color:#1598b1;font-weight:800}
+.admission-success-card h2{font-size:22px;margin:7px 0}
+.admission-success-card p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.admission-id-canvas{display:block;width:min(100%,620px);height:auto;border-radius:10px;box-shadow:0 6px 20px #071d2222}
+.admission-card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.admission-card-actions button{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:12px;font-weight:650}
+.admission-card-actions button:nth-child(2){background:#087f97;border-color:#087f97;color:white}
+@media(max-width:650px){.admission-form-grid{grid-template-columns:1fr}.admission-full,.admission-subhead{grid-column:1}.admission-success-card{padding:12px}.admission-success-card h2{font-size:18px}}
