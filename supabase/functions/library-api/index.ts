@@ -69,7 +69,7 @@ Deno.serve(async (req: Request) => {
   if(studentMode && (!studentReadable.has(resource)||!(action==="list"||(resource==="tickets"&&action==="create")||(resource==="preferences"&&action==="update")))) return json({error:"Students can only access their own permitted records"},403);
   const requiredPermission=action==="list"?cfg.staffPermission:cfg.staffPermission.replace(".view",action==="create"?".add":".edit");
   if(isStaff && !isOwner && !hasPermission(app,requiredPermission)) return json({error:"Your account does not have permission for this action"},403);
-  if(resource==="staff"||resource==="settings"||resource==="plans" && !isOwner) {
+  if(resource==="staff"||resource==="settings"||(resource==="plans"&&action!=="list")) {
     if(!isOwner) return json({error:"Owner permission required"},403);
   }
   const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
