@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useState, type FormEvent} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {getBrowserSupabase} from "@/lib/supabase-browser";
@@ -13,6 +13,7 @@ type NoticeData={title?:string;body?:string;publish_at?:string};
 type AttendanceData={attendance_date?:string;status?:string;note?:string};
 type NotificationData={title?:string;body?:string;read_at?:string};
 type DocumentData={document_type?:string;original_filename?:string;content_type?:string;created_at?:string};
+type PreferencesData={theme?:string;language?:string};
 
 type Item={label:string;icon:typeof UserRound};
 const groups:{title:string;icon:typeof UserRound;items:Item[]}[]=[
@@ -31,13 +32,14 @@ export default function StudentPreview(){
  const router=useRouter();
  const [drawer,setDrawer]=useState(false),[expanded,setExpanded]=useState("Account"),[page,setPage]=useState("Home"),[themeMode,setThemeMode]=useState<"System"|"Light"|"Dark">("System"),[systemDark,setSystemDark]=useState(false),[language,setLanguage]=useState("English"),[notice,setNotice]=useState(""),[noticesOpen,setNoticesOpen]=useState(false);
  const [student,setStudent]=useState<StudentData|null>(null),[membership,setMembership]=useState<MembershipData|null>(null),[assignment,setAssignment]=useState<AssignmentData|null>(null),[payments,setPayments]=useState<PaymentData[]>([]),[attendance,setAttendance]=useState<AttendanceData[]>([]),[notifications,setNotifications]=useState<NotificationData[]>([]),[documents,setDocuments]=useState<DocumentData[]>([]),[issueTitle,setIssueTitle]=useState(""),[issueDescription,setIssueDescription]=useState(""),[issueCategory,setIssueCategory]=useState("issue"),[newPassword,setNewPassword]=useState(""),[notices,setNotices]=useState<NoticeData[]>([]),[dbLoading,setDbLoading]=useState(true),[dbError,setDbError]=useState("");
- useEffect(()=>{let active=true;(async()=>{try{const [s,m,a,p,n,at,no,docs]=await Promise.all([libraryApi<StudentData>({resource:"students"}),libraryApi<MembershipData>({resource:"memberships"}),libraryApi<AssignmentData>({resource:"assignments"}),libraryApi<PaymentData>({resource:"payments"}),libraryApi<NoticeData>({resource:"notices"}),libraryApi<AttendanceData>({resource:"attendance"}),libraryApi<NotificationData>({resource:"notifications"}),libraryApi<DocumentData>({resource:"documents"})]);if(!active)return;setStudent(s[0]||null);setMembership(m[0]||null);setAssignment(a[0]||null);setPayments(p);setNotices(n);setAttendance(at);setNotifications(no);setDocuments(docs);}catch(e){if(active)setDbError(e instanceof Error?e.message:"Unable to load student information");}finally{if(active)setDbLoading(false)}})();return()=>{active=false}},[]);
+ useEffect(()=>{let active=true;(async()=>{try{const [s,m,a,p,n,at,no,docs,prefs]=await Promise.all([libraryApi<StudentData>({resource:"students"}),libraryApi<MembershipData>({resource:"memberships"}),libraryApi<AssignmentData>({resource:"assignments"}),libraryApi<PaymentData>({resource:"payments"}),libraryApi<NoticeData>({resource:"notices"}),libraryApi<AttendanceData>({resource:"attendance"}),libraryApi<NotificationData>({resource:"notifications"}),libraryApi<DocumentData>({resource:"documents"}),libraryApi<PreferencesData>({resource:"preferences"})]);if(!active)return;setStudent(s[0]||null);setMembership(m[0]||null);setAssignment(a[0]||null);setPayments(p);setNotices(n);setAttendance(at);setNotifications(no);setDocuments(docs);if(prefs[0]?.theme)setThemeMode(prefs[0].theme[0].toUpperCase()+prefs[0].theme.slice(1) as "System"|"Light"|"Dark");if(prefs[0]?.language)setLanguage(prefs[0].language==="hi"?"Hindi":"English");setPrefsLoaded(true);}catch(e){if(active)setDbError(e instanceof Error?e.message:"Unable to load student information");}finally{if(active)setDbLoading(false)}})();return()=>{active=false}},[]);
 
+ useEffect(()=>{if(!prefsLoaded)return;libraryApi({resource:"preferences",action:"update",data:{theme:themeMode.toLowerCase(),language:language==="Hindi"?"hi":"en"}}).catch(()=>{});},[themeMode,language,prefsLoaded]);
  useEffect(()=>{const media=window.matchMedia("(prefers-color-scheme: dark)");const update=()=>setSystemDark(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update)},[]);
  const dark=themeMode==="Dark"||(themeMode==="System"&&systemDark);
  const openPage=(label:string)=>{const route=label==="Payment History"?"Payments":label==="Attendance History"?"Attendance":label==="My Seat & Shift"?"My Library":label;setPage(route);setDrawer(false)};
  const logout=async()=>{await getBrowserSupabase().auth.signOut();router.replace("/student/login");};
- const submitIssue=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();try{await libraryApi({resource:"tickets",action:"create",data:{category:issueCategory,title:issueTitle,description:issueDescription}});flash("Your issue report has been submitted.");setIssueTitle("");setIssueDescription("");}catch(e){flash(e instanceof Error?e.message:"Could not submit report.");}};
+ const submitIssue=async(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();try{await libraryApi({resource:"tickets",action:"create",data:{category:issueCategory,title:issueTitle,description:issueDescription}});flash("Your issue report has been submitted.");setIssueTitle("");setIssueDescription("");}catch(e){flash(e instanceof Error?e.message:"Could not submit report.");}};
  const changePassword=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();try{const {error}=await getBrowserSupabase().auth.updateUser({password:newPassword});if(error)throw error;setNewPassword("");flash("Password updated successfully.");}catch(e){flash(e instanceof Error?e.message:"Password could not be updated.");}};
 
  const flash=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(""),2600)};
