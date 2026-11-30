@@ -1,64 +1,124 @@
-# BEAT-LIBRARY — Product and Architecture
+# BEAT-LIBRARY — Product & System Architecture
 
-## Product
-Single physical study library. Website roles: Founder/Owner (same role) and Staff. Students do not log in; no student dashboard or self-registration in the initial release. Admission is offline by Owner or authorized Staff. Every student receives a permanent unique library ID and a generated ID-card image.
+**Status:** Planning baseline; implementation must follow the approved decisions below.  
+**Roles:** Owner, Staff, Student.  
+**Hosting target:** Cloudflare Pages/compatible Cloudflare runtime; GitHub is source control.
 
-## Hosting
-Current target: GitHub repository as source and preview. GitHub Pages only supports static output; it cannot run a dynamic Next.js server or Route Handlers. Later target: Cloudflare with a compatible Next.js/OpenNext deployment. Database selection is deferred. Keep domain logic behind database-independent repository interfaces.
+## 1. Product and single-application model
 
-## Owner / Founder
-Full access to every module, settings, staff, security, system health, maintenance, database configuration when selected, and backup/restore. Owner can create, deactivate/reactivate staff, assign granular permissions, end one/all staff sessions, and review all staff activity.
+BEAT-LIBRARY is a management and public website for one physical study library. It is one website, one domain, one frontend application, one authentication system, one backend/API layer and one database. Owner, Staff and Student are role-based workspaces inside that application—not separate websites.
 
-## Staff
-Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Manage and Resolve permissions. Staff sees own activity; Owner sees all. No salary module.
+### Routes
+- `/` — public website
+- `/login` — common login
+- `/owner` — Owner workspace
+- `/staff` — Staff workspace
+- `/student` — Student workspace
 
-## Owner and Staff sections
-- Overview: configurable dashboard cards, totals, active/inactive/expired students, today's admissions/collection/attendance, pending fees, seats, shift occupancy, quick actions, today's activity, date filters and calendar.
-- Students: admission, profile, filters, documents, ID card generator and 15-day recoverable deletion.
-- Memberships: monthly, 3/6/12/custom-month plans, start/expiry, renewals, advance multi-month payments, status and reminders.
-- Seats & Shifts: dynamic seats/shifts, fixed seat assignment by shift, multiple shifts per student, collision prevention and date-wise assignment view.
-- Attendance: manual date/shift attendance, Present/Absent, unique student/date/shift record, authorized corrections and audit log.
-- Payments: cash, UPI, bank transfer and other; full/partial/advance payments, dues, history, receipts and duplicate protection.
-- Staff Management: profiles, granular permissions, activation, sessions, activity and export history.
-- Reports: admissions, collections, attendance, membership, occupancy and date-range exports.
-- Calendar: admissions, payments, attendance and membership expiry.
-- Notifications: read/unread, important alerts and alert history.
-- Help & Reports: issue/suggestion submissions, screenshots, two-way replies and resolution.
-- Security Centre: failed login history, temporary lock after five wrong passwords, unknown-device alerts, session controls and security settings.
-- System Health: website/database/storage/backup/connection, last error, response time and performance. Check on opening; no continuous polling.
-- Backup & Restore: Owner-only, password and confirmation, create backup before restore and verify restore.
-- Settings: library profile, language/theme, user preferences, maintenance mode and future data settings.
+After authentication, the server-verified role determines the destination. An authenticated user may not select or elevate their own role. All protected pages and API operations require server-side authorization. Hiding a menu item is not security.
 
-## Confirmed rules
-- Student ID auto-generated, unique, permanent and never reused (e.g. LIB001). Multiple students may share a mobile number.
-- Student profile deletion is recoverable for 15 days. Financial/accounting records require separate retention policy and must not be purged automatically with student profile cleanup.
-- No admission fee initially; membership fee only. Keep future configuration for a one-time admission fee.
-- Membership minimum one month. Owner/Staff selects start date. Expiry uses calendar-month arithmetic; renewal preserves original start day with month-end handling.
-- 100 seats initially, dynamically configurable. Initial opening 12 hours, three 4-hour shifts; shifts configurable.
-- Same seat can be allocated across different shifts, but not to overlapping students in the same shift. Multiple shifts per student allowed. No advanced reservation.
-- Attendance is manual only: no QR, biometric, GPS or student self-check-in.
-- Payment correction/reversal preferred over deletion. Receipt includes library/student identity, receipt number, date, mode, amount, duration and pending amount.
-- No staff salary, birthday reminders or student login.
-- Theme and language preference per user. Responsive mobile/tablet/desktop and reduced-motion support.
+**Decision reconciliation:** Older text in this repository said students would not log in. That is superseded by the later confirmed product decision: Student login and a Student Panel are part of the same website. Remove references that say “no student login/dashboard” from active requirements.
 
-## Technical guardrails
-- Next.js App Router, React, TypeScript strict mode, Tailwind CSS; open-source packages only.
-- Frontend demo data is illustrative only. No real records or credentials.
-- Backend must enforce permissions on every API/server action; hiding a menu item is not security.
-- Validate inputs; use secure authentication/session handling and never store plaintext passwords.
-- Browser device recognition is approximate; do not promise exact device fingerprinting.
-- No continuous health polling. Check on demand and show last successful check.
-- Database is not included until separately selected and approved.
+## 2. Roles and access boundaries
 
-## Build phases
-1. Frontend shell, responsive layout, navigation, theme and language.
-2. Detailed forms/screens for all Owner and Staff subsections.
-3. Authentication and server-side permission enforcement.
-4. Domain types, validation and database-independent repository contracts.
-5. Database selection and persistence integration (separate approval).
-6. Receipts, reports, notifications, audit logs and operational controls.
-7. Security, backup/restore verification, accessibility, performance and end-to-end testing.
-8. Cloudflare deployment; GitHub remains source control.
+### Owner (Founder)
+Owner and Founder mean the same role. Owner has full control over library operations, staff, permissions, reports, settings, security, maintenance and backup/restore. Owner account creation/initialization must be controlled and must not be publicly self-assignable.
 
-## Version policy
-Resolve latest stable compatible package releases at install time. Exclude beta, alpha, RC, experimental and deprecated packages. Commit exact resolved versions and package-lock.json before release. The initial manifest uses the npm latest tag as a bootstrap pointer and must be pinned by a real install before production.
+### Staff
+Staff accounts are created and controlled by Owner. Staff access is granular and permission-based. Permission categories include View, Add, Edit, Delete, Assign/Manage, Export, Reply and Resolve where relevant. Staff can see their own activity; Owner can review all staff activity. No salary-management module.
+
+### Student
+Student can access only their own student-facing information and permitted self-service features. Student must never access Owner/Staff routes, records, management APIs or another student's data. Student features include their profile, membership details, seat/shift details, permitted attendance view, payment/receipt history, ID card, notifications, settings and Help & Support. Renewal requests, if enabled, follow the separately specified manual verification process; submitting proof does not itself activate or extend membership.
+
+## 3. Existing frontend—reuse, do not duplicate
+
+The current frontend is a preview and must be extended in place:
+- `src/components/ManagementPanel.tsx`: shared Owner/Staff workspace UI; reuse it rather than creating duplicate management dashboards.
+- `src/components/StudentPreview.tsx`: Student workspace preview; extend it rather than creating a second Student Panel.
+- `src/app/page.tsx`: public home page.
+- `src/app/owner/page.tsx`, `src/app/staff/page.tsx`, `src/app/student/page.tsx`: role workspace entry routes.
+- `src/app/gate/page.tsx` and `functions/api/session/*`: current shared-password gate/session prototype. This is not the final multi-user authentication system.
+- `functions/_middleware.ts`: currently protects Owner and Staff routes using the prototype gate cookie. It must be replaced/extended to validate real role-aware sessions and protect Student routes too.
+- `public/manifest.json`, `public/sw.js`, `public/icon.svg`, `src/components/PWARegister.tsx`: basic PWA foundation; validate installability and production behaviour before release.
+
+Do not recreate existing UI, routes, navigation or PWA files without first proving a gap. Sample data and demo actions must be replaced with real repository/API operations in place.
+
+## 4. Owner and Staff modules
+
+Reuse the existing management workspace and complete these modules:
+- Dashboard, configurable cards, date filters, quick actions, calendar and activity overview.
+- Student admission, student profiles, documents, ID cards, active/inactive/expired/deleted lists and 15-day recovery.
+- Membership plans, memberships, renewals, expiry and reminders.
+- Dynamic seats, shifts, seat assignments, pending assignments and date/shift availability.
+- Manual attendance by date and shift; Present/Absent; authorized corrections and audit trail.
+- Payments, dues, partial/advance payments, receipts and reversal/correction records.
+- Staff accounts, permissions, activation/deactivation, sessions and activity.
+- Reports and export history.
+- Notices, notifications and important alert history.
+- Error reports/suggestions with attachments and two-way comments.
+- System health, maintenance mode, security centre, database/backup settings and library website settings.
+
+Owner-only areas include Staff Management, Security Centre, Maintenance Mode control, Database/Backup/Restore and global settings. Staff access to operational modules is individually granted by Owner.
+
+## 5. Confirmed business rules
+
+- Student ID is system-generated, unique, permanent and never reused (e.g. LIB001). Multiple students may share a mobile number.
+- Student admission is managed by Owner or authorized Staff. Do not introduce public student self-registration unless separately approved.
+- Student profile deletion is soft deletion with a 15-day recovery window. Financial/accounting records follow a separate retention policy and are not automatically purged with the student profile.
+- No separate admission fee initially; membership fee only. Keep a future configurable one-time admission-fee option.
+- Membership plans support monthly, 3, 6, 12 and custom-month durations; minimum one month. Owner/authorized Staff selects start date. Expiry uses calendar-month arithmetic; renewals preserve the original start-day anchor with month-end handling. Advance multi-month payments are supported.
+- Initial capacity is 100 dynamic seats. Initial opening is 12 hours with three 4-hour shifts; both seat and shift counts/configuration can change.
+- Same seat may be assigned across different shifts, but not to overlapping students in the same shift/time. One student may hold multiple shifts. No advanced seat reservation.
+- Attendance is manual only: authorized Owner/Staff selects date and shift and marks assigned students Present/Absent. No QR, biometric, GPS or student self-check-in.
+- Payments support cash, UPI, bank transfer and other; full, partial and advance payments. Payment corrections use adjustment/reversal records, not direct deletion. Protect against duplicate submissions.
+- Receipt includes library/student identity, unique receipt number, date, payment mode, amount, applicable membership duration and pending amount.
+- No staff salary module and no birthday reminder feature.
+- Student attendance display is limited to the agreed student-facing view; do not expose other students' attendance or internal staff tools.
+- Theme and language preferences are per user. Responsive mobile/tablet/desktop design and reduced-motion support are required.
+
+## 6. Security and authorization requirements
+
+- Use a maintained authentication provider or securely implemented authentication service after approval of the final backend choice. Never store plaintext passwords.
+- Owner, Staff and Student identities must be distinct authenticated accounts with role claims stored/validated server-side.
+- Every protected route, API endpoint, server action and data query must enforce authentication, role, permission and record ownership.
+- Staff permission changes must take effect promptly; stale sessions/claims must not retain revoked access.
+- Validate inputs server-side; use safe database transactions and unique constraints for critical operations.
+- Login throttling/temporary lockout and alerts must be implemented server-side. Unknown-device recognition is approximate; do not promise exact fingerprinting.
+- Session revocation, secure cookies, CSRF protections where applicable, and security event logging are required.
+- Activity logs must capture actor, role, action, target record, timestamp and relevant before/after metadata without logging secrets.
+- No continuous health polling. Check on dashboard open or explicit manual request and show last successful check.
+
+## 7. Database decision and logical boundary
+
+**Database provider is not selected by this document.** Existing repository documentation deferred provider selection. Do not provision a database, add provider-specific SDKs, or migrate data until the Owner explicitly approves the provider and cost/backup implications.
+
+Keep business rules behind typed domain/service/repository interfaces so the selected database can be integrated without rewriting the UI. A provider-neutral logical data model is maintained in `docs/DATABASE-LOGICAL-DESIGN.md`.
+
+## 8. Hosting and build constraints
+
+- GitHub is the source of truth.
+- GitHub Pages is static hosting only and cannot run the required dynamic authentication/API backend.
+- Production hosting must use a Cloudflare-compatible runtime for server/API functions, or another explicitly approved compatible host.
+- Current `next.config.ts` uses static export; this must be reconciled with the chosen Cloudflare Next.js deployment approach before implementing dynamic server routes. Do not assume the current static export can run Next.js server features.
+- Keep secrets out of frontend bundles and repository files; configure them as protected environment secrets.
+- Pin compatible stable dependency versions and commit the lockfile before production. Run typecheck, lint and production build.
+
+## 9. Development phases
+
+1. Preserve current frontend; finish audit and reconcile requirements.
+2. Approve provider-neutral domain model, database provider, hosting/runtime and authentication approach.
+3. Implement common authentication and server-verified Owner/Staff/Student role routing.
+4. Implement granular authorization and secure repository/service layer.
+5. Connect existing UI modules to real student, membership, seat, shift, attendance and payment operations.
+6. Complete staff management, reports, notices, notifications, support and audit logs.
+7. Complete security centre, system health, maintenance and verified backup/restore.
+8. Validate PWA, accessibility, mobile layouts, performance and end-to-end flows.
+9. Deploy to staging, test with non-real sample data, then approve production launch.
+
+## 10. Release safety
+
+- Existing frontend preview is not production-ready and must not be used to store real student/payment data.
+- Never deploy a mock login or shared password as the final multi-user auth system.
+- Do not merge a major change directly into `main`; use a reviewable branch and pull request.
+- Back up the repository and any real database before destructive changes.
+- No production deployment until authentication, authorization, persistence, payment integrity, restore testing and route protection pass.
