@@ -2,6 +2,12 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {BookOpen,Home,Library,ClipboardCheck,Wallet,UserRound,Bell,Menu,X,ChevronDown,ChevronRight,Sun,Languages,LogOut,LockKeyhole,Settings,LifeBuoy,IdCard,FileText,Armchair,ReceiptText,CalendarCheck,MessageCircle,Phone,Mail,Send,ShieldCheck,WalletCards,Megaphone} from "lucide-react";
+import {libraryApi} from "@/lib/library-api";
+type StudentData={student_id?:string;full_name?:string;account_status?:string};
+type MembershipData={plan_name?:string;status?:string;expiry_date?:string;fee_amount?:number};
+type AssignmentData={seat_id?:string;shift_id?:string;status?:string};
+type PaymentData={amount?:number;payment_status?:string;paid_at?:string;receipt_number?:string};
+type NoticeData={title?:string;body?:string;publish_at?:string};
 
 type Item={label:string;icon:typeof UserRound};
 const groups:{title:string;icon:typeof UserRound;items:Item[]}[]=[
@@ -18,16 +24,19 @@ const sampleNotices=[
 ];
 export default function StudentPreview(){
  const [drawer,setDrawer]=useState(false),[expanded,setExpanded]=useState("Account"),[page,setPage]=useState("Home"),[themeMode,setThemeMode]=useState<"System"|"Light"|"Dark">("System"),[systemDark,setSystemDark]=useState(false),[language,setLanguage]=useState("English"),[notice,setNotice]=useState(""),[noticesOpen,setNoticesOpen]=useState(false);
+ const [student,setStudent]=useState<StudentData|null>(null),[membership,setMembership]=useState<MembershipData|null>(null),[assignment,setAssignment]=useState<AssignmentData|null>(null),[payments,setPayments]=useState<PaymentData[]>([]),[notices,setNotices]=useState<NoticeData[]>([]),[dbLoading,setDbLoading]=useState(true),[dbError,setDbError]=useState("");
+ useEffect(()=>{let active=true;(async()=>{try{const [s,m,a,p,n]=await Promise.all([libraryApi<StudentData>({resource:"students"}),libraryApi<MembershipData>({resource:"memberships"}),libraryApi<AssignmentData>({resource:"assignments"}),libraryApi<PaymentData>({resource:"payments"}),libraryApi<NoticeData>({resource:"notices"})]);if(!active)return;setStudent(s[0]||null);setMembership(m[0]||null);setAssignment(a[0]||null);setPayments(p);setNotices(n);}catch(e){if(active)setDbError(e instanceof Error?e.message:"Unable to load student information");}finally{if(active)setDbLoading(false)}})();return()=>{active=false}},[]);
+
  useEffect(()=>{const media=window.matchMedia("(prefers-color-scheme: dark)");const update=()=>setSystemDark(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update)},[]);
  const dark=themeMode==="Dark"||(themeMode==="System"&&systemDark);
  const openPage=(label:string)=>{setPage(label);setDrawer(false)};
  const flash=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(""),2600)};
  return <main className={"student-app "+(dark?"student-dark":"")}>
-  <div className="student-preview-banner"><ShieldCheck size={15}/> STUDENT WEBSITE PREVIEW · Sample data only · Login/database not connected</div>
+  <div className="student-preview-banner"><ShieldCheck size={15}/> STUDENT ACCOUNT · Supabase database connected</div>
   <header className="student-header">
    <Link href="/" className="student-brand"><span><BookOpen/></span><b>SPIDY <i>LIBRARY</i></b></Link>
    <div className="student-header-actions"><button className="student-bell" onClick={()=>openPage("Notifications")} aria-label="Notifications"><Bell/></button>
-    <button className="student-profile-trigger" onClick={()=>setDrawer(true)} aria-label="Open student profile menu"><span className="student-avatar">AS</span><span><b>Sample Student</b><small>LIB001</small></span><ChevronDown size={16}/></button>
+    <button className="student-profile-trigger" onClick={()=>setDrawer(true)} aria-label="Open student profile menu"><span className="student-avatar">AS</span><span><b>{student?.full_name||"Student"}</b><small>{student?.student_id||"—"}</small></span><ChevronDown size={16}/></button>
     <button className="student-menu-trigger" onClick={()=>setDrawer(true)} aria-label="Open menu"><Menu/></button>
    </div>
   </header>
@@ -37,30 +46,30 @@ export default function StudentPreview(){
     <div className="student-sidebar-bottom"><div className="student-avatar">AS</div><span><b>Sample Student</b><small>LIB001</small></span></div>
    </aside>
    <section className="student-main">
-    <div className="student-page-heading"><div><small>SPIDY PHYSICAL LIBRARY / STUDENT</small><h1>{page}</h1><p>Your personal library space.</p></div></div>
+    <div className="student-page-heading"><div><small>SPIDY PHYSICAL LIBRARY / STUDENT</small><h1>{page}</h1><p>Your personal library space.</p></div></div>{dbLoading&&<p className="student-muted-note">Loading your library records…</p>}{dbError&&<p className="student-muted-note" role="alert">{dbError}</p>}
     {notice&&<div className="student-toast" role="status">{notice}</div>}
     {page==="Home"&&<div className="student-home-content">
       <section className="student-welcome-card">
-       <div className="student-welcome-copy"><small>YOUR STUDENT SPACE</small><h2>Welcome back!</h2><p>Sample Student</p><span className="student-id-pill"><IdCard size={14}/> Student ID · LIB001</span></div>
+       <div className="student-welcome-copy"><small>YOUR STUDENT SPACE</small><h2>Welcome back!</h2><p>{student?.full_name||"Student"}</p><span className="student-id-pill"><IdCard size={14}/> Student ID · {student?.student_id||"—"}</span></div>
        <div className="student-welcome-avatar" aria-label="Sample student profile photo"><UserRound size={34}/></div>
       </section>
       <section className="student-membership-card">
        <div className="student-home-card-head"><div className="student-home-icon"><WalletCards size={19}/></div><div><small>MEMBERSHIP CARD</small><h3>My Membership</h3></div><span className="student-status active">Active</span></div>
        <div className="student-membership-details">
         <div><small>MEMBERSHIP STATUS</small><b>Active</b></div>
-        <div><small>SEAT NUMBER</small><b>Seat 024</b></div>
-        <div><small>SHIFT NUMBER</small><b>Shift 02</b></div>
+        <div><small>SEAT NUMBER</small><b>{assignment?.seat_id||"Not assigned"}</b></div>
+        <div><small>SHIFT NUMBER</small><b>{assignment?.shift_id||"Not assigned"}</b></div>
        </div>
       </section>
       <section className="student-payment-card">
        <div className="student-home-card-head"><div className="student-home-icon payment"><Wallet size={19}/></div><div><small>PAYMENT SUMMARY</small><h3>Payment Status</h3></div></div>
-       <div className="student-payment-status"><span className="student-payment-dot"></span><b>Paid</b><span className="student-status paid">No pending payment</span></div>
+       <div className="student-payment-status"><span className="student-payment-dot"></span><b>{payments.length?payments[0].payment_status:"No payment yet"}</b><span className="student-status paid">{payments.length?"Latest payment ₹"+payments[0].amount:"No payment record"}</span></div>
       </section>
       <section className={"student-notices-card "+(noticesOpen?"open":"")}>
        <button className="student-notices-toggle" onClick={()=>setNoticesOpen(v=>!v)} aria-expanded={noticesOpen} aria-controls="student-notices-list">
         <span className="student-home-icon notices"><Megaphone size={19}/></span><span className="student-notices-title">Notices</span><ChevronDown className="student-notices-chevron" size={19}/>
        </button>
-       {noticesOpen&&<div className="student-notices-list" id="student-notices-list">{sampleNotices.map((item,i)=><article className="student-notice-item" key={item.title}><div><b>{item.title}</b><small>{item.date}</small></div><p>{item.body}</p></article>)}</div>}
+       {noticesOpen&&<div className="student-notices-list" id="student-notices-list">{notices.map((item,i)=><article className="student-notice-item" key={item.title}><div><b>{item.title}</b><small>{item.publish_at?new Date(item.publish_at).toLocaleDateString("en-IN"):""}</small></div><p>{item.body}</p></article>)}{notices.length===0&&<p className="student-muted-note">No current notices.</p>}</div>}
       </section>
     </div>}
     {page!=="Home"&&<article className="student-panel"><div className="student-section-title"><div><small>STUDENT ACCOUNT</small><h2>{page}</h2></div></div><p className="student-muted-note">This is a frontend preview. Real student information and actions will be connected after authentication and database setup.</p></article>}
