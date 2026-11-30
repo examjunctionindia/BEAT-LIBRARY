@@ -1,4 +1,6 @@
 "use client";
+import { getBrowserSupabase } from "@/lib/supabase-browser";
+import { useRouter } from "next/navigation";
 import {useState} from "react";
 import Link from "next/link";
 import {BookOpen,Home,Library,ClipboardCheck,Wallet,UserRound,Bell,Menu,X,ChevronDown,ChevronRight,Sun,Moon,Languages,LogOut,LockKeyhole,Settings,LifeBuoy,IdCard,FileText,Armchair,ReceiptText,CalendarCheck,MessageCircle,Phone,Mail,Send,ShieldCheck} from "lucide-react";
@@ -13,11 +15,12 @@ const groups:{title:string;icon:typeof UserRound;items:Item[]}[]=[
 ];
 const primary=[{name:"Home",icon:Home},{name:"My Library",icon:Library},{name:"Attendance",icon:ClipboardCheck},{name:"Payments",icon:Wallet}];
 export default function StudentPreview(){
+ const router=useRouter();
  const [drawer,setDrawer]=useState(false),[expanded,setExpanded]=useState("Account"),[page,setPage]=useState("Home"),[dark,setDark]=useState(false),[language,setLanguage]=useState("English"),[notice,setNotice]=useState("");
  const openPage=(label:string)=>{setPage(label);setDrawer(false)};
  const flash=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(""),2600)};
  return <main className={"student-app "+(dark?"student-dark":"")}>
-  <div className="student-preview-banner"><ShieldCheck size={15}/> STUDENT WEBSITE PREVIEW · Sample data only · Login/database not connected</div>
+  <div className="student-preview-banner"><ShieldCheck size={15}/> STUDENT ACCOUNT · Dashboard information is being connected</div>
   <header className="student-header">
    <Link href="/" className="student-brand"><span><BookOpen/></span><b>SPIDY <i>LIBRARY</i></b></Link>
    <div className="student-header-actions"><button className="student-bell" onClick={()=>openPage("Notifications")} aria-label="Notifications"><Bell/></button>
@@ -46,7 +49,7 @@ export default function StudentPreview(){
     <div className="student-menu-head"><div className="student-drawer-profile"><div className="student-avatar large">AS</div><div><small>STUDENT ACCOUNT</small><h2>Sample Student</h2><span>Library ID · LIB001</span></div></div><button onClick={()=>setDrawer(false)} aria-label="Close menu"><X/></button></div>
     <div className="student-menu-items student-accordion">{groups.map(({title,icon:Icon,items})=><section className="student-menu-group" key={title}>
       <button className={"student-menu-group-trigger "+(expanded===title?"expanded":"")} onClick={()=>setExpanded(expanded===title?"":title)} aria-expanded={expanded===title}><Icon size={19}/><span>{title}</span><ChevronDown className="student-group-chevron" size={17}/></button>
-      {expanded===title&&<div className="student-menu-subitems">{items.map(({label,icon:SubIcon})=><button key={label} onClick={()=>label==="Theme"?setDark(!dark):label==="Language"?setLanguage(language==="English"?"Hindi":"English"):label==="Logout"?flash("Preview mode: no active session to log out."):openPage(label)}><SubIcon size={16}/><span>{label}</span>{label==="Theme"&&<small>{dark?"Dark":"Light"}</small>}{label==="Language"&&<small>{language}</small>}<ChevronRight size={15}/></button>)}</div>}
+      {expanded===title&&<div className="student-menu-subitems">{items.map(({label,icon:SubIcon})=><button key={label} onClick={()=>label==="Theme"?setDark(!dark):label==="Language"?setLanguage(language==="English"?"Hindi":"English"):label==="Logout"?getBrowserSupabase().auth.signOut().then(()=>router.replace("/student/login")):openPage(label)}><SubIcon size={16}/><span>{label}</span>{label==="Theme"&&<small>{dark?"Dark":"Light"}</small>}{label==="Language"&&<small>{language}</small>}<ChevronRight size={15}/></button>)}</div>}
      </section>)}</div>
     <div className="student-menu-footer"><span>SPIDY PHYSICAL LIBRARY</span><Link href="/" onClick={()=>setDrawer(false)}>← Back to Public Website</Link></div>
    </aside>

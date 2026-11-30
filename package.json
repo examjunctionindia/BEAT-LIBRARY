@@ -22,7 +22,8 @@
     "@tanstack/react-table": "latest",
     "clsx": "latest",
     "tailwind-merge": "latest",
-    "framer-motion": "latest"
+    "framer-motion": "latest",
+    "@supabase/supabase-js": "2.118.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
