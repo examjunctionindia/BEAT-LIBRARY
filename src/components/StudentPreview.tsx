@@ -28,7 +28,7 @@ export default function StudentPreview(){
  const today=new Date().toISOString().slice(0,10);
  const currentAssignments=assignments.filter(a=>(a.status==="active"||a.status==="pending")&&a.start_date<=today&&(!a.end_date||a.end_date>=today));
  const primaryAssignment=currentAssignments.find(a=>a.status==="active")??currentAssignments[0]??null;
- const studentName=student?.full_name??"Student";const studentId=student?.student_id??"—";const initials=studentName.split(/\\s+/).map(part=>part[0]).slice(0,2).join("").toUpperCase();
+ const studentName=student?.full_name??"Student";const studentId=student?.student_id??"—";const initials=studentName.split(/\s+/).map(part=>part[0]).slice(0,2).join("").toUpperCase();
  useEffect(()=>{const media=window.matchMedia("(prefers-color-scheme: dark)");const update=()=>setSystemDark(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update)},[]);
  const dark=themeMode==="Dark"||(themeMode==="System"&&systemDark);
  const openPage=(label:string)=>{setPage(label);setDrawer(false)};
