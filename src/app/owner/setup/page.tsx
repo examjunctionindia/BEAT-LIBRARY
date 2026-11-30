@@ -1,10 +1,10 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { getBrowserSupabase } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 import { BookOpen, ShieldCheck, LockKeyhole, Mail, ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
 
-const supabase = createClient("https://lrsorrpjtwzjwqclhqwm.supabase.co", "sb_publishable_HULKDfhvAkc-1lOnr1p-ag_s8HJxeOM");
+const supabase = getBrowserSupabase();
 const OWNER_EMAIL = "examjunction2@gmail.com";
 const OWNER_SETUP_URL = "https://beat-library.pages.dev/owner/setup/";
 
