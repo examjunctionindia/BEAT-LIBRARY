@@ -1,2 +1,5 @@
-import StudentPreview from "@/components/StudentPreview";
-export default function StudentPage(){return <StudentPreview/>;}
+import StudentAuthGuard from "@/components/StudentAuthGuard";
+
+export default function StudentPage() {
+  return <StudentAuthGuard />;
+}
