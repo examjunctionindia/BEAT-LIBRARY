@@ -38,12 +38,20 @@ Deno.serve(async (req: Request) => {
   const isPermittedStaff = role === "staff" && canAddStudents;
   if (!isOwner && !isPermittedStaff) return reply({ error: "Only the Owner or Staff with Add Student permission can create admissions." }, 403);
 
-  let body: { fullName?: unknown; mobile?: unknown; password?: unknown };
+  let body: { fullName?: unknown; mobile?: unknown; password?: unknown; planId?: unknown; startDate?: unknown; seatId?: unknown; shiftId?: unknown; paymentAmount?: unknown; paymentMethod?: unknown };
   try { body = await req.json(); } catch { return reply({ error: "Invalid request." }, 400); }
   const fullName = typeof body.fullName === "string" ? body.fullName.trim() : "";
   const mobile = (typeof body.mobile === "string" ? body.mobile : "").replace(/[^0-9]/g, "");
   const ten = mobile.length === 12 && mobile.startsWith("91") ? mobile.slice(2) : mobile;
   const password = typeof body.password === "string" ? body.password : "";
+  const planId = typeof body.planId === "string" && body.planId ? body.planId : null;
+  const startDate = typeof body.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.startDate) ? body.startDate : new Date().toISOString().slice(0,10);
+  const seatId = typeof body.seatId === "string" && body.seatId ? body.seatId : null;
+  const shiftId = typeof body.shiftId === "string" && body.shiftId ? body.shiftId : null;
+  const paymentAmount = Number(body.paymentAmount || 0);
+  const paymentMethod = typeof body.paymentMethod === "string" ? body.paymentMethod.toLowerCase().replace(/\s+/g, "_") : null;
+  if (!Number.isFinite(paymentAmount) || paymentAmount < 0 || paymentAmount > 10000000) return reply({ error: "Invalid initial payment amount." }, 400);
+  if (paymentAmount > 0 && !paymentMethod) return reply({ error: "Select a payment method for the initial payment." }, 400);
   if (fullName.length < 2 || fullName.length > 120 || !/^[6-9][0-9]{9}$/.test(ten) || password.length < 10 || password.length > 128) {
     return reply({ error: "Name, valid Indian mobile number, or password does not meet requirements." }, 400);
   }
@@ -55,9 +63,11 @@ Deno.serve(async (req: Request) => {
   });
   if (createError || !created.user) return reply({ error: "Student login identity could not be created. Check password policy and try again." }, 400);
 
-  const { data: records, error: recordError } = await admin.rpc("register_student_admission", {
+  const { data: records, error: recordError } = await admin.rpc("register_student_admission_full", {
     p_full_name: fullName, p_mobile_number: "+91" + ten,
     p_auth_user_id: created.user.id, p_auth_login_email: loginEmail,
+    p_plan_id: planId, p_start_date: startDate, p_seat_id: seatId, p_shift_id: shiftId,
+    p_payment_amount: paymentAmount, p_payment_method: paymentMethod,
   });
 
   if (recordError || !records?.[0]) {
@@ -67,11 +77,14 @@ Deno.serve(async (req: Request) => {
       return reply({ error: "This mobile number is already registered. One mobile number can have only one student account." }, 409);
     }
     if (message.includes("INVALID_MOBILE")) return reply({ error: "Enter a valid Indian mobile number." }, 400);
+    if (message.includes("PLAN_NOT_FOUND")) return reply({ error: "Selected membership plan is not available." }, 400);
+    if (message.includes("SEAT_ALREADY_ASSIGNED") || message.includes("SEAT_NOT_AVAILABLE") || message.includes("SHIFT_NOT_AVAILABLE")) return reply({ error: "Selected seat or shift is not available." }, 409);
+    if (message.includes("PAYMENT_REQUIRES_PLAN_AND_METHOD")) return reply({ error: "Initial payment requires a membership plan and payment method." }, 400);
     return reply({ error: "Admission could not be saved. No student account was retained." }, 409);
   }
 
   return reply({
-    studentId: records[0].student_id, fullName, mobileNumber: "+91" + ten,
+    studentId: records[0].student_id, studentUuid: records[0].student_uuid, membershipId: records[0].membership_uuid, seatAssignmentId: records[0].seat_assignment_uuid, paymentId: records[0].payment_uuid, fullName, mobileNumber: "+91" + ten,
     message: "Student account created. Give the Library ID and initial password directly to the student.",
   }, 201);
 });
