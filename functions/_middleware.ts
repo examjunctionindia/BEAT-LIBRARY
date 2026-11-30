@@ -17,9 +17,7 @@ async function validSession(token: string | undefined, secret: string): Promise<
   if (diff !== 0) return false;
   try { const payload = JSON.parse(new TextDecoder().decode(fromB64url(parts[0]))) as SessionPayload; return payload.v === 1 && Number.isFinite(payload.exp) && payload.exp > Date.now(); } catch { return false; }
 }
-function cookieValue(request: Request, name: string): string | undefined {
-  return request.headers.get("Cookie")?.split(";").map(x => x.trim()).find(x => x.startsWith(name + "="))?.slice(name.length + 1);
-}
+function cookieValue(request: Request, name: string): string | undefined { return request.headers.get("Cookie")?.split(";").map(x => x.trim()).find(x => x.startsWith(name + "="))?.slice(name.length + 1); }
 export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   const url = new URL(request.url);
   const studentPath = url.pathname === "/student" || url.pathname.startsWith("/student/");

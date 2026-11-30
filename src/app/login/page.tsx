@@ -64,6 +64,19 @@ export default function LoginPage() {
       return;
     }
 
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) { setError("Unable to establish your secure session. Please try again."); return; }
+    try {
+      const secureSession = await fetch("/api/student/session", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + sessionData.session.access_token },
+      });
+      if (!secureSession.ok) throw new Error("Session setup failed");
+    } catch {
+      await supabase.auth.signOut();
+      setError("Secure login setup failed. Please contact the library.");
+      return;
+    }
     router.replace("/student");
     router.refresh();
   }
