@@ -1,7 +1,7 @@
 # BEAT-LIBRARY — Product and Architecture
 
 ## Product
-Single physical study library. Website roles: Founder/Owner (same role) and Staff. Students do not log in; no student dashboard or self-registration in the initial release. Admission is offline by Owner or authorized Staff. Every student receives a permanent unique library ID and a generated ID-card image.
+Single physical study library. Website roles: Founder/Owner (same role), Staff and Student. Students have a login and personal dashboard; public self-registration is not available. Admission is completed offline by Owner or authorized Staff. At admission, the student is given their registered mobile number and an initial password for login. Every student receives a permanent unique library ID and a generated ID-card image.
 
 ## Hosting
 Current target: GitHub repository as source and preview. GitHub Pages only supports static output; it cannot run a dynamic Next.js server or Route Handlers. Later target: Cloudflare with a compatible Next.js/OpenNext deployment. Database selection is deferred. Keep domain logic behind database-independent repository interfaces.
@@ -38,7 +38,11 @@ Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Ma
 - Same seat can be allocated across different shifts, but not to overlapping students in the same shift. Multiple shifts per student allowed. No advanced reservation.
 - Attendance is manual only: no QR, biometric, GPS or student self-check-in.
 - Payment correction/reversal preferred over deletion. Receipt includes library/student identity, receipt number, date, mode, amount, duration and pending amount.
-- No staff salary, birthday reminders or student login.
+- No staff salary or birthday reminders.
+- Student login identifier is mobile number + password. Owner/authorized Staff issues the initial password during in-person admission; no public student registration.
+- Student authentication must use secure password hashing, rate limiting/temporary lockout, secure server-managed sessions, and server-side authorization. Never store or log plaintext passwords.
+- Student account screens include Account (My Profile, My ID Card, My Documents, Reset Password), Library Details (My Seat & Shift, Payment History, Attendance History), Preferences (Theme, Language, Settings & Preferences), Help & Support (Report an Issue, Call Library, Chat on WhatsApp, Send us an Email), and Account Action (Logout).
+- Multiple students may share a mobile number. Authentication must safely handle multiple accounts matching one mobile number; the credential-pair collision policy must be finalized as part of database/auth design before production authentication is enabled.
 - Theme and language preference per user. Responsive mobile/tablet/desktop and reduced-motion support.
 
 ## Technical guardrails
@@ -53,9 +57,9 @@ Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Ma
 ## Build phases
 1. Frontend shell, responsive layout, navigation, theme and language.
 2. Detailed forms/screens for all Owner and Staff subsections.
-3. Authentication and server-side permission enforcement.
+3. Student login UI and role-aware authentication flow (mobile number + admission-issued password); Owner and Staff authentication and server-side permission enforcement.
 4. Domain types, validation and database-independent repository contracts.
-5. Database selection and persistence integration (separate approval).
+5. Database selection and persistence integration (separate approval); production authentication must not be enabled before this step.
 6. Receipts, reports, notifications, audit logs and operational controls.
 7. Security, backup/restore verification, accessibility, performance and end-to-end testing.
 8. Cloudflare deployment; GitHub remains source control.
