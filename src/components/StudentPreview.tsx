@@ -3,15 +3,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
-import { Home, CreditCard, Bell, UserRound, Menu, X, BookOpen, ChevronDown, ArrowUpRight, LogOut, Settings, IdCard, FileText, ReceiptText, CalendarDays, ShieldCheck } from "lucide-react";
+import { Home, CreditCard, Bell, UserRound, Menu, X, BookOpen, ChevronDown, ArrowUpRight, LogOut, Settings, IdCard, FileText, ReceiptText, CalendarDays } from "lucide-react";
 
 type Tab = "Home" | "My Membership" | "Notices" | "Profile";
-export default function StudentPreview({ mobile = "" }: { mobile?: string }) {\n  const router = useRouter();
+export default function StudentPreview({ mobile = "" }: { mobile?: string }) {
+  const router = useRouter();
   const [tab,setTab]=useState<Tab>("Home");
   const [menu,setMenu]=useState(false);
   const [expanded,setExpanded]=useState<number|null>(null);
   const [profileMenu,setProfileMenu]=useState(false);
-  const [language,setLanguage]=useState("English");\n  const [signingOut,setSigningOut]=useState(false);\n  const initials = "ST";
+  const [language,setLanguage]=useState("English");
+  const [signingOut,setSigningOut]=useState(false);
+  const initials = "ST";
   const nav=[{name:"Home" as Tab,icon:Home},{name:"My Membership" as Tab,icon:CreditCard},{name:"Notices" as Tab,icon:Bell},{name:"Profile" as Tab,icon:UserRound}];
   return <main className="min-h-screen bg-[#f6f8fb] pb-24 text-[#18283e]">
     
