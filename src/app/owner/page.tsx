@@ -1,0 +1,1 @@
+import ManagementPanel from "@/components/ManagementPanel"; export default function OwnerPage(){return <ManagementPanel role="Owner"/>;}
