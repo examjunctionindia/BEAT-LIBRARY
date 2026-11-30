@@ -12,7 +12,20 @@ Full access to every module, settings, staff, security, system health, maintenan
 ## Staff
 Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Manage and Resolve permissions. Staff sees own activity; Owner sees all. No salary module.
 
-## Student login and panel\n- Student login is in scope. Student accounts are created/activated by the library after offline admission; no public self-registration. Credential method, recovery/verification flow and authentication provider remain to be selected before production authentication is built.\n- Header shows the student's profile image and name; tapping it opens the profile menu.\n- Account: My Profile, My ID Card, My Documents, Reset Password.\n- Library Details: My Seat & Shift, Payment History, Attendance History.\n- Preferences: Theme, Language, Settings & Preferences.\n- Help & Support: Report an Issue, Call Library, Chat on WhatsApp, Send us an Email.\n- Account Action: Logout.\n- Student views are read-only for library-managed records unless a specific student action is explicitly approved. Student login does not permit changing admission, seat, membership or financial records.\n\n## Owner and Staff sections
+## Student login and panel
+- Login identifier: student's mobile number + password.
+- At in-person admission, Owner or authorized Staff records the student's mobile number, creates/sets the initial password, and gives the credentials to the student. No public self-registration.
+- Store only a securely salted password hash; never store or display plaintext passwords. Credentials must be delivered privately and the student should be prompted to change the initial password after first login.
+- Multiple student records may share a mobile number; authentication must safely disambiguate accounts using the password hash and must not assume the mobile number is globally unique.
+- Password reset/recovery and verification flow, authentication provider, and session policy remain to be finalized before production authentication is built.
+- Header shows the student's profile image and name; tapping it opens the profile menu.
+- Account: My Profile, My ID Card, My Documents, Reset Password.
+- Library Details: My Seat & Shift, Payment History, Attendance History.
+- Preferences: Theme, Language, Settings & Preferences.
+- Help & Support: Report an Issue, Call Library, Chat on WhatsApp, Send us an Email.
+- Account Action: Logout.
+- Student views are read-only for library-managed records unless a specific student action is explicitly approved. Student login does not permit changing admission, seat, membership or financial records.
+- Header shows the student's profile image and name; tapping it opens the profile menu.\n- Account: My Profile, My ID Card, My Documents, Reset Password.\n- Library Details: My Seat & Shift, Payment History, Attendance History.\n- Preferences: Theme, Language, Settings & Preferences.\n- Help & Support: Report an Issue, Call Library, Chat on WhatsApp, Send us an Email.\n- Account Action: Logout.\n- Student views are read-only for library-managed records unless a specific student action is explicitly approved. Student login does not permit changing admission, seat, membership or financial records.\n\n## Owner and Staff sections
 - Overview: configurable dashboard cards, totals, active/inactive/expired students, today's admissions/collection/attendance, pending fees, seats, shift occupancy, quick actions, today's activity, date filters and calendar.
 - Students: admission, profile, filters, documents, ID card generator and 15-day recoverable deletion.
 - Memberships: monthly, 3/6/12/custom-month plans, start/expiry, renewals, advance multi-month payments, status and reminders.
