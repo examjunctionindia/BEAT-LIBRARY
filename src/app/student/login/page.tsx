@@ -13,8 +13,6 @@ export default function StudentLoginPage() {
   const router = useRouter();
   const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
-  const [studentId, setStudentId] = useState("");
-  const [needsStudentId, setNeedsStudentId] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,14 +25,9 @@ export default function StudentLoginPage() {
       const response = await fetch(`${SUPABASE_URL}/functions/v1/student-login`, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY },
-        body: JSON.stringify({ mobile, password, ...(studentId.trim() ? { studentId: studentId.trim() } : {}) }),
+        body: JSON.stringify({ mobile, password }),
       });
       const result = await response.json().catch(() => ({}));
-      if (response.status === 409 && result.needsStudentId) {
-        setNeedsStudentId(true);
-        setNotice(result.error || "Is mobile number par ek se adhik account hain. Apni Library ID enter karein.");
-        return;
-      }
       if (!response.ok || !result.access_token || !result.refresh_token) {
         setNotice(result.error || "Login nahi ho paya. Mobile number aur password check karein.");
         return;
@@ -79,11 +72,6 @@ export default function StudentLoginPage() {
                   className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400" aria-label="10-digit mobile number" />
               </span>
             </label>
-            {needsStudentId && <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-700">Library ID</span>
-              <input value={studentId} onChange={e=>setStudentId(e.target.value.toUpperCase())} required placeholder="Example: LIB001"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10" />
-            </label>}
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-700">Password</span>
               <span className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 focus-within:border-teal-600 focus-within:ring-4 focus-within:ring-teal-600/10">
