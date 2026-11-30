@@ -1,156 +1,41 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {
-  Activity, Armchair, ArrowLeft, BookOpen, CalendarDays, ChevronRight,
-  ClipboardCheck, Download, FileBarChart, LayoutDashboard, LifeBuoy, Menu,
-  Moon, Plus, Search, Settings, ShieldCheck, Sun, Users, Wallet, X, Bell,
-  UserCog, GraduationCap, PanelLeftClose, PanelLeftOpen, Languages, Sparkles
-} from "lucide-react";
-
-type Props = { role: "Owner" | "Staff" };
-type MenuItem = readonly [string, typeof LayoutDashboard];
-
-const owner: MenuItem[] = [
-  ["Overview", LayoutDashboard], ["Students", Users], ["Memberships", GraduationCap],
-  ["Seats & Shifts", Armchair], ["Attendance", ClipboardCheck], ["Payments", Wallet],
-  ["Staff Management", UserCog], ["Reports", FileBarChart], ["Calendar", CalendarDays],
-  ["Notices", Bell], ["Help & Reports", LifeBuoy], ["Security Centre", ShieldCheck],
-  ["System Health", Activity], ["Backup & Restore", Download], ["Settings", Settings]
-];
-const ownerOnly = new Set(["Staff Management", "Security Centre", "System Health", "Backup & Restore", "Settings"]);
-const subs: Record<string, string[]> = {
-  Students: ["All Students", "Add Admission", "Student Profile", "ID Card Generator", "Deleted Students"],
-  Memberships: ["Membership Plans", "Active Memberships", "Renewals", "Expiry Reminders"],
-  "Seats & Shifts": ["Seat Overview", "Shift Management", "Seat Assignment", "Date-wise Seat Map"],
-  Attendance: ["Mark Attendance", "Daily Register", "Monthly Reports", "Attendance Corrections"],
-  Payments: ["Collect Payment", "Payment History", "Pending Fees", "Receipts"],
-  "Staff Management": ["Staff Directory", "Add Staff", "Roles & Permissions", "Sessions", "Staff Activity"],
-  Reports: ["Admissions Report", "Collection Report", "Attendance Report", "Membership Report", "Seat Occupancy"],
-  Calendar: ["Admissions", "Payments", "Attendance", "Membership Expiry"],
-  Notices: ["Public Notices", "Create Notice", "Notice History"],
-  "Help & Reports": ["Issue Reports", "Suggestions", "Replies & Resolution"],
-  "Security Centre": ["Login Attempts", "Device Alerts", "Session Controls", "Security Settings"],
-  "System Health": ["Website Status", "Database Status", "Storage", "Backup Status", "Performance"],
-  "Backup & Restore": ["Create Backup", "Backup History", "Restore Point", "Restore Confirmation"],
-  Settings: ["Library Profile", "General Preferences", "Language & Theme", "Dashboard Preferences", "Maintenance Mode", "Data Settings"]
-};
-const hindi: Record<string, string> = {
-  Overview: "डैशबोर्ड", Students: "छात्र", Memberships: "सदस्यता", "Seats & Shifts": "सीट और शिफ्ट",
-  Attendance: "उपस्थिति", Payments: "भुगतान", "Staff Management": "स्टाफ प्रबंधन", Reports: "रिपोर्ट",
-  Calendar: "कैलेंडर", Notices: "सूचनाएँ", "Help & Reports": "सहायता और रिपोर्ट",
-  "Security Centre": "सुरक्षा केंद्र", "System Health": "सिस्टम स्थिति", "Backup & Restore": "बैकअप और रीस्टोर",
-  Settings: "सेटिंग्स", "Add Admission": "नया प्रवेश", "Collect Payment": "भुगतान लें",
-  "Mark Attendance": "उपस्थिति दर्ज करें", "Create Notice": "सूचना बनाएँ", "View Reports": "रिपोर्ट देखें",
-  "Manage Staff": "स्टाफ प्रबंधित करें", "Public Website": "पब्लिक वेबसाइट", "Daily operations": "दैनिक कार्य",
-  "QUICK ACTIONS": "त्वरित कार्य", "SYSTEM STATUS": "सिस्टम स्थिति"
-};
-
-export default function ManagementPanel({ role }: Props) {
-  const [active, setActive] = useState("Overview");
-  const [sub, setSub] = useState("");
-  const [dark, setDark] = useState(false);
-  const [mobile, setMobile] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
-  const [hindiMode, setHindiMode] = useState(false);
-  const [form, setForm] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [splash, setSplash] = useState(true);
-  const menu = role === "Owner" ? owner : owner.filter(([label]) => !ownerOnly.has(label));
-  const label = (value: string) => hindiMode ? (hindi[value] || value) : value;
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSplash(false), 1050);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const openSection = (value: string) => {
-    setActive(value);
-    setSub("");
-    setMobile(false);
-  };
-  const quickItems = role === "Owner"
-    ? [["Overview", LayoutDashboard], ["Students", Users], ["Attendance", ClipboardCheck], ["Payments", Wallet]] as const
-    : [["Overview", LayoutDashboard], ["Students", Users], ["Attendance", ClipboardCheck], ["Payments", Wallet]] as const;
-
-  return (
-    <main className={`mgmt selection-workspace ${dark ? "dark" : ""} ${collapsed ? "sidebar-collapsed" : ""}`}>
-      {splash && <div className="workspace-splash" aria-label="Loading SPIDY workspace">
-        <div className="splash-mark"><BookOpen size={29}/></div>
-        <b>SPIDY <span>LIBRARY</span></b>
-        <small>YOUR SPACE. YOUR FOCUS.</small>
-        <i />
-      </div>}
-      {mobile && <button className="mgmt-backdrop" aria-label="Close navigation" onClick={() => setMobile(false)} />}
-      <aside className={`mgmt-side ${mobile ? "open" : ""}`}>
-        <div className="mgmt-side-top">
-          <Link href="/" className="mgmt-brand"><span className="mgmt-brand-icon"><BookOpen/></span><span className="mgmt-brand-text">SPIDY <i>LIBRARY</i></span></Link>
-          <button className="desktop-collapse" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
-            {collapsed ? <PanelLeftOpen size={17}/> : <PanelLeftClose size={17}/>}
-          </button>
-        </div>
-        <small className="mgmt-caption">{role.toUpperCase()} WORKSPACE</small>
-        <nav aria-label="Management navigation">
-          {menu.map(([name, Icon]) => <button title={collapsed ? label(name) : undefined} className={active === name ? "chosen" : ""} key={name} onClick={() => openSection(name)}>
-            <Icon size={18}/><span>{label(name)}</span>{active === name && <i className="nav-indicator"/>}
-          </button>)}
-        </nav>
-        <Link href="/" className="back-public"><ArrowLeft size={15}/><span>{label("Public Website")}</span></Link>
-      </aside>
-
-      <section className="mgmt-main">
-        <header className="workspace-topbar">
-          <div className="workspace-breadcrumb">
-            <button className="mgmt-menu" onClick={() => setMobile(!mobile)} aria-label="Open navigation"><Menu/></button>
-            <span className="breadcrumb-root">Workspace</span><ChevronRight size={14}/><b>{label(sub || active)}</b>
-          </div>
-          <div className="mgmt-tools">
-            <label className="workspace-search"><Search size={15}/><input placeholder={hindiMode ? "खोजें..." : "Search workspace"}/></label>
-            <button aria-label="Notifications" onClick={() => setNotice(hindiMode ? "अभी कोई नई सूचना नहीं है।" : "No new notifications in this preview.")}><Bell/></button>
-            <button aria-label="Switch language" onClick={() => setHindiMode(!hindiMode)}><Languages/><span className="language-label">{hindiMode ? "EN" : "हि"}</span></button>
-            <button aria-label="Toggle theme" onClick={() => setDark(!dark)}>{dark ? <Sun/> : <Moon/>}</button>
-            <span className="role-pill">{role}</span>
-          </div>
-        </header>
-
-        <div className="mgmt-content">
-          <div className="mgmt-title">
-            <div><small>SPIDY PHYSICAL LIBRARY / {role.toUpperCase()}</small><h1>{active === "Overview" ? (hindiMode ? role === "Owner" ? "ओनर डैशबोर्ड" : "स्टाफ डैशबोर्ड" : role + " Dashboard") : label(sub || active)}</h1><p>{hindiMode ? "लाइब्रेरी के सभी कार्य एक ही जगह से प्रबंधित करें।" : "Manage library operations from one organised workspace."}</p></div>
-            {active !== "Overview" && <button className="mgmt-primary" onClick={() => setForm(true)}><Plus size={15}/>{hindiMode ? "जोड़ें / बनाएँ" : "Add / Create"}</button>}
-          </div>
-          {notice && <div className="mgmt-notice" role="status">{notice}<button onClick={() => setNotice("")}><X size={14}/></button></div>}
-          <div className="mgmt-warning"><ShieldCheck size={18}/><span><b>{hindiMode ? "केवल फ्रंटएंड प्रीव्यू।" : "Frontend preview only."}</b> {hindiMode ? "लॉगिन, अनुमतियाँ और डेटाबेस अभी जुड़े नहीं हैं। वास्तविक छात्र या भुगतान जानकारी दर्ज न करें।" : "Authentication, permissions, database and persistent records are not connected. Do not enter real student or payment information."}</span></div>
-
-          {active === "Overview" ? <>
-            <div className="mgmt-welcome-strip"><div><span className="welcome-icon"><Sparkles size={17}/></span><div><b>{hindiMode ? "नमस्ते! आपका कार्यक्षेत्र तैयार है।" : "Welcome to your workspace"}</b><small>{hindiMode ? "आज के लाइब्रेरी कार्य यहाँ से शुरू करें।" : "A clear view of your library operations, all in one place."}</small></div></div><span className="welcome-date">{new Date().toLocaleDateString(hindiMode ? "hi-IN" : "en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</span></div>
-            <div className="mgmt-stats">{(role === "Owner" ? ["Total Students", "Active Students", "Expired Memberships", "Today's Attendance", "Today's Collection", "Pending Fees", "Available Seats", "Shift Occupancy"] : ["Assigned Students", "Today's Attendance", "Today's Collection", "Pending Follow-ups"]).map((x, i) => {
-              const icons = [Users, GraduationCap, CalendarDays, ClipboardCheck, Wallet, Activity, Armchair, FileBarChart];
-              const StatIcon = icons[i];
-              return <article className="workspace-stat" key={x}><div className="stat-label"><small>{hindiMode ? ({"Total Students":"कुल छात्र","Active Students":"सक्रिय छात्र","Expired Memberships":"समाप्त सदस्यता","Today's Attendance":"आज की उपस्थिति","Today's Collection":"आज का संग्रह","Pending Fees":"बकाया शुल्क","Available Seats":"उपलब्ध सीटें","Shift Occupancy":"शिफ्ट उपयोग"} as Record<string,string>)[x] || x : x}</small><i><StatIcon size={17}/></i></div><b>—</b><span>{hindiMode ? "डेटाबेस जुड़ना बाकी" : "Connect database to view live data"}</span></article>;
-            })}</div>
-            <div className="mgmt-grid">
-              <article className="workspace-actions-card"><div className="workspace-card-heading"><div><small>{label("QUICK ACTIONS")}</small><h2>{label("Daily operations")}</h2></div><span>{hindiMode ? "शॉर्टकट" : "SHORTCUTS"}</span></div><div className="mgmt-actions">{["Add Admission", "Collect Payment", "Mark Attendance", "Create Notice", "View Reports", ...(role === "Owner" ? ["Manage Staff", "Security Centre", "Backup & Restore"] : [])].map(x => <button key={x} onClick={() => { const target = x === "Add Admission" ? "Students" : x === "Collect Payment" ? "Payments" : x === "Mark Attendance" ? "Attendance" : x === "Create Notice" ? "Notices" : x === "Manage Staff" ? "Staff Management" : x; setActive(target); setSub(x); }}><Plus size={14}/>{label(x)}<ChevronRight size={14}/></button>)}</div></article>
-              <article className="workspace-health-card"><div className="workspace-card-heading"><div><small>{label("SYSTEM STATUS")}</small><h2>{hindiMode ? "सेवा स्थिति" : "Services overview"}</h2></div><span className="preview-status">PREVIEW</span></div>{["Public website · Live deployment", "Database · Not connected", "Authentication · Preview gate only", "Backups · Not configured"].map((x, i) => <p className="mgmt-status" key={x}><i className={i === 0 ? "status-dot ok" : "status-dot pending"}/>{x}<ChevronRight size={13}/></p>)}</article>
-            </div>
-          </> : <article className="mgmt-card workspace-module">
-            <div className="mgmt-tabs">{(subs[active] || ["Overview", "Records", "Settings"]).map(x => <button className={sub === x ? "on" : ""} key={x} onClick={() => setSub(x)}>{label(x)}</button>)}</div>
-            <div className="module-heading"><div><small>{role.toUpperCase()} / {active.toUpperCase()}</small><h2>{label(sub || active)}</h2></div><span className="preview-status">DESIGN PREVIEW</span></div>
-            <p>{hindiMode ? "यह मॉड्यूल का डिज़ाइन प्रीव्यू है। वास्तविक रिकॉर्ड और सेव करने की सुविधा डेटाबेस कनेक्शन के बाद बनेगी।" : "A structured preview of this module. Real records, validation and save actions will be implemented after database integration."}</p>
-            {sub && <div className="mgmt-empty"><span className="empty-icon"><BookOpen size={24}/></span><b>{label(sub)}</b><span>{hindiMode ? "फॉर्म और रिकॉर्ड टेबल अगले इम्प्लीमेंटेशन चरण में जोड़े जाएँगे।" : "Professional forms, filters and record tables will be added in the module implementation phase."}</span><button className="mgmt-primary" onClick={() => setForm(true)}><Plus size={14}/>{hindiMode ? "फॉर्म प्रीव्यू" : "Preview form"}</button></div>}
-          </article>}
-          <footer><span>SPIDY Physical Library · {role} Workspace</span><Link href="/">Open Public Website ↗</Link></footer>
-        </div>
-      </section>
-
-      <nav className="workspace-bottom-nav" aria-label="Quick navigation">
-        {quickItems.map(([name, Icon]) => <button key={name} className={active === name ? "active" : ""} onClick={() => openSection(name)}><Icon size={18}/><span>{label(name)}</span></button>)}
-      </nav>
-
-      {form && <div className="mgmt-overlay" role="dialog" aria-modal="true"><form onSubmit={e => { e.preventDefault(); setForm(false); setNotice(hindiMode ? "प्रीव्यू मोड: कोई रिकॉर्ड सेव नहीं हुआ।" : "Preview interaction only — no record was saved."); }}>
-        <button type="button" className="mgmt-close" onClick={() => setForm(false)} aria-label="Close"><X/></button><small>DESIGN PREVIEW</small><h2>{label(sub || active)}</h2><p>{hindiMode ? "यह केवल फॉर्म का प्रीव्यू है। डेटाबेस अभी जुड़ा नहीं है।" : "This form is illustrative only. Database is not connected."}</p>
-        <label>{hindiMode ? "नाम / शीर्षक" : "Name / Title"}<input required placeholder={hindiMode ? "उदाहरण दर्ज करें" : "Enter sample value"}/></label><label>{hindiMode ? "विवरण" : "Notes"}<input placeholder={hindiMode ? "वैकल्पिक जानकारी" : "Optional details"}/></label><button className="mgmt-primary">{hindiMode ? "प्रीव्यू सेव करें" : "Save preview"}</button>
-      </form></div>}
-    </main>
-  );
+import {Activity,Armchair,ArrowLeft,BookOpen,CalendarDays,ChevronRight,ClipboardCheck,Download,FileBarChart,LayoutDashboard,LifeBuoy,Menu,Moon,Plus,Search,Settings,ShieldCheck,Sun,Users,Wallet,X,Bell,UserCog,GraduationCap,PanelLeftClose,PanelLeftOpen,Languages,Sparkles,Pencil,Trash2,Eye,Filter,CheckCircle2,Clock3} from "lucide-react";
+type Props={role:"Owner"|"Staff"}; type Row={id:number;[k:string]:string|number}; type Field={name:string;label:string;type?:"text"|"number"|"date"|"select";options?:string[];required?:boolean};
+const owner=[["Overview",LayoutDashboard],["Students",Users],["Memberships",GraduationCap],["Seats & Shifts",Armchair],["Attendance",ClipboardCheck],["Payments",Wallet],["Staff Management",UserCog],["Reports",FileBarChart],["Calendar",CalendarDays],["Notices",Bell],["Help & Reports",LifeBuoy],["Security Centre",ShieldCheck],["System Health",Activity],["Backup & Restore",Download],["Settings",Settings]] as const;
+const restricted=new Set(["Staff Management","Security Centre","System Health","Backup & Restore","Settings"]);
+const tabs:Record<string,string[]>={Students:["All Students","Add Admission","Student Profile","ID Card Generator","Deleted Students"],Memberships:["Membership Plans","Active Memberships","Renewals","Expiry Reminders"],"Seats & Shifts":["Seat Overview","Shift Management","Seat Assignment","Date-wise Seat Map"],Attendance:["Mark Attendance","Daily Register","Monthly Reports","Attendance Corrections"],Payments:["Collect Payment","Payment History","Pending Fees","Receipts"],"Staff Management":["Staff Directory","Add Staff","Roles & Permissions","Sessions","Staff Activity"],Reports:["Admissions Report","Collection Report","Attendance Report","Membership Report","Seat Occupancy"],Calendar:["Admissions","Payments","Attendance","Membership Expiry"],Notices:["Public Notices","Create Notice","Notice History"],"Help & Reports":["Issue Reports","Suggestions","Replies & Resolution"],"Security Centre":["Login Attempts","Device Alerts","Session Controls","Security Settings"],"System Health":["Website Status","Database Status","Storage","Backup Status","Performance"],"Backup & Restore":["Create Backup","Backup History","Restore Point","Restore Confirmation"],Settings:["Library Profile","General Preferences","Language & Theme","Dashboard Preferences","Maintenance Mode","Data Settings"]};
+const fields:Record<string,Field[]>={Students:[{name:"name",label:"Student name",required:true},{name:"mobile",label:"Mobile number",required:true},{name:"seat",label:"Seat number"},{name:"shift",label:"Shift",type:"select",options:["Morning","Afternoon","Evening"]},{name:"status",label:"Status",type:"select",options:["Active","Inactive","Pending"]}],Memberships:[{name:"student",label:"Student ID / Name",required:true},{name:"plan",label:"Plan",type:"select",options:["Monthly","3 Months","6 Months","12 Months","Custom"]},{name:"start",label:"Start date",type:"date"},{name:"expiry",label:"Expiry date",type:"date"},{name:"status",label:"Status",type:"select",options:["Active","Expired","Pending"]}],"Seats & Shifts":[{name:"seat",label:"Seat number",required:true},{name:"shift",label:"Shift",type:"select",options:["Morning","Afternoon","Evening"]},{name:"student",label:"Student"},{name:"status",label:"Status",type:"select",options:["Assigned","Available","Pending"]}],Attendance:[{name:"student",label:"Student",required:true},{name:"date",label:"Date",type:"date"},{name:"shift",label:"Shift",type:"select",options:["Morning","Afternoon","Evening"]},{name:"status",label:"Attendance",type:"select",options:["Present","Absent"]}],Payments:[{name:"student",label:"Student",required:true},{name:"amount",label:"Amount (₹)",type:"number",required:true},{name:"method",label:"Method",type:"select",options:["Cash","UPI","Bank transfer","Other"]},{name:"date",label:"Date",type:"date"},{name:"status",label:"Status",type:"select",options:["Paid","Partial","Pending"]}],"Staff Management":[{name:"name",label:"Staff name",required:true},{name:"mobile",label:"Mobile number"},{name:"role",label:"Role",type:"select",options:["Manager","Reception","Attendance operator"]},{name:"status",label:"Status",type:"select",options:["Active","Inactive"]}],Notices:[{name:"title",label:"Notice title",required:true},{name:"audience",label:"Audience",type:"select",options:["All visitors","Students","Staff"]},{name:"date",label:"Publish date",type:"date"},{name:"status",label:"Status",type:"select",options:["Published","Draft"]}],"Help & Reports":[{name:"title",label:"Issue / suggestion",required:true},{name:"category",label:"Category",type:"select",options:["Issue","Suggestion","Other"]},{name:"status",label:"Status",type:"select",options:["Open","In progress","Resolved"]}]};
+const cols:Record<string,string[]>={Students:["name","mobile","seat","shift","status"],Memberships:["student","plan","start","expiry","status"],"Seats & Shifts":["seat","shift","student","status"],Attendance:["student","date","shift","status"],Payments:["student","amount","method","date","status"],"Staff Management":["name","mobile","role","status"],Notices:["title","audience","date","status"],"Help & Reports":["title","category","status"]};
+const samples:Record<string,Row[]>={Students:[{id:1,name:"Sample Student A",mobile:"98XXXXXX10",seat:"S-01",shift:"Morning",status:"Active"},{id:2,name:"Sample Student B",mobile:"98XXXXXX20",seat:"S-02",shift:"Evening",status:"Pending"}],Memberships:[{id:1,student:"LIB001 · Sample A",plan:"Monthly",start:"2026-11-01",expiry:"2026-11-30",status:"Active"}],"Seats & Shifts":[{id:1,seat:"S-01",shift:"Morning",student:"LIB001 · Sample A",status:"Assigned"},{id:2,seat:"S-02",shift:"Evening",student:"Available",status:"Available"}],Attendance:[{id:1,student:"LIB001 · Sample A",date:"2026-11-30",shift:"Morning",status:"Present"},{id:2,student:"LIB002 · Sample B",date:"2026-11-30",shift:"Evening",status:"Absent"}],Payments:[{id:1,student:"LIB001 · Sample A",amount:"800",method:"UPI",date:"2026-11-30",status:"Paid"}],"Staff Management":[{id:1,name:"Sample Staff",mobile:"98XXXXXX30",role:"Reception",status:"Active"}],Notices:[{id:1,title:"Library timings update",audience:"All visitors",date:"2026-11-30",status:"Published"}]};
+const nice=(s:string)=>s.replace(/([A-Z])/g," $1").replace(/^./,x=>x.toUpperCase());
+export default function ManagementPanel({role}:Props){
+const [active,A]=useState("Overview"),[sub,S]=useState(""),[dark,D]=useState(false),[mobile,M]=useState(false),[collapsed,C]=useState(false),[hindi,H]=useState(false),[notice,N]=useState(""),[splash,SP]=useState(true),[query,Q]=useState(""),[filter,F]=useState("All"),[dialog,G]=useState(false),[editing,E]=useState<Row|null>(null),[form,V]=useState<Record<string,string>>({}),[rows,R]=useState(samples),[detail,DT]=useState<Row|null>(null);
+const menu=owner.filter(([n])=>role==="Owner"||!restricted.has(n));const label=(v:string)=>hindi?({"Overview":"डैशबोर्ड","Students":"छात्र","Memberships":"सदस्यता","Seats & Shifts":"सीट और शिफ्ट","Attendance":"उपस्थिति","Payments":"भुगतान","Staff Management":"स्टाफ प्रबंधन","Reports":"रिपोर्ट","Calendar":"कैलेंडर","Notices":"सूचनाएँ","Help & Reports":"सहायता","Security Centre":"सुरक्षा केंद्र","System Health":"सिस्टम स्थिति","Backup & Restore":"बैकअप और रीस्टोर","Settings":"सेटिंग्स"}[v]||v):v;
+const key=["Students","Memberships","Seats & Shifts","Attendance","Payments","Staff Management","Notices","Help & Reports"].includes(active)?active:"";const fs=fields[key]||[];const data=rows[key]||[];const visible=useMemo(()=>data.filter(r=>JSON.stringify(r).toLowerCase().includes(query.toLowerCase())&&(filter==="All"||String(r.status||"")===filter)),[data,query,filter]);
+useEffect(()=>{const t=setTimeout(()=>SP(false),850);return()=>clearTimeout(t)},[]);
+const open=(v:string)=>{A(v);S("");Q("");F("All");M(false);DT(null)};
+const begin=(r:Row|null=null)=>{E(r);const f:Record<string,string>={};fs.forEach(x=>f[x.name]=r?String(r[x.name]??""):"");V(f);G(true)};
+const save=(e:React.FormEvent)=>{e.preventDefault();const row={...form,id:editing?.id||Date.now()} as Row;R(old=>({...old,[key]:editing?(old[key]||[]).map(x=>x.id===editing.id?row:x):[row,...(old[key]||[])]}));G(false);N("Preview row updated in this page session only. No database record was saved.");};
+const remove=(r:Row)=>{if(confirm("Remove this sample preview row?"))R(old=>({...old,[key]:(old[key]||[]).filter(x=>x.id!==r.id)}))};
+const quick=role==="Owner"?["Add Admission","Collect Payment","Mark Attendance","Create Notice","Manage Staff","Backup & Restore"]:["Add Admission","Mark Attendance","Collect Payment","Daily Register"];
+const target=(v:string)=>v==="Add Admission"?"Students":v==="Collect Payment"?"Payments":v==="Mark Attendance"||v==="Daily Register"?"Attendance":v==="Create Notice"?"Notices":v==="Manage Staff"?"Staff Management":v;
+return <main className={`mgmt selection-workspace ${dark?"dark":""} ${collapsed?"sidebar-collapsed":""}`}>{splash&&<div className="workspace-splash"><div className="splash-mark"><BookOpen size={29}/></div><b>SPIDY <span>LIBRARY</span></b><small>YOUR SPACE. YOUR FOCUS.</small><i/></div>}
+{mobile&&<button className="mgmt-backdrop" onClick={()=>M(false)} aria-label="Close menu"/>}
+<aside className={`mgmt-side ${mobile?"open":""}`}><div className="mgmt-side-top"><Link href="/" className="mgmt-brand"><span className="mgmt-brand-icon"><BookOpen/></span><span className="mgmt-brand-text">SPIDY <i>LIBRARY</i></span></Link><button className="desktop-collapse" onClick={()=>C(!collapsed)} aria-label="Toggle sidebar">{collapsed?<PanelLeftOpen size={17}/>:<PanelLeftClose size={17}/>}</button></div><small className="mgmt-caption">{role.toUpperCase()} WORKSPACE</small><nav>{menu.map(([n,I])=><button key={n} title={collapsed?n:undefined} className={active===n?"chosen":""} onClick={()=>open(n)}><I size={18}/><span>{label(n)}</span></button>)}</nav><Link href="/" className="back-public"><ArrowLeft size={15}/><span>Public Website</span></Link></aside>
+<section className="mgmt-main"><header className="workspace-topbar"><div className="workspace-breadcrumb"><button className="mgmt-menu" onClick={()=>M(!mobile)} aria-label="Open menu"><Menu/></button><span className="breadcrumb-root">Workspace</span><ChevronRight size={14}/><b>{label(sub||active)}</b></div><div className="mgmt-tools"><label className="workspace-search"><Search size={15}/><input value={query} onChange={e=>Q(e.target.value)} placeholder="Search records"/></label><button aria-label="Notifications" onClick={()=>N("No new notifications in this preview.")}><Bell/></button><button aria-label="Language" onClick={()=>H(!hindi)}><Languages/><span className="language-label">{hindi?"EN":"हि"}</span></button><button aria-label="Theme" onClick={()=>D(!dark)}>{dark?<Sun/>:<Moon/>}</button><span className="role-pill">{role}</span></div></header>
+<div className="mgmt-content"><div className="mgmt-title"><div><small>SPIDY PHYSICAL LIBRARY / {role.toUpperCase()}</small><h1>{active==="Overview"?(hindi?(role==="Owner"?"ओनर डैशबोर्ड":"स्टाफ डैशबोर्ड"):role+" Dashboard"):label(sub||active)}</h1><p>{active==="Overview"?"Your library operations, organised in one workspace.":"Manage "+active.toLowerCase()+" and related records."}</p></div>{fs.length>0&&<button className="mgmt-primary" onClick={()=>begin()}><Plus size={15}/>Add New</button>}</div>
+<div className="mgmt-warning"><ShieldCheck size={18}/><span><b>Frontend preview only.</b> The sample rows and edits are temporary page state. Login, real permission enforcement and database storage are not connected. Do not enter real student or payment information.</span></div>
+{notice&&<div className="mgmt-notice" role="status">{notice}<button onClick={()=>N("")}><X size={14}/></button></div>}
+{active==="Overview"?<><div className="mgmt-welcome-strip"><div><span className="welcome-icon"><Sparkles size={17}/></span><div><b>Welcome to your {role.toLowerCase()} workspace</b><small>{role==="Owner"?"Library overview and management controls.":"Your assigned daily tasks and student operations."}</small></div></div><span className="welcome-date">{new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</span></div>
+<div className="mgmt-stats">{(role==="Owner"?["Total Students","Active Students","Expired Memberships","Today's Attendance","Today's Collection","Pending Fees","Available Seats","Shift Occupancy"]:["Assigned Students","Today's Attendance","Today's Collection","Pending Follow-ups"]).map((x,i)=>{const I=[Users,GraduationCap,CalendarDays,ClipboardCheck,Wallet,Activity,Armchair,FileBarChart][i];return <article className="workspace-stat" key={x}><div className="stat-label"><small>{x}</small><i><I size={17}/></i></div><b>—</b><span>Live data after database integration</span></article>})}</div>
+<div className="mgmt-grid"><article><div className="workspace-card-heading"><div><small>QUICK ACTIONS</small><h2>Daily operations</h2></div><span>SHORTCUTS</span></div><div className="mgmt-actions">{quick.map(x=><button key={x} onClick={()=>{open(target(x));S(x)}}><Plus size={14}/>{x}<ChevronRight size={14}/></button>)}</div></article><article><div className="workspace-card-heading"><div><small>WORKSPACE STATUS</small><h2>System overview</h2></div><span className="preview-status">PREVIEW</span></div>{["Website · Deployed","Database · Not connected","Authentication · Preview gate","Backups · Not configured"].map((x,i)=><p className="mgmt-status" key={x}><i className={i===0?"status-dot ok":"status-dot pending"}/>{x}</p>)}</article></div></>:<article className="mgmt-card workspace-module">
+<div className="mgmt-tabs">{(tabs[active]||["Overview","Records","Settings"]).map(t=><button key={t} className={(sub||tabs[active]?.[0])===t?"on":""} onClick={()=>S(t)}>{t}</button>)}</div><div className="module-heading"><div><small>{role.toUpperCase()} / {active.toUpperCase()}</small><h2>{sub||tabs[active]?.[0]||active}</h2></div><span className="preview-status">FRONTEND MODULE</span></div>
+{fs.length>0?<><div className="module-toolbar"><label><Search size={15}/><input value={query} onChange={e=>Q(e.target.value)} placeholder="Search this list"/></label><label><Filter size={14}/><select value={filter} onChange={e=>F(e.target.value)}><option>All</option>{["Active","Inactive","Pending","Expired","Present","Absent","Paid","Partial","Published","Draft","Open","Resolved","Available","Assigned"].map(x=><option key={x}>{x}</option>)}</select></label><span>{visible.length} records</span><button className="mgmt-primary" onClick={()=>begin()}><Plus size={14}/>Add record</button></div><div className="module-table-wrap"><table className="module-table"><thead><tr>{(cols[key]||[]).map(c=><th key={c}>{nice(c)}</th>)}<th>Actions</th></tr></thead><tbody>{visible.map(r=><tr key={r.id}>{(cols[key]||[]).map(c=><td key={c}>{c==="status"?<span className={`record-status ${String(r[c]).toLowerCase()}`}>{r[c]}</span>:String(r[c]??"—")}</td>)}<td><div className="row-actions"><button title="View" onClick={()=>DT(r)}><Eye size={15}/></button><button title="Edit" onClick={()=>begin(r)}><Pencil size={15}/></button><button title="Remove sample" onClick={()=>remove(r)}><Trash2 size={15}/></button></div></td></tr>)}</tbody></table>{!visible.length&&<div className="table-empty"><BookOpen size={24}/><b>No matching records</b><span>Change search/filter or add a sample record.</span></div>}</div></>:<div className="module-detail-grid">{(tabs[active]||[]).map((t,i)=><button className="detail-tile" key={t} onClick={()=>S(t)}><span className="detail-tile-icon">{i%2?<Clock3 size={19}/>:<CheckCircle2 size={19}/>}</span><b>{t}</b><small>Open module workspace</small><ChevronRight size={15}/></button>)}</div>}
+{detail&&<div className="record-detail"><button className="detail-close" onClick={()=>DT(null)}><X size={16}/></button><b>Record details · #{detail.id}</b>{Object.entries(detail).filter(([k])=>k!=="id").map(([k,v])=><p key={k}><span>{nice(k)}</span><strong>{v}</strong></p>)}</div>}
+</article>}
+<footer><span>SPIDY Physical Library · {role} Workspace</span><Link href="/">Open Public Website ↗</Link></footer></div></section>
+<nav className="workspace-bottom-nav">{["Overview","Students","Attendance","Payments"].filter(x=>menu.some(([n])=>n===x)).map(x=>{const I=owner.find(([n])=>n===x)?.[1]||LayoutDashboard;return <button key={x} className={active===x?"active":""} onClick={()=>open(x)}><I size={18}/><span>{label(x)}</span></button>})}</nav>
+{dialog&&<div className="mgmt-overlay" role="dialog" aria-modal="true"><form onSubmit={save}><button type="button" className="mgmt-close" onClick={()=>G(false)} aria-label="Close"><X/></button><small>PREVIEW FORM</small><h2>{editing?"Edit":"Add"} {active}</h2><p>Sample-only form. Do not enter real personal or payment details.</p>{fs.map(f=><label key={f.name}>{f.label}{f.type==="select"?<select required={f.required} value={form[f.name]||""} onChange={e=>V(v=>({...v,[f.name]:e.target.value}))}><option value="">Select...</option>{f.options?.map(o=><option key={o}>{o}</option>)}</select>:<input required={f.required} type={f.type||"text"} value={form[f.name]||""} onChange={e=>V(v=>({...v,[f.name]:e.target.value}))}/>}</label>)}<button className="mgmt-primary">{editing?"Update preview":"Add preview record"}</button></form></div>}</main>;
 }
