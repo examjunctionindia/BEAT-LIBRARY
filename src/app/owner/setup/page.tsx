@@ -1,10 +1,9 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { getBrowserSupabase } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 import { BookOpen, ShieldCheck, LockKeyhole, Mail, ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
 
-const supabase = createClient("https://lrsorrpjtwzjwqclhqwm.supabase.co", "sb_publishable_HULKDfhvAkc-1lOnr1p-ag_s8HJxeOM");
 const OWNER_EMAIL = "examjunction2@gmail.com";
 const OWNER_SETUP_URL = "https://beat-library.pages.dev/owner/setup/";
 
@@ -19,7 +18,7 @@ export default function OwnerSetupPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+    const { data: { subscription } } = getBrowserSupabase().auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") {
         setRecoveryMode(true);
         setPassword("");
@@ -32,10 +31,10 @@ export default function OwnerSetupPage() {
   }, []);
 
   async function activateOwner() {
-    const { data: result, error: invokeError } = await supabase.functions.invoke("bootstrap-owner");
+    const { data: result, error: invokeError } = await getBrowserSupabase().functions.invoke("bootstrap-owner");
     if (invokeError) throw new Error(invokeError.message || "Owner activation failed.");
     if (!result?.success || result?.role !== "owner") throw new Error("The server did not confirm Owner activation.");
-    await supabase.auth.refreshSession();
+    await getBrowserSupabase().auth.refreshSession();
     setMessage("Owner role verified. Opening management workspace…");
     window.setTimeout(() => router.replace("/owner"), 900);
   }
@@ -47,13 +46,13 @@ export default function OwnerSetupPage() {
       if (recoveryMode) {
         if (password.length < 10) throw new Error("Please use a password with at least 10 characters.");
         if (password !== confirmPassword) throw new Error("New password and confirmation do not match.");
-        const { data, error: updateError } = await supabase.auth.updateUser({ password });
+        const { data, error: updateError } = await getBrowserSupabase().auth.updateUser({ password });
         if (updateError || !data.user) throw new Error(updateError?.message || "Password could not be updated. Request a fresh recovery email.");
         if (data.user.email?.toLowerCase() !== OWNER_EMAIL || !data.user.email_confirmed_at) throw new Error("Verified Owner email is required.");
         setMessage("Password updated. Verifying Owner access…");
         await activateOwner();
       } else {
-        const { data, error: loginError } = await supabase.auth.signInWithPassword({ email: OWNER_EMAIL, password });
+        const { data, error: loginError } = await getBrowserSupabase().auth.signInWithPassword({ email: OWNER_EMAIL, password });
         if (loginError || !data.user) throw new Error("Login failed. Use Forgot password to set the Owner password.");
         if (data.user.email?.toLowerCase() !== OWNER_EMAIL || !data.user.email_confirmed_at) throw new Error("Verified Owner email is required.");
         await activateOwner();
@@ -67,7 +66,7 @@ export default function OwnerSetupPage() {
     setBusy(true); setError(""); setMessage("");
     try {
       if (email.trim().toLowerCase() !== OWNER_EMAIL) throw new Error("This recovery is restricted to the registered Owner email.");
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(OWNER_EMAIL, { redirectTo: OWNER_SETUP_URL });
+      const { error: resetError } = await getBrowserSupabase().auth.resetPasswordForEmail(OWNER_EMAIL, { redirectTo: OWNER_SETUP_URL });
       if (resetError) throw resetError;
       setMessage("Password recovery email sent. Open the newest email on this device and follow its link.");
     } catch (err) {
