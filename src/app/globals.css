@@ -350,3 +350,130 @@ tr:hover td{background:rgba(91,111,240,.025)}
 .admission-card-actions button{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:12px;font-weight:650}
 .admission-card-actions button:nth-child(2){background:#087f97;border-color:#087f97;color:white}
 @media(max-width:650px){.admission-form-grid{grid-template-columns:1fr}.admission-full,.admission-subhead{grid-column:1}.admission-success-card{padding:12px}.admission-success-card h2{font-size:18px}}
+
+
+/* Admission dialog: mobile app-like sizing and reliable internal scrolling */
+.mgmt-overlay{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  align-items:start;
+}
+.mgmt-overlay form{
+  width:min(620px,100%);
+  max-height:calc(100vh - 36px);
+  max-height:calc(100dvh - 36px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  margin:auto 0;
+  scrollbar-width:thin;
+}
+.mgmt-overlay form:has(.admission-form-grid){
+  width:min(680px,100%);
+  padding:22px;
+  border-radius:18px;
+}
+.mgmt-overlay form:has(.admission-form-grid) .admission-form-grid{
+  gap:12px 14px;
+  margin:14px 0 18px;
+}
+.mgmt-overlay form:has(.admission-form-grid) .admission-form-grid>label{
+  gap:6px;
+  margin:0;
+  font-size:13px;
+  line-height:1.35;
+}
+.mgmt-overlay form:has(.admission-form-grid) .admission-form-grid input:not([type=file]),
+.mgmt-overlay form:has(.admission-form-grid) .admission-form-grid select,
+.mgmt-overlay form:has(.admission-form-grid) .admission-form-grid textarea{
+  min-height:44px;
+  padding:10px 12px;
+  border-radius:11px;
+  font-size:14px;
+}
+.mgmt-overlay form:has(.admission-form-grid) .admission-form-grid textarea{min-height:82px}
+.mgmt-overlay form:has(.admission-form-grid) .admission-form-grid input[type=file]{
+  min-height:44px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--bg);
+  font-size:12px;
+}
+.mgmt-overlay form:has(.admission-form-grid) .admission-subhead{
+  padding:12px 0 5px;
+  font-size:12px;
+}
+.mgmt-overlay form:has(.admission-form-grid)>button.mgmt-primary{
+  position:sticky;
+  bottom:0;
+  width:100%;
+  margin-top:8px;
+  padding:13px 16px;
+  border-radius:12px;
+  box-shadow:0 -8px 18px var(--surface);
+}
+@media(max-width:650px){
+  .mgmt-overlay{
+    padding:10px;
+    place-items:start center;
+  }
+  .mgmt-overlay form{
+    width:100%;
+    max-height:calc(100vh - 20px);
+    max-height:calc(100dvh - 20px);
+    padding:18px 15px 16px;
+    border-radius:18px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid){
+    width:100%;
+    padding:18px 15px calc(18px + env(safe-area-inset-bottom));
+    border-radius:18px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid)>h2{
+    font-size:21px;
+    line-height:1.25;
+    margin:7px 34px 6px 0;
+  }
+  .mgmt-overlay form:has(.admission-form-grid)>p{
+    font-size:12px;
+    line-height:1.5;
+    margin:0 0 14px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid) .admission-form-grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:13px;
+    margin:12px 0 16px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid) .admission-full,
+  .mgmt-overlay form:has(.admission-form-grid) .admission-subhead{
+    grid-column:1;
+  }
+  .mgmt-overlay form:has(.admission-form-grid) .admission-form-grid>label{
+    font-size:13px;
+    gap:6px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid) .admission-form-grid input:not([type=file]),
+  .mgmt-overlay form:has(.admission-form-grid) .admission-form-grid select,
+  .mgmt-overlay form:has(.admission-form-grid) .admission-form-grid textarea{
+    min-height:46px;
+    font-size:16px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid) .admission-form-grid textarea{min-height:88px}
+  .mgmt-overlay form:has(.admission-form-grid) .admission-shifts{
+    gap:12px;
+    padding:12px;
+    font-size:13px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid) .admission-shifts label{
+    min-height:34px;
+    padding:5px 8px;
+    border:1px solid var(--line);
+    border-radius:9px;
+  }
+  .mgmt-overlay form:has(.admission-form-grid)>button.mgmt-primary{
+    min-height:48px;
+    font-size:14px;
+  }
+}
