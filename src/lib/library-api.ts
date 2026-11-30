@@ -2,7 +2,7 @@ import { getBrowserSupabase } from "@/lib/supabase-browser";
 
 export type LibraryResource =
   | "students" | "plans" | "memberships" | "shifts" | "seats"
-  | "assignments" | "attendance" | "payments" | "notices" | "tickets" | "staff" | "settings";
+  | "assignments" | "attendance" | "payments" | "notices" | "tickets" | "staff" | "settings" | "documents" | "notifications" | "preferences" | "audit";
 
 export async function libraryApi<T=Record<string,unknown>>(payload:{
   resource:LibraryResource; action?:"list"|"create"|"update"; id?:string;
