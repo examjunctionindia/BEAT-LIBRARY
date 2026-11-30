@@ -199,3 +199,26 @@ tr:hover td{background:rgba(91,111,240,.025)}
 .student-bottom-nav{display:none}.student-dark .student-header,.student-dark .student-sidebar,.student-dark .student-home-card,.student-dark .student-panel,.student-dark .student-menu-panel{background:var(--ssurface);color:var(--stext)}.student-dark .student-sidebar>button.selected,.student-dark .student-tabs button.active,.student-dark .student-theme-box button.chosen,.student-dark .student-language-choice button.chosen{background:#27365a;color:#c3ccff}.student-dark .student-membership-banner{background:#202e49;color:var(--stext)}.student-dark .student-attendance-state{background:#183a32;border-color:#285447}.student-dark .student-attendance-state h2{color:#8be0b8}
 @media(max-width:850px){.student-sidebar{display:none}.student-layout{min-height:calc(100vh - 100px)}.student-main{padding:25px 20px 100px}.student-menu-trigger{display:grid!important}.student-bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;height:65px;background:var(--ssurface);border-top:1px solid var(--sline);display:flex;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom)}.student-bottom-nav button{flex:1;border:0;background:transparent;color:var(--smuted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px}.student-bottom-nav button.active{color:#6476e9;font-weight:700}.student-home-grid{grid-template-columns:1fr}.student-pending{grid-column:auto}}
 @media(max-width:520px){.student-preview-banner{font-size:8px;padding:0 5px}.student-header{height:59px;padding:0 14px}.student-main{padding:22px 13px 95px}.student-page-heading{align-items:flex-start;gap:8px;flex-direction:column}.student-page-heading h1{font-size:23px}.student-date{font-size:9px}.student-greeting{padding:19px}.student-greeting h2{font-size:19px}.student-greeting-mark{width:55px;height:55px}.student-home-card,.student-panel{padding:15px}.student-info-grid{gap:8px}.student-info-grid>div{padding:11px}.student-info-grid b{font-size:10px}.student-profile-head{flex-wrap:wrap}.student-profile-head>button{margin-left:0}.student-bottom-nav button{font-size:8px}.student-menu-panel{padding:18px}}
+
+
+/* SelectionWay-inspired navigation refinement: grouped, expandable modules */
+.selection-workspace .mgmt-side nav .nav-group{margin:2px 0}
+.selection-workspace .mgmt-side nav .nav-group>button{width:100%}
+.selection-workspace .nav-chevron{margin-left:auto;flex:0 0 auto;transition:transform .18s ease;color:#9eacc2}
+.selection-workspace .nav-chevron.expanded{transform:rotate(90deg);color:#fff}
+.selection-workspace .nav-submenu{position:relative;margin:3px 0 8px 22px;padding:3px 0 3px 13px;border-left:1px solid #35445c;display:grid;gap:2px}
+.selection-workspace .nav-submenu button{width:100%;min-height:34px;padding:7px 9px;border:0;border-radius:7px;background:transparent;color:#9eacc2;text-align:left;font-size:10px;line-height:1.35;cursor:pointer}
+.selection-workspace .nav-submenu button:hover,.selection-workspace .nav-submenu button.selected{background:#253754;color:#fff}
+.selection-workspace .nav-submenu button.selected{box-shadow:inset 2px 0 #8795ff}
+.selection-workspace .mgmt-side nav button.chosen{background:linear-gradient(100deg,#596ce9,#6679f5)}
+.selection-workspace .mgmt-side nav button.chosen .nav-chevron{color:#fff}
+.selection-workspace .mgmt-title h1{letter-spacing:-.65px}
+.selection-workspace .mgmt-warning{align-items:flex-start}
+.selection-workspace .mgmt-empty{padding:28px 20px}
+.selection-workspace .mgmt-empty span:last-child{max-width:440px;line-height:1.7}
+.selection-workspace.dark .nav-submenu button:hover,.selection-workspace.dark .nav-submenu button.selected{background:#2b3d5c}
+@media(max-width:650px){
+ .selection-workspace .nav-submenu{margin-left:20px}
+ .selection-workspace .mgmt-tools .workspace-search{display:none}
+ .selection-workspace .workspace-topbar{padding:0 12px}
+}
