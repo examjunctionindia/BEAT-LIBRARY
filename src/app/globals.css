@@ -477,3 +477,9 @@ tr:hover td{background:rgba(91,111,240,.025)}
     font-size:14px;
   }
 }
+
+/* Install App button only */
+.pwa-install-button{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border:0;border-radius:999px;background:#172640;color:#fff;font-size:14px;font-weight:750;box-shadow:0 8px 28px rgba(23,38,64,.24);cursor:pointer}
+.pwa-install-button svg{color:#25bad6}
+.pwa-install-button:active{transform:scale(.97)}
+@media(max-width:640px){.pwa-install-button{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:13px 17px}}
