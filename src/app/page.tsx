@@ -5,10 +5,10 @@ import { Menu, X, BookOpen, ArrowUpRight, ChevronDown, GraduationCap, Target, Sp
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "About Library", href: "#about" },
-  { label: "Library Facilities", href: "#facilities" },
-  { label: "Library Rules & Regulations", href: "#rules" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "About Library", href: "/about" },
+  { label: "Library Facilities", href: "/facilities" },
+  { label: "Library Rules & Regulations", href: "/rules" },
+  { label: "Contact Us", href: "/contact" },
   { label: "Student Login", href: "/login" },
 ];
 
