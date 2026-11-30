@@ -1,11 +1,9 @@
 "use client";
 import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, Eye, EyeOff, LockKeyhole, Smartphone } from "lucide-react";
 
 export default function LoginPage(){
- const router=useRouter();
  const [identifier,setIdentifier]=useState("");
  const [password,setPassword]=useState("");
  const [show,setShow]=useState(false);
