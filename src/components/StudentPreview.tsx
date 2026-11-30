@@ -48,7 +48,7 @@ export default function StudentPreview(){
   <header className="student-header">
    <Link href="/" className="student-brand"><span><BookOpen/></span><b>SPIDY <i>LIBRARY</i></b></Link>
    <div className="student-header-actions"><button className="student-bell" onClick={()=>openPage("Notifications")} aria-label="Notifications"><Bell/></button>
-    <button className="student-profile-trigger" onClick={()=>setDrawer(true)} aria-label="Open student profile menu"><span className="student-avatar">AS</span><span><b>{student?.full_name||"Student"}</b><small>{student?.student_id||"—"}</small></span><ChevronDown size={16}/></button>
+    <button className="student-profile-trigger" onClick={()=>setDrawer(true)} aria-label="Open student profile menu"><span className="student-avatar">{(student?.full_name||"S").slice(0,1).toUpperCase()}</span><span><b>{student?.full_name||"Student"}</b><small>{student?.student_id||"—"}</small></span><ChevronDown size={16}/></button>
     <button className="student-menu-trigger" onClick={()=>setDrawer(true)} aria-label="Open menu"><Menu/></button>
    </div>
   </header>
