@@ -1,7 +1,7 @@
 # BEAT-LIBRARY — Product and Architecture
 
 ## Product
-Single physical study library. Website roles: Founder/Owner (same role) and Staff. Students do not log in; no student dashboard or self-registration in the initial release. Admission is offline by Owner or authorized Staff. Every student receives a permanent unique library ID and a generated ID-card image.
+Single physical study library. Website roles: Founder/Owner (same role), Staff and Student. Students have an authenticated login and a personal student panel; online admission/self-registration is not offered. Admission is completed in person by Owner or authorized Staff. Every student receives a permanent unique library ID and a generated ID-card image.
 
 ## Hosting
 Current target: GitHub repository as source and preview. GitHub Pages only supports static output; it cannot run a dynamic Next.js server or Route Handlers. Later target: Cloudflare with a compatible Next.js/OpenNext deployment. Database selection is deferred. Keep domain logic behind database-independent repository interfaces.
@@ -12,7 +12,20 @@ Full access to every module, settings, staff, security, system health, maintenan
 ## Staff
 Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Manage and Resolve permissions. Staff sees own activity; Owner sees all. No salary module.
 
-## Owner and Staff sections
+## Student login and panel
+- Login identifier: student's mobile number + password.
+- At in-person admission, Owner or authorized Staff records the student's mobile number, creates/sets the initial password, and gives the credentials to the student. No public self-registration.
+- Store only a securely salted password hash; never store or display plaintext passwords. Credentials must be delivered privately and the student should be prompted to change the initial password after first login.
+- Multiple student records may share a mobile number; authentication must safely disambiguate accounts using the password hash and must not assume the mobile number is globally unique.
+- Password reset/recovery and verification flow, authentication provider, and session policy remain to be finalized before production authentication is built.
+- Header shows the student's profile image and name; tapping it opens the profile menu.
+- Account: My Profile, My ID Card, My Documents, Reset Password.
+- Library Details: My Seat & Shift, Payment History, Attendance History.
+- Preferences: Theme, Language, Settings & Preferences.
+- Help & Support: Report an Issue, Call Library, Chat on WhatsApp, Send us an Email.
+- Account Action: Logout.
+- Student views are read-only for library-managed records unless a specific student action is explicitly approved. Student login does not permit changing admission, seat, membership or financial records.
+- Header shows the student's profile image and name; tapping it opens the profile menu.\n- Account: My Profile, My ID Card, My Documents, Reset Password.\n- Library Details: My Seat & Shift, Payment History, Attendance History.\n- Preferences: Theme, Language, Settings & Preferences.\n- Help & Support: Report an Issue, Call Library, Chat on WhatsApp, Send us an Email.\n- Account Action: Logout.\n- Student views are read-only for library-managed records unless a specific student action is explicitly approved. Student login does not permit changing admission, seat, membership or financial records.\n\n## Owner and Staff sections
 - Overview: configurable dashboard cards, totals, active/inactive/expired students, today's admissions/collection/attendance, pending fees, seats, shift occupancy, quick actions, today's activity, date filters and calendar.
 - Students: admission, profile, filters, documents, ID card generator and 15-day recoverable deletion.
 - Memberships: monthly, 3/6/12/custom-month plans, start/expiry, renewals, advance multi-month payments, status and reminders.
@@ -38,12 +51,12 @@ Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Ma
 - Same seat can be allocated across different shifts, but not to overlapping students in the same shift. Multiple shifts per student allowed. No advanced reservation.
 - Attendance is manual only: no QR, biometric, GPS or student self-check-in.
 - Payment correction/reversal preferred over deletion. Receipt includes library/student identity, receipt number, date, mode, amount, duration and pending amount.
-- No staff salary, birthday reminders or student login.
+- No staff salary or birthday reminders.
 - Theme and language preference per user. Responsive mobile/tablet/desktop and reduced-motion support.
 
 ## Technical guardrails
 - Next.js App Router, React, TypeScript strict mode, Tailwind CSS; open-source packages only.
-- Frontend demo data is illustrative only. No real records or credentials.
+- Frontend demo data is illustrative only. No real records or credentials. Student preview controls do not represent working authentication or persisted account actions.
 - Backend must enforce permissions on every API/server action; hiding a menu item is not security.
 - Validate inputs; use secure authentication/session handling and never store plaintext passwords.
 - Browser device recognition is approximate; do not promise exact device fingerprinting.
@@ -53,7 +66,7 @@ Created by Owner. Access limited by granular View, Add, Edit, Delete, Export, Ma
 ## Build phases
 1. Frontend shell, responsive layout, navigation, theme and language.
 2. Detailed forms/screens for all Owner and Staff subsections.
-3. Authentication and server-side permission enforcement.
+3. Authentication for Owner, Staff and Student, with server-side role and permission enforcement.
 4. Domain types, validation and database-independent repository contracts.
 5. Database selection and persistence integration (separate approval).
 6. Receipts, reports, notifications, audit logs and operational controls.
