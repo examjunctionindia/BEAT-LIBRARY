@@ -483,3 +483,99 @@ tr:hover td{background:rgba(91,111,240,.025)}
 .pwa-install-button svg{color:#25bad6}
 .pwa-install-button:active{transform:scale(.97)}
 @media(max-width:640px){.pwa-install-button{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:13px 17px}}
+
+
+/* Student-only app-like mobile experience: keep Owner and Staff workspaces unchanged */
+.student-app{
+  min-height:100svh;
+  padding-bottom:env(safe-area-inset-bottom);
+  background:var(--sbg);
+  -webkit-tap-highlight-color:transparent;
+}
+.student-header{
+  backdrop-filter:saturate(150%) blur(14px);
+  background:color-mix(in srgb,var(--ssurface) 94%,transparent);
+}
+.student-brand>span{box-shadow:0 5px 14px #17264020}
+.student-sidebar>button,.student-bottom-nav button,.student-menu-trigger,.student-bell{
+  touch-action:manipulation;
+}
+.student-sidebar>button.selected{
+  box-shadow:inset 3px 0 0 #5d70e9;
+}
+.student-main{scroll-margin-top:76px}
+.student-welcome-card,.student-membership-card,.student-payment-card,.student-notices-card{
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.student-welcome-card:hover,.student-membership-card:hover,.student-payment-card:hover,.student-notices-card:hover{
+  border-color:color-mix(in srgb,#6879e8 25%,var(--sline));
+  box-shadow:0 12px 30px #1726400c;
+}
+.student-bottom-nav{
+  padding-left:max(8px,env(safe-area-inset-left));
+  padding-right:max(8px,env(safe-area-inset-right));
+  padding-bottom:env(safe-area-inset-bottom);
+  height:calc(65px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--ssurface) 94%,transparent);
+  backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 -8px 28px #1726400a;
+}
+.student-bottom-nav button{
+  min-width:0;
+  min-height:56px;
+  gap:5px;
+  font-weight:600;
+}
+.student-bottom-nav button svg{transition:transform .18s ease}
+.student-bottom-nav button.active svg{transform:translateY(-2px)}
+.student-menu-panel{
+  padding-top:max(23px,env(safe-area-inset-top));
+  padding-bottom:max(23px,env(safe-area-inset-bottom));
+}
+.student-menu-group-trigger,.student-menu-subitems button{
+  min-height:46px;
+}
+.student-toast{
+  position:fixed;
+  z-index:70;
+  left:50%;
+  bottom:calc(82px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  max-width:calc(100vw - 28px);
+  padding:11px 15px;
+  border:1px solid var(--sline);
+  border-radius:12px;
+  background:var(--ssurface);
+  color:var(--stext);
+  box-shadow:0 10px 30px #101b2d22;
+  font-size:12px;
+}
+.student-dark .student-header,.student-dark .student-bottom-nav{
+  background:color-mix(in srgb,var(--ssurface) 94%,transparent);
+}
+body:has(.student-app) .pwa-install-button{
+  bottom:calc(76px + env(safe-area-inset-bottom));
+}
+@media(max-width:850px){
+  .student-app{padding-bottom:calc(65px + env(safe-area-inset-bottom))}
+  .student-header{height:62px;padding-left:15px;padding-right:15px}
+  .student-main{padding:22px 15px calc(94px + env(safe-area-inset-bottom))}
+  .student-page-heading{margin-bottom:18px}
+  .student-page-heading h1{font-size:23px}
+  .student-menu-panel{width:min(390px,100vw);padding-left:18px;padding-right:18px}
+  .student-bottom-nav button{font-size:9px}
+  body:has(.student-app) .pwa-install-button{
+    right:12px;
+    bottom:calc(76px + env(safe-area-inset-bottom));
+    padding:10px 13px;
+    font-size:12px;
+  }
+}
+@media(max-width:420px){
+  .student-bottom-nav button{font-size:8px}
+  .student-bottom-nav button svg{width:18px;height:18px}
+  .student-welcome-card{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .student-welcome-card,.student-membership-card,.student-payment-card,.student-notices-card,.student-bottom-nav button svg{transition:none}
+}
