@@ -11,7 +11,7 @@ const groups:{title:string;icon:typeof UserRound;items:Item[]}[]=[
  {title:"Help & Support",icon:LifeBuoy,items:[{label:"Report an Issue",icon:Send},{label:"Call Library",icon:Phone},{label:"Chat on WhatsApp",icon:MessageCircle},{label:"Send us an Email",icon:Mail}]},
  {title:"Account Action",icon:LogOut,items:[{label:"Logout",icon:LogOut}]}
 ];
-const primary=[{name:"Home",icon:Home},{name:"My Library",icon:Library},{name:"Attendance",icon:ClipboardCheck},{name:"Payments",icon:Wallet}];
+const primary=[{name:"Home",icon:Home},{name:"Library",icon:Library},{name:"Plans",icon:Wallet},{name:"Facilities",icon:BookOpen}];
 const sampleNotices=[
  {title:"Library timing update",date:"Today",body:"Please check the library opening hours and your assigned shift before visiting."},
  {title:"Membership reminder",date:"Yesterday",body:"Keep your membership active to continue using your assigned seat and shift."}
