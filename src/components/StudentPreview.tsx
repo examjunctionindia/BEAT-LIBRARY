@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import Link from "next/link";
-import {BookOpen,Home,Library,ClipboardCheck,Wallet,UserRound,Bell,Menu,X,ChevronDown,ChevronRight,Sun,Moon,Monitor,Languages,LogOut,LockKeyhole,Settings,LifeBuoy,IdCard,FileText,Armchair,ReceiptText,CalendarCheck,MessageCircle,Phone,Mail,Send,ShieldCheck,Camera} from "lucide-react";
+import {BookOpen,Home,Library,ClipboardCheck,Wallet,UserRound,Bell,Menu,X,ChevronDown,ChevronRight,Sun,Moon,Languages,LogOut,LockKeyhole,Settings,LifeBuoy,IdCard,FileText,Armchair,ReceiptText,CalendarCheck,MessageCircle,Phone,Mail,Send,ShieldCheck} from "lucide-react";
 
 type Item={label:string;icon:typeof UserRound};
 const groups:{title:string;icon:typeof UserRound;items:Item[]}[]=[
@@ -51,5 +51,8 @@ export default function StudentPreview(){
     <div className="student-menu-footer"><span>SPIDY PHYSICAL LIBRARY</span><Link href="/" onClick={()=>setDrawer(false)}>← Back to Public Website</Link></div>
    </aside>
   </div>}
+  <style jsx global>{`
+ .student-profile-trigger{display:flex;align-items:center;gap:9px;padding:5px 9px;border:1px solid var(--sline);border-radius:12px;background:var(--ssurface);color:var(--stext);cursor:pointer;text-align:left}.student-profile-trigger>span:nth-child(2){display:grid;gap:2px}.student-profile-trigger b{font-size:11px}.student-profile-trigger small{font-size:9px;color:var(--smuted)}.student-profile-trigger>.student-avatar{width:34px;height:34px}.student-drawer-profile{display:flex;align-items:center;gap:12px}.student-drawer-profile h2{font-size:16px;margin:4px 0}.student-drawer-profile span{font-size:10px;color:var(--smuted)}.student-menu-head{padding-bottom:16px;border-bottom:1px solid var(--sline);margin-bottom:12px}.student-menu-head>button{cursor:pointer}.student-accordion{display:grid;gap:7px}.student-menu-group{border:1px solid var(--sline);border-radius:10px;overflow:hidden}.student-menu-group-trigger{width:100%;min-height:48px;padding:0 12px;display:flex;align-items:center;gap:11px;border:0;background:var(--sbg);color:var(--stext);text-align:left;font-size:12px;font-weight:700;cursor:pointer}.student-menu-group-trigger>span{flex:1}.student-group-chevron{transition:transform .18s ease}.student-menu-group-trigger.expanded .student-group-chevron{transform:rotate(180deg)}.student-menu-subitems{padding:4px 8px 8px;background:var(--ssurface)}.student-menu-subitems button{width:100%;min-height:40px;padding:0 8px;display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--sline);background:transparent;color:var(--stext);text-align:left;font-size:11px;cursor:pointer}.student-menu-subitems button:last-child{border-bottom:0}.student-menu-subitems button>span{flex:1}.student-menu-subitems button>small{color:var(--smuted);font-size:9px}.student-menu-footer{display:grid;gap:12px;padding:18px 2px;font-size:9px;color:var(--smuted)}.student-menu-footer a{color:#6577e6;font-size:11px}.student-profile-trigger:hover,.student-menu-group-trigger:hover,.student-menu-subitems button:hover{filter:brightness(.97)}@media(max-width:850px){.student-profile-trigger{display:none}}
+ `}</style>
  </main>;
 }
