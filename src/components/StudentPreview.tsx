@@ -40,7 +40,7 @@ export default function StudentPreview(){
  const openPage=(label:string)=>{const route=label==="Payment History"?"Payments":label==="Attendance History"?"Attendance":label==="My Seat & Shift"?"My Library":label;setPage(route);setDrawer(false)};
  const logout=async()=>{await getBrowserSupabase().auth.signOut();router.replace("/student/login");};
  const submitIssue=async(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();try{await libraryApi({resource:"tickets",action:"create",data:{category:issueCategory,title:issueTitle,description:issueDescription}});flash("Your issue report has been submitted.");setIssueTitle("");setIssueDescription("");}catch(e){flash(e instanceof Error?e.message:"Could not submit report.");}};
- const changePassword=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();try{const {error}=await getBrowserSupabase().auth.updateUser({password:newPassword});if(error)throw error;setNewPassword("");flash("Password updated successfully.");}catch(e){flash(e instanceof Error?e.message:"Password could not be updated.");}};
+ const changePassword=async(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();try{const {error}=await getBrowserSupabase().auth.updateUser({password:newPassword});if(error)throw error;setNewPassword("");flash("Password updated successfully.");}catch(e){flash(e instanceof Error?e.message:"Password could not be updated.");}};
 
  const flash=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(""),2600)};
  return <main className={"student-app "+(dark?"student-dark":"")}>
