@@ -17,6 +17,7 @@ export default function StudentPreview({ mobile = "" }: { mobile?: string }) {
   const initials = "ST";
   const nav=[{name:"Home" as Tab,icon:Home},{name:"My Membership" as Tab,icon:CreditCard},{name:"Notices" as Tab,icon:Bell},{name:"Profile" as Tab,icon:UserRound}];
   return <main className="min-h-screen bg-[#f6f8fb] pb-24 text-[#18283e]">
+    <div className="bg-[#eef4f8] px-4 py-3 text-center text-xs leading-5 text-[#4c6578]">Your login is connected. Your library profile and live membership, notices, and records will appear here once linked by the library.</div>
     <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-slate-200 bg-white px-5 md:px-10">
       <Link href="/" className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#172b49] text-white"><BookOpen/></span><span><b className="block text-sm tracking-wider">SPIDY</b><small className="text-[9px] tracking-[.16em] text-slate-500">PHYSICAL LIBRARY</small></span></Link>
       <button onClick={()=>setProfileMenu(true)} className="flex items-center gap-3 rounded-full border border-slate-200 py-1 pl-1 pr-3 text-left hover:bg-slate-50"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#dce7f1] text-xs font-bold text-[#254767]">{initials}</span><span className="hidden sm:block"><b className="block text-xs">Student Account</b><small className="text-[10px] text-slate-500">{mobile}</small></span></button>
