@@ -67,20 +67,23 @@ Deno.serve(async (req: Request) => {
   const studentMode=app.role==="student"||app.account_type==="student";
   if(!isOwner&&!isStaff&&!studentMode) return json({error:"Workspace role is not authorized"},403);
   if(studentMode && (!studentReadable.has(resource)||!(action==="list"||(resource==="tickets"&&action==="create")||(resource==="preferences"&&action==="update")))) return json({error:"Students can only access their own permitted records"},403);
-  if(isStaff && !isOwner && !hasPermission(app,action==="list"?cfg.staffPermission:cfg.staffPermission.replace(".view",".add"))) return json({error:"Your account does not have permission for this action"},403);
+  const requiredPermission=action==="list"?cfg.staffPermission:cfg.staffPermission.replace(".view",action==="create"?".add":".edit");
+  if(isStaff && !isOwner && !hasPermission(app,requiredPermission)) return json({error:"Your account does not have permission for this action"},403);
   if(resource==="staff"||resource==="settings"||resource==="plans" && !isOwner) {
     if(!isOwner) return json({error:"Owner permission required"},403);
   }
   const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+  let studentRecordId:string|null=null;
+  if(isStaff){const {data:staff}=await admin.from("staff_profiles").select("status").eq("user_id",user.id).maybeSingle();if(!staff||staff.status!=="active")return json({error:"Staff access is disabled"},403);}
+  if(studentMode){const {data:student}=await admin.from("students").select("id,account_status").eq("auth_user_id",user.id).maybeSingle();if(!student||student.account_status!=="active")return json({error:"Student account is not active"},403);studentRecordId=student.id;}
   let q=admin.from(cfg.table).select((studentMode?studentColumns[resource]:cfg.read).join(","));
   if(studentMode){
     if(resource==="students") q=q.eq("auth_user_id",user.id);
     else if(resource==="notices") q=q.eq("status","published").in("audience",["all","students"]);
     else if(resource==="notifications") q=q.eq("recipient_user_id",user.id);
     else {
-      const {data:student}=await admin.from("students").select("id").eq("auth_user_id",user.id).maybeSingle();
-      if(!student) return json({error:"Student profile not found"},404);
-      q=q.eq("student_id",student.id);
+      if(!studentRecordId) return json({error:"Student profile not found"},404);
+      q=q.eq("student_id",studentRecordId);
     }
   }
   if(action==="list"){
