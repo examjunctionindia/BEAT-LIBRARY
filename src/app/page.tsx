@@ -1,3 +1,70 @@
-import Link from "next/link";import {ArrowUpRight,BookOpen,Clock3,MapPin,ShieldCheck,Users,Wifi,Coffee,Camera,Bell,GraduationCap} from "lucide-react";
-const facilities=[["Quiet Study Space","A calm, well-lit study environment",BookOpen],["Wi-Fi & Power","Connectivity and charging access",Wifi],["Dedicated Seating","Organised shift-based seating",Users],["Refreshments","A place to take a short break",Coffee]] as const;
-export default function PublicHome(){return <main className="public"><header className="pub-nav"><Link href="/" className="pub-brand"><BookOpen/> SPIDY <i>PHYSICAL LIBRARY</i></Link><nav><a href="#about">About</a><a href="#facilities">Facilities</a><a href="#plans">Membership</a><a href="#notices">Notices</a><a href="#rules">Rules</a></nav><Link className="pub-owner" href="/owner">Management <ArrowUpRight size={15}/></Link></header><section className="pub-hero"><div><small>A BETTER SPACE TO FOCUS</small><h1>Your goals deserve<br/><em>a quiet place.</em></h1><p>A welcoming physical library designed to help you build a focused, consistent study routine.</p><a className="pub-cta" href="#plans">Explore Membership <ArrowUpRight size={16}/></a><div className="pub-meta"><span><Clock3/> Open 12 hours daily</span><span><ShieldCheck/> Focused study environment</span></div></div><div className="pub-art"><div className="pub-book"><BookOpen/><b>FOCUS. LEARN. GROW.</b><small>Make every study session count.</small></div><div className="pub-float"><GraduationCap/><span><b>One goal at a time</b><small>Build your best routine</small></span></div></div></section><section className="pub-facts"><div><small>LIBRARY HOURS</small><b>12 Hours</b><span>Daily opening hours</span></div><div><small>STUDY SESSIONS</small><b>3 Shifts</b><span>Flexible timings</span></div><div><small>MEMBERSHIP</small><b>Flexible Plans</b><span>Choose your duration</span></div><div><small>ADMISSION</small><b>In Person</b><span>Visit the library</span></div></section><section id="about" className="pub-section pub-about"><div><small>ABOUT OUR LIBRARY</small><h2>A place built around<br/>your learning.</h2></div><p>SPIDY Physical Library offers a dedicated environment for students who value concentration, consistency and a comfortable place to study. Our goal is to make focused learning part of your everyday routine.<br/><br/><MapPin size={16}/> Library location and contact details will be published here.</p></section><section id="facilities" className="pub-section pub-facilities"><small>MADE FOR FOCUS</small><h2>Facilities that support your study routine.</h2><div className="pub-facility-grid">{facilities.map(([title,desc,Icon])=><article key={String(title)}><Icon/><h3>{String(title)}</h3><p>{String(desc)}</p></article>)}</div><div className="pub-photo"><Camera/><span><b>Library Photos</b><small>Library and facility photos will appear here.</small></span></div></section><section id="plans" className="pub-section"><small>MEMBERSHIP & FEES</small><h2>Choose a plan that fits your schedule.</h2><p className="pub-muted">Current fees are available at the library desk. Visit us for plan details and offline admission.</p><div className="pub-plans">{[["Monthly","Start with one month."],["3 / 6 / 12 Months","Choose a longer duration."],["Custom Plan","Ask about other durations."]].map(([a,b])=><article key={a}><small>MEMBERSHIP OPTION</small><h3>{a}</h3><p>{b}</p><b>Ask for current fee</b></article>)}</div></section><section className="pub-hours"><div><small>OPENING HOURS</small><h2>Make time for what matters.</h2><p>Open for 12 hours daily. Please confirm the current schedule before visiting.</p></div><div>{["Morning · 4 hours","Afternoon · 4 hours","Evening · 4 hours"].map(x=><p key={x}>{x}</p>)}</div></section><section id="notices" className="pub-section pub-notices"><div><small>LATEST UPDATES</small><h2>Notices & announcements</h2></div><article><Bell/><span><b>No new public notices</b><small>Library updates and schedule changes will appear here.</small></span></article></section><section id="rules" className="pub-section pub-rules"><div><small>A SHARED SPACE</small><h2>Library rules<br/>& regulations.</h2></div><ol><li>Maintain silence and respect the study environment.</li><li>Keep your study area clean and organised.</li><li>Follow your assigned seat and shift timings.</li><li>Handle library furniture and facilities responsibly.</li><li>Follow instructions from authorised library staff.</li><li>Discuss membership and payment queries with the library desk.</li></ol></section><footer className="pub-footer"><Link href="/" className="pub-brand"><BookOpen/> SPIDY <i>PHYSICAL LIBRARY</i></Link><span>A focused space for your learning journey.</span><small>© {new Date().getFullYear()} SPIDY Physical Library</small></footer></main>}
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X, BookOpen, ArrowUpRight, ChevronDown, GraduationCap, Target, Sparkles } from "lucide-react";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About Library", href: "#about" },
+  { label: "Library Facilities", href: "#facilities" },
+  { label: "Library Rules & Regulations", href: "#rules" },
+  { label: "Contact Us", href: "#contact" },
+  { label: "Student Login", href: "/login" },
+];
+
+const notices = [
+  "Welcome to SPIDY Physical Library",
+  "Library admission is available in person",
+];
+
+export default function PublicHome() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openNotice, setOpenNotice] = useState<number | null>(null);
+  return (
+    <main className="min-h-screen bg-[#f7f8fa] text-[#17243a]">
+      <header className="sticky top-0 z-40 flex h-[76px] items-center justify-between border-b border-slate-200/70 bg-white/95 px-5 backdrop-blur md:px-12">
+        <Link href="/" className="flex items-center gap-3" aria-label="SPIDY Physical Library home">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#172b49] text-white"><BookOpen size={23}/></span>
+          <span className="leading-tight"><b className="block text-[17px] tracking-[.08em]">SPIDY</b><small className="text-[10px] font-semibold tracking-[.17em] text-slate-500">PHYSICAL LIBRARY</small></span>
+        </Link>
+        <button onClick={() => setMenuOpen(true)} aria-label="Open navigation menu" className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white text-[#172b49] transition hover:bg-slate-50"><Menu size={22}/></button>
+      </header>
+
+      <section className="relative isolate flex min-h-[590px] items-center overflow-hidden bg-[#142844] px-6 py-20 text-white md:min-h-[660px] md:px-16">
+        <div className="absolute inset-0 -z-20 bg-[url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85')] bg-cover bg-center"/>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#101e34]/95 via-[#152945]/80 to-[#172a43]/30"/>
+        <div className="mx-auto w-full max-w-6xl">
+          <div className="max-w-2xl">
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] font-bold tracking-[.2em] text-slate-100"><Sparkles size={13}/> YOUR LEARNING SPACE</span>
+            <h1 className="text-5xl font-semibold leading-[1.08] tracking-[-.045em] md:text-7xl">A quiet place<br/>for <span className="text-[#b9d9e7]">big goals.</span></h1>
+            <p className="mt-6 max-w-lg text-sm leading-7 text-slate-200 md:text-base">Welcome to SPIDY Physical Library. Make space for focus, build a steady routine, and give your learning the attention it deserves.</p>
+            <Link href="/login" className="mt-9 inline-flex items-center gap-3 rounded-xl bg-white px-6 py-4 text-sm font-bold text-[#172b49] shadow-xl transition hover:-translate-y-0.5">Student Login <ArrowUpRight size={17}/></Link>
+          </div>
+        </div>
+        <div className="absolute bottom-7 right-8 hidden items-center gap-3 text-xs text-white/75 md:flex"><span className="h-px w-12 bg-white/60"/>FOCUS · LEARN · GROW</div>
+      </section>
+
+      <section id="about" className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[.9fr_1.1fr] md:px-12 md:py-28">
+        <div><small className="font-bold tracking-[.2em] text-[#63869b]">ABOUT OUR LIBRARY</small><h2 className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">A space shaped<br/>around learning.</h2></div>
+        <div className="grid gap-5 sm:grid-cols-3">
+          {[{title:"About Library",body:"A dedicated physical space for focused study.",Icon:BookOpen},{title:"Our Purpose",body:"To support consistency, concentration and learning.",Icon:Target},{title:"Our Highlights",body:"An organised and welcoming study environment.",Icon:GraduationCap}].map(({title,body,Icon})=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_35px_rgba(23,43,73,.04)]"><Icon className="text-[#5e8298]" size={23}/><h3 className="mt-6 text-base font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{body}</p></article>)}
+        </div>
+      </section>
+
+      <section id="notices" className="border-y border-slate-200 bg-white px-6 py-16 md:px-12 md:py-20">
+        <div className="mx-auto max-w-6xl"><small className="font-bold tracking-[.2em] text-[#63869b]">LATEST UPDATES</small><h2 className="mt-3 text-3xl font-semibold tracking-tight">Latest Notices</h2>
+          <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+            {notices.map((notice, i)=><div key={notice}><button onClick={()=>setOpenNotice(openNotice===i?null:i)} aria-expanded={openNotice===i} className="flex w-full items-center justify-between gap-4 py-5 text-left text-sm font-semibold md:text-base"><span>{notice}</span><ChevronDown className={"shrink-0 text-slate-400 transition-transform "+(openNotice===i?"rotate-180":"")}/></button>{openNotice===i&&<div className="pb-5 pr-8 text-sm leading-7 text-slate-500">For the latest information, please contact the library directly.</div>}</div>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="facilities" className="mx-auto max-w-6xl px-6 py-16 md:px-12"><small className="font-bold tracking-[.2em] text-[#63869b]">SPIDY PHYSICAL LIBRARY</small><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">Explore the library facilities, rules and contact information from the navigation menu.</p></section>
+      <section id="rules" className="sr-only">Library Rules & Regulations</section>
+      <section id="contact" className="sr-only">Contact Us</section>
+      <footer className="border-t border-slate-200 bg-white px-6 py-7 text-center text-sm font-semibold tracking-wide text-[#172b49]">SPIDY PHYSICAL LIBRARY</footer>
+
+      {menuOpen&&<div className="fixed inset-0 z-50 bg-[#101e34]/55" onClick={()=>setMenuOpen(false)}><aside role="dialog" aria-modal="true" aria-label="Website navigation" onClick={e=>e.stopPropagation()} className="ml-auto flex h-full w-full max-w-sm flex-col bg-white p-6 shadow-2xl"><div className="flex items-center justify-between border-b border-slate-200 pb-5"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#172b49] text-white"><BookOpen size={20}/></span><b className="text-sm tracking-wide">SPIDY LIBRARY</b></div><button onClick={()=>setMenuOpen(false)} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100"><X size={20}/></button></div><nav className="mt-5 flex flex-col">{links.map(link=><Link key={link.label} href={link.href} onClick={()=>setMenuOpen(false)} className="flex items-center justify-between border-b border-slate-100 py-4 text-sm font-medium text-slate-700 transition hover:text-[#52768e]">{link.label}<ArrowUpRight size={15} className="text-slate-400"/></Link>)}</nav></aside></div>}
+    </main>
+  );
+}
