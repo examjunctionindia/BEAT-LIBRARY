@@ -8,9 +8,9 @@ type DeviceInfo = { ram?: number; recommendation: AnimationMode; label: string }
 
 const MODE_STORAGE_KEY = "beat-library-animation-mode";
 const modes: { id: AnimationMode; title: string; subtitle: string; description: string; Icon: typeof Rocket }[] = [
-  { id: "full", title: "Full Smooth", subtitle: "Maximum effects", description: "3D depth, animated glow, floating atmosphere, rich transitions and interactive motion.", Icon: Rocket },
-  { id: "balanced", title: "Balanced", subtitle: "Smooth & optimized", description: "A polished mix of motion and visual effects with lighter animation intensity.", Icon: Scale },
-  { id: "lite", title: "Lite", subtitle: "Fastest experience", description: "Minimal motion and decorative effects for a lighter, faster interface.", Icon: Zap },
+  { id: "full", title: "Full Smooth", subtitle: "Maximum effects", description: "3D depth, glow, floating effects and rich motion.", Icon: Rocket },
+  { id: "balanced", title: "Balanced", subtitle: "Smooth & optimized", description: "Smooth animations with lighter visual effects.", Icon: Scale },
+  { id: "lite", title: "Lite", subtitle: "Fastest experience", description: "Minimal effects for a faster, lighter interface.", Icon: Zap },
 ];
 
 function getDeviceInfo(): DeviceInfo {
@@ -88,7 +88,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
                   <span className="animation-mode-option-copy">
                     <b>{title}<small>{subtitle}</small></b>
                     <span>{description}</span>
-                    {device?.recommendation === id && <em>Recommended for this device</em>}
+                    {device?.recommendation === id && <em>Recommended</em>}
                   </span>
                   <span className="animation-mode-check">{mode === id && <Check size={16} />}</span>
                 </button>
