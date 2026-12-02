@@ -84,7 +84,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
             <div className="animation-mode-options">
               {modes.map(({ id, title, subtitle, description, Icon }) => (
                 <button key={id} type="button" className={`animation-mode-option ${mode === id ? "selected" : ""}`} onClick={() => chooseMode(id)} aria-pressed={mode === id}>
-                  <span className="animation-mode-option-icon"><Icon size={20} /></span>
+                  <span className="animation-mode-option-icon"><Icon size={29} strokeWidth={2.1} /></span>
                   <span className="animation-mode-option-copy">
                     <b>{title}<small>{subtitle}</small></b>
                     <span>{description}</span>
