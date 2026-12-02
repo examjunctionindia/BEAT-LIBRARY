@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "latest",
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
+    "next": "16.4.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
     "lucide-react": "latest",
     "recharts": "latest",
     "date-fns": "latest",
@@ -34,7 +34,7 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "eslint": "latest",
-    "eslint-config-next": "latest",
+    "eslint-config-next": "16.4.3",
     "@types/three": "latest"
   }
 }
