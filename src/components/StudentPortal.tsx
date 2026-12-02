@@ -11,6 +11,8 @@ import {
   Coffee, Sparkles, ArrowUpRight, BookMarked, BadgeCheck
 } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase-browser";
+import AnimationSpeedMode from "@/components/AnimationSpeedMode";
+import PWAInstall from "@/components/PWAInstall";
 
 type Student = { id:string; student_id:string; full_name:string };
 type Assignment = {
@@ -94,6 +96,8 @@ export default function StudentPortal(){
    <button className="portal-brand portal-student-trigger" onClick={()=>setMenu(true)} aria-label="Open student menu"><span className="portal-brand-mark portal-student-avatar">{studentPhoto?<img src={studentPhoto} alt="Student photo"/>:<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#0878e8"/><circle cx="50" cy="36" r="19" fill="#fff"/><path d="M13 92c3-23 17-34 37-34s34 11 37 34" fill="#fff"/></svg>}</span><span><b>{name}</b><small>STUDENT</small></span></button>
    <div className="portal-header-actions">
     <button className="portal-icon-btn" onClick={()=>open("Notifications")} aria-label="Notifications"><Bell size={19}/></button>
+    <AnimationSpeedMode placement="inline"/>
+    <PWAInstall placement="inline"/>
     <button className="portal-icon-btn portal-about-header" onClick={()=>open("About Library")} aria-label="About library">About <ArrowUpRight size={15}/></button>
    </div>
   </header>
