@@ -93,7 +93,7 @@ export default function FullSmoothScene(){
    const arm=new THREE.Group();arm.position.set(x,1.38,0);student.add(arm);box(arm,.13,.55,.14,shirt,0,-.25,0);cylinder(arm,.065,.065,.18,skin,0,-.58,0);arms.push(arm);
   }
   // Seat-side study pose props
-  const studyDesk=new THREE.Group();hall.add(studyDesk);
+  const studyDesk=new THREE.Group();hall.add(studyDesk);studyDesk.position.set(0,0,-18.2);
   box(studyDesk,1.25,.12,.72,deskMat,0,.82,0);for(const x of [-.5,.5])box(studyDesk,.06,.72,.06,wood,x,.43,.28);
   box(studyDesk,.55,.025,.38,mat(0xf1eadb),-.12,.91,-.04);
   box(studyDesk,.2,.035,.13,mat(0x9cb8b0),.3,.94,-.1);
