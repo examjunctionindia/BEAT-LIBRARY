@@ -142,5 +142,5 @@ export default function FullSmoothScene(){
   };animate();
   return()=>{cancelAnimationFrame(raf);observer.disconnect();scene.traverse(o=>{const m=o as THREE.Mesh;if(m.geometry)m.geometry.dispose();if(m.material){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach((x:THREE.Material)=>{const mapped=x as THREE.Material&{map?:THREE.Texture};mapped.map?.dispose();x.dispose();});}});renderer.dispose();renderer.domElement.remove();};
  },[]);
- return <div className="pub-3d-scene" ref={hostRef} aria-hidden="true" title="3D character: Cesium Man by Cesium, licensed CC BY 4.0"/>;
+ return <div className="pub-3d-scene" ref={hostRef} aria-hidden="true" title="3D character: Cesium Man by Cesium, licensed CC BY 4.0"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" style={{position:"absolute",right:10,bottom:6,zIndex:2,fontSize:9,opacity:.62,color:"inherit",pointerEvents:"auto",textDecoration:"none"}}>Character: Cesium Man · Cesium · CC BY 4.0</a></div>;
 }
