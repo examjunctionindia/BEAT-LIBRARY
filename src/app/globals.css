@@ -1774,3 +1774,14 @@ body:has(.student-portal) .animation-mode-option{height:auto!important;min-heigh
  .pub-float{animation:none}
  .pub-facility-grid article,.pub-plans article,.pub-cta,.pub-hours>div:nth-child(2) p{transition:none}
 }
+
+
+/* Touch-friendly dimensional polish for the library landing page */
+.pub-facility-grid article,.pub-plans article{transform-style:preserve-3d;perspective:900px}
+.pub-facility-grid article:hover{transform:translateY(-7px) rotateX(3deg) rotateY(-2deg)}
+.pub-plans article:hover{transform:translateY(-6px) rotateX(2deg)}
+.pub-3d-scene{will-change:transform;transform:translateZ(0)}
+.pub-art{transform-style:preserve-3d}
+@media(hover:none){
+ .pub-facility-grid article:hover,.pub-plans article:hover{transform:none}
+}
