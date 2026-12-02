@@ -2,75 +2,126 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-/** A small, code-built 3D study hall / campus scene. No book model or paid assets. */
+/** Continuous, code-built campus-to-reading-hall journey. Uses free procedural geometry. */
 export default function FullSmoothScene(){
  const hostRef=useRef<HTMLDivElement|null>(null);
  useEffect(()=>{
   const host=hostRef.current;if(!host)return;
   let renderer:THREE.WebGLRenderer;
   try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});}catch{return;}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-  renderer.setSize(host.clientWidth||320,host.clientHeight||300);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
   renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
   host.appendChild(renderer.domElement);
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(37,1,.1,100);camera.position.set(0,2.25,8.7);camera.lookAt(0,1.15,0);
-  scene.add(new THREE.HemisphereLight(0xeaf4ff,0x18283c,2.1));
-  const key=new THREE.DirectionalLight(0xffe8c8,3.2);key.position.set(-4,6,5);scene.add(key);
-  const cyan=new THREE.PointLight(0x4de0d1,24,15);cyan.position.set(3,2.2,1.5);scene.add(cyan);
-  const blue=new THREE.PointLight(0x638cff,18,13);blue.position.set(-3,2.5,-2);scene.add(blue);
-  const room=new THREE.Group();scene.add(room);
-  const mat=(color:number,roughness=.72,metalness=.05,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity});
-  const wall=mat(0x203b53),trim=mat(0x9bb9c8,.42,.35),floorMat=mat(0x183047,.48,.2),deskMat=mat(0x34536a,.38,.25),chairMat=mat(0x10243a,.42,.18),glass=new THREE.MeshStandardMaterial({color:0x8fe8e4,roughness:.2,metalness:.25,transparent:true,opacity:.24,emissive:0x1c7e86,emissiveIntensity:.45}),glow= new THREE.MeshBasicMaterial({color:0x73e7df,transparent:true,opacity:.75});
-  const box=(g:THREE.Group,w:number,h:number,d:number,m:THREE.Material,x:number,y:number,z:number)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;};
-  // Architectural floor and back wall
-  box(room,9,.18,7,floorMat,0,-.1,-.4);
-  box(room,9,4,.18,wall,0,1.9,-3.85);
-  // Tall campus windows with mullions and luminous panes
-  for(let i=0;i<5;i++){
-   const x=-3.35+i*1.68;
-   box(room,1.38,2.35,.035,glass,x,2.15,-3.72);
-   box(room,.045,2.42,.07,trim,x,2.15,-3.67);
-   box(room,1.42,.055,.07,trim,x,2.15,-3.67);
-   box(room,1.42,.045,.07,trim,x,1.02,-3.67);
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe9f3ee,18,48);
+  const camera=new THREE.PerspectiveCamera(36,1,.1,100);
+  scene.add(new THREE.HemisphereLight(0xeaf6ff,0x344438,2.25));
+  const sun=new THREE.DirectionalLight(0xffe6bd,3.3);sun.position.set(-7,10,7);scene.add(sun);
+  const fill=new THREE.PointLight(0x7be1d4,18,24);fill.position.set(3,3,-12);scene.add(fill);
+  const mat=(c:number,r=.72,m=.04)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const roadMat=mat(0x667879),pathMat=mat(0xb9c4b9),wallMat=mat(0xe8dfc9),edgeMat=mat(0x24485a),glassMat=new THREE.MeshStandardMaterial({color:0x83cfd0,roughness:.22,metalness:.16,transparent:true,opacity:.5}),wood=mat(0x916d4b),deskMat=mat(0x8c6846),chairMat=mat(0x284b5a),leafMat=mat(0x3d8b68),warm=mat(0xf0c978,.35,.1);
+  const box=(g:THREE.Object3D,w:number,h:number,d:number,m:THREE.Material,x:number,y:number,z:number)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;};
+  const cylinder=(g:THREE.Object3D,rt:number,rb:number,h:number,m:THREE.Material,x:number,y:number,z:number)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),m);o.position.set(x,y,z);g.add(o);return o;};
+  // Outdoor road and landscaped Indian campus approach
+  const outside=new THREE.Group();scene.add(outside);
+  box(outside,8,.18,34,roadMat,0,-.12,4);box(outside,2.5,.12,34,pathMat,0,-.015,4);
+  for(let z=17;z>-14;z-=3.4)box(outside,.09,.025,1.2,mat(0xf1e8c9),0,.055,z);
+  box(outside,13,.2,17,mat(0x8fa89a),0,-.12,-7.2);
+  // campus boundary, gate and warm-toned library facade
+  box(outside,12,2.4,.25,edgeMat,0,1.2,-5.7);
+  box(outside,4.2,2.5,.32,wallMat,0,1.25,-5.45);
+  box(outside,3.5,2.15,.08,glassMat,0,1.15,-5.25);
+  box(outside,1.35,2.25,.16,edgeMat,0,1.12,-5.12);
+  box(outside,.08,2.05,.04,warm,-.63,1.12,-5.01);
+  box(outside,.08,2.05,.04,warm,.63,1.12,-5.01);
+  box(outside,5.8,.3,.65,edgeMat,0,2.62,-5.65);
+  // readable architectural sign (mesh shapes, no external font dependency)
+  box(outside,3.2,.56,.12,edgeMat,0,2.02,-5.03);
+  // Windows and small campus wings
+  for(const x of [-4.7,4.7]){
+   box(outside,2.4,2.2,2.1,wallMat,x,1.1,-7.4);
+   box(outside,1.45,1.45,.06,glassMat,x,1.35,-6.3);
+   box(outside,.12,2.4,.12,edgeMat,x,1.2,-6.2);
   }
-  // Side columns, ceiling beams and warm architectural lighting
-  for(const x of [-4.1,-2.05,0,2.05,4.1])box(room,.09,3.7,.12,trim,x,1.82,-3.55);
-  box(room,9,.12,.18,trim,0,3.8,-3.55);
-  const lightStrip=new THREE.Mesh(new THREE.BoxGeometry(4.6,.025,.035),new THREE.MeshBasicMaterial({color:0xffdfad}));lightStrip.position.set(0,3.52,-2.9);room.add(lightStrip);
-  // Study desks and chairs arranged like a real reading hall
-  const deskPositions=[[-2.2,1.0],[0,1.0],[2.2,1.0],[-1.1,-.85],[1.1,-.85]];
-  deskPositions.forEach(([x,z],i)=>{
-   box(room,1.55,.12,.78,deskMat,x,.82,z);
-   for(const dx of [-.64,.64])for(const dz of [-.29,.29])box(room,.055,.72,.055,trim,x+dx,.43,z+dz);
-   // chair behind each desk
-   const cx=x,cz=z+.63;
-   box(room,.62,.09,.55,chairMat,cx,.48,cz);
-   box(room,.62,.68,.09,chairMat,cx,.82,cz+.25);
-   for(const dx of [-.25,.25])for(const dz of [-.2,.2])box(room,.045,.45,.045,trim,cx+dx,.22,cz+dz);
-   // discreet cyan desk edge
-   box(room,1.48,.018,.018,glow,x,.89,z-.37);
+  // trees, planter, benches and campus lamps
+  for(const [x,z] of [[-5,1],[5,3],[-5,-10],[5,-11]] as number[][]){
+   cylinder(outside,.15,.2,1.45,wood,x,.72,z);
+   const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),leafMat);crown.position.set(x,2.05,z);crown.scale.set(.82,1.05,.78);outside.add(crown);
+   cylinder(outside,.38,.48,.34,mat(0x9a8c76),x,.18,z);
+  }
+  for(const x of [-2.4,2.4]){cylinder(outside,.045,.06,2.3,edgeMat,x,1.15,-1.5);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.14,12,8),warm);lamp.position.set(x,2.32,-1.5);outside.add(lamp);}
+  // Interior reading hall extends directly behind the entrance, so the camera travels through it.
+  const hall=new THREE.Group();scene.add(hall);
+  box(hall,12,.22,20,mat(0xc8b99e),0,-.12,-15.3);
+  box(hall,12,4.8,.22,wallMat,0,2.35,-25.2);
+  box(hall,12,4.8,.22,wallMat,-6,2.35,-15.2);box(hall,12,4.8,.22,wallMat,6,2.35,-15.2);
+  for(let x=-4.7;x<=4.8;x+=2.35){
+   box(hall,1.75,2.45,.05,glassMat,x,2.15,-25.04);
+   box(hall,.055,2.5,.08,edgeMat,x,2.15,-24.98);
+  }
+  box(hall,12,.15,.25,edgeMat,0,4.55,-15.2);
+  // shelves along back and side walls
+  for(let x=-5.1;x<=5.2;x+=1.7){
+   box(hall,1.35,2.1,.38,wood,x,1.05,-23.9);
+   for(let y=.48;y<2.05;y+=.48)box(hall,1.38,.055,.44,edgeMat,x,y,-23.66);
+   for(let b=0;b<6;b++)box(hall,.13,.3,.25,mat([0x7c9b8b,0xc9a66b,0x6f879b,0x9a7867][b%4]),x-.55+b*.22,.68+Math.floor(b/3)*.48,-23.62);
+  }
+  // rows of desks, chairs, lamps and notebooks
+  const desks:number[][]=[[-3.7,-18.1],[0,-18.1],[3.7,-18.1],[-3.7,-21.1],[0,-21.1],[3.7,-21.1]];
+  desks.forEach(([x,z],i)=>{
+   box(hall,2.1,.13,1.05,deskMat,x,.82,z);
+   for(const dx of [-.88,.88])for(const dz of [-.38,.38])box(hall,.06,.72,.06,wood,x+dx,.43,z+dz);
+   const cx=x,cz=z+.78;box(hall,.7,.1,.62,chairMat,cx,.49,cz);box(hall,.7,.72,.1,chairMat,cx,.85,cz+.28);
+   for(const dx of [-.28,.28])box(hall,.045,.45,.045,wood,cx+dx,.23,cz);
+   cylinder(hall,.035,.035,.28,edgeMat,x+.7,1.02,z-.25);
+   const shade=new THREE.Mesh(new THREE.ConeGeometry(.19,.16,16,1,true),warm);shade.position.set(x+.7,1.2,z-.25);shade.rotation.x=Math.PI;hall.add(shade);
+   box(hall,.56,.025,.38,mat(i%2?0xe7e0cf:0x9bb7b0),x-.35,.91,z-.12);
   });
-  // Stylized indoor plants at the edges, built from simple geometry
-  const plantMat=mat(0x3eaa91,.55,.05);
-  [-3.7,3.7].forEach((x,idx)=>{
-   const pot=mat(0x587183,.6,.1);const p=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,.42,16),pot);p.position.set(x,.2,-.15);room.add(p);
-   for(let j=0;j<6;j++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.13,.72,8),plantMat);leaf.position.set(x+(j%2?-.18:.18),.72+j*.045,-.15+(j-3)*.035);leaf.rotation.z=(j-2.5)*.25;leaf.rotation.x=(idx?-.2:.2);room.add(leaf);}
-  });
-  // A refined floating campus-tech halo, not a book or book-shaped object
-  const halo=new THREE.Group();scene.add(halo);
-  const ring1=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,8,160),new THREE.MeshBasicMaterial({color:0x77e4dc,transparent:true,opacity:.42}));ring1.rotation.x=.95;ring1.rotation.y=-.2;ring1.position.set(0,1.7,-1.2);halo.add(ring1);
-  const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.15,.009,8,160),new THREE.MeshBasicMaterial({color:0x8aaaff,transparent:true,opacity:.3}));ring2.rotation.x=1.12;ring2.rotation.y=.25;ring2.position.set(0,1.7,-1.15);halo.add(ring2);
-  const particles=new THREE.Group();scene.add(particles);
-  const particleMat=[0x9edcff,0x74e4d6,0xd9c18b].map(c=>new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.3,transparent:true,opacity:.75}));
-  for(let i=0;i<22;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,10,8),particleMat[i%3]);o.position.set((Math.random()-.5)*7,Math.random()*3.5,(Math.random()-.5)*5-1);o.userData={baseY:o.position.y,phase:Math.random()*6.28,speed:.2+Math.random()*.45};particles.add(o);}
-  const resize=()=>{const w=host.clientWidth||320,h=host.clientHeight||300;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};
-  const observer=new ResizeObserver(resize);observer.observe(host);resize();
-  const clock=new THREE.Clock();let raf=0,frame=0;
-  const animate=()=>{raf=requestAnimationFrame(animate);frame++;const mode=document.documentElement.dataset.animationMode||"balanced";const t=clock.getElapsedTime();const active=mode!=="lite"&&frame%2===0;const speed=mode==="full-smooth"?1:.42;
-   if(active){halo.rotation.y=Math.sin(t*.18)*.08;ring1.rotation.z=t*.045*speed;ring2.rotation.z=-t*.035*speed;particles.children.forEach(o=>{const d=o.userData;o.position.y=d.baseY+Math.sin(t*d.speed+d.phase)*.12*speed;o.rotation.y+=.002*speed;});}
-   renderer.render(scene,camera);
+  // A simple animated student silhouette, with backpack and articulated legs/arms.
+  const student=new THREE.Group();scene.add(student);
+  const skin=mat(0xb87953),shirt=mat(0x2d6674),pants=mat(0x26394d),bag=mat(0x9a6d42),shoe=mat(0x172a36);
+  const torso=box(student,.48,.72,.28,shirt,0,1.12,0);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),skin);head.position.set(0,1.67,0);student.add(head);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.225,16,8,0,Math.PI*2,0,Math.PI*.52),mat(0x30251f));hair.position.set(0,1.72,-.01);student.add(hair);
+  box(student,.34,.48,.2,bag,0,1.17,.22);
+  const limbs:THREE.Group[]=[];
+  for(const x of [-.15,.15]){
+   const leg=new THREE.Group();leg.position.set(x,.78,0);student.add(leg);box(leg,.16,.72,.17,pants,0,-.34,0);box(leg,.18,.12,.3,shoe,0,-.7,-.04);limbs.push(leg);
+  }
+  const arms:THREE.Group[]=[];
+  for(const x of [-.32,.32]){
+   const arm=new THREE.Group();arm.position.set(x,1.38,0);student.add(arm);box(arm,.13,.55,.14,shirt,0,-.25,0);cylinder(arm,.065,.065,.18,skin,0,-.58,0);arms.push(arm);
+  }
+  // Seat-side study pose props
+  const studyDesk=new THREE.Group();hall.add(studyDesk);
+  box(studyDesk,1.25,.12,.72,deskMat,0,.82,0);for(const x of [-.5,.5])box(studyDesk,.06,.72,.06,wood,x,.43,.28);
+  box(studyDesk,.55,.025,.38,mat(0xf1eadb),-.12,.91,-.04);
+  box(studyDesk,.2,.035,.13,mat(0x9cb8b0),.3,.94,-.1);
+  // Set student near the central desk when seated; animate limbs as they write.
+  const seat=new THREE.Group();hall.add(seat);seat.position.set(0,0,-18.2);
+  box(seat,.72,.1,.58,chairMat,0,.48,.65);box(seat,.72,.7,.1,chairMat,0,.83,.91);
+  const resize=()=>{const w=host.clientWidth||320,h=host.clientHeight||300;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};const observer=new ResizeObserver(resize);observer.observe(host);resize();
+  const clock=new THREE.Clock();let raf=0,frame=0;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const smooth=(a:number,b:number,x:number)=>{const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  const animate=()=>{raf=requestAnimationFrame(animate);frame++;const mode=document.documentElement.dataset.animationMode||"balanced";const lite=mode==="lite";const t=clock.getElapsedTime();const cycle=reduced?22:(lite?36:(mode==="full-smooth"?32:34));const p=(t%cycle)/cycle;const phase=p*100;
+   // Walk toward the library, enter the open doorway, sit and study, then stroll back outside.
+   let z=THREE.MathUtils.lerp(7,-18.0,smooth(0,62,phase));let seated=0;
+   if(phase>62&&phase<78){seated=smooth(62,66,phase)*(1-smooth(74,78,phase));z=-18.0;}
+   if(phase>=78)z=THREE.MathUtils.lerp(-18,7,smooth(78,100,phase));
+   student.position.set(phase<62?-.42:0,0,z);student.rotation.y=phase<62?0:(phase<78?Math.PI:Math.PI);
+   const walking=phase<62||phase>=78;student.visible=true;
+   limbs[0].rotation.x=walking?Math.sin(t*(lite?2.2:3.2))*0.55:0;limbs[1].rotation.x=-limbs[0].rotation.x;
+   arms[0].rotation.x=walking?-limbs[0].rotation.x*.65:-.55;arms[1].rotation.x=walking?limbs[0].rotation.x*.65:-.35;
+   student.position.y=walking?Math.abs(Math.sin(t*3.2))*.035:0;
+   if(seated>0){student.position.y=-.25*seated;student.rotation.y=Math.PI;arms[0].rotation.x=-.85;arms[1].rotation.x=-.8;}
+   // Camera smoothly follows along the road and into the hall; keeps the full scene visible.
+   const camZ=THREE.MathUtils.lerp(10,-16,smooth(0,68,phase));
+   camera.position.set(THREE.MathUtils.lerp(3.4,.8,smooth(0,68,phase)),THREE.MathUtils.lerp(3.4,2.6,smooth(0,68,phase)),camZ);
+   camera.lookAt(0,1.1,THREE.MathUtils.lerp(-3,-20,smooth(0,68,phase)));
+   if(phase>=78){camera.position.x=THREE.MathUtils.lerp(.8,3.4,smooth(78,100,phase));camera.position.z=THREE.MathUtils.lerp(-16,10,smooth(78,100,phase));camera.lookAt(0,1.1,THREE.MathUtils.lerp(-20,-3,smooth(78,100,phase)));}
+   outside.visible=phase<78;hall.visible=phase>30&&phase<100;
+   fill.intensity=lite?9:18;
+   if(!lite&&!reduced){student.rotation.z=Math.sin(t*1.4)*.015;renderer.render(scene,camera);}else{renderer.render(scene,camera);}
   };animate();
   return()=>{cancelAnimationFrame(raf);observer.disconnect();scene.traverse(o=>{const m=o as THREE.Mesh;if(m.geometry)m.geometry.dispose();if(m.material){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach((x:THREE.Material)=>{const mapped=x as THREE.Material&{map?:THREE.Texture};mapped.map?.dispose();x.dispose();});}});renderer.dispose();renderer.domElement.remove();};
  },[]);
