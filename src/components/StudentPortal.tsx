@@ -13,6 +13,7 @@ import {
 import { getBrowserSupabase } from "@/lib/supabase-browser";
 import AnimationSpeedMode from "@/components/AnimationSpeedMode";
 import PWAInstall from "@/components/PWAInstall";
+import StudentBookScene from "@/components/StudentBookScene";
 
 type Student = { id:string; student_id:string; full_name:string };
 type Assignment = {
@@ -110,7 +111,7 @@ export default function StudentPortal(){
     {settingNotice&&<div className="portal-message" role="status">{settingNotice}</div>}
 
     {page==="Home"&&<div className="portal-grid">
-     <section className="portal-welcome"><div className="portal-welcome-copy"><small>YOUR STUDENT SPACE</small><h2>Welcome back,</h2><h3>{name}</h3><p>Stay focused. Keep moving towards your goals.</p><span className="portal-id-chip"><IdCard size={14}/> STUDENT ID · {id}</span></div><div className="portal-3d-book"><div className="portal-book-spine"></div><div className="portal-book-cover"><BookOpen size={34}/><b>SPIDY</b><small>PHYSICAL LIBRARY</small><i>FOCUS · LEARN · GROW</i></div></div></section>
+     <section className="portal-welcome"><div className="portal-welcome-copy"><small>YOUR STUDENT SPACE</small><h2>Welcome back,</h2><h3>{name}</h3><p>Stay focused. Keep moving towards your goals.</p><span className="portal-id-chip"><IdCard size={14}/> STUDENT ID · {id}</span></div><StudentBookScene/></section>
      <section className="portal-summary-card"><div className="portal-card-title"><span className="portal-icon-square teal"><BadgeCheck size={19}/></span><span><small>MEMBERSHIP</small><b>My Membership</b></span><span className={"portal-status "+(active?.status==="active"?"good":"neutral")}>{loading?"Loading":status}</span></div><div className="portal-summary-values"><div><small>SEAT</small><b>{loading?"…":active?.library_seats?.seat_number??"Pending"}</b></div><div><small>SHIFT</small><b>{loading?"…":active?.library_shifts?.name??"Not assigned"}</b></div><div><small>EXPIRY</small><b>{loading?"…":expiry}</b></div></div><button className="portal-card-link" onClick={()=>open("My Membership")}>View membership <ChevronRight size={16}/></button></section>
      <section className="portal-summary-card"><div className="portal-card-title"><span className="portal-icon-square amber"><Wallet size={19}/></span><span><small>FEES & PAYMENTS</small><b>Payment information</b></span></div><p className="portal-card-note">Your recorded fee balance and receipts will appear here when payment records are connected.</p><button className="portal-card-link" onClick={()=>open("My Fees & Payments")}>View payments <ChevronRight size={16}/></button></section>
      <section className="portal-notice-card"><button className="portal-notice-toggle" onClick={()=>setNoticeOpen(v=>!v)} aria-expanded={noticeOpen}><span className="portal-icon-square violet"><Bell size={19}/></span><span><small>LIBRARY UPDATES</small><b>Important Notices</b></span><ChevronDown className={noticeOpen?"rotated":""} size={18}/></button>{noticeOpen&&<div className="portal-notice-empty">No published notices are available right now.</div>}</section>
