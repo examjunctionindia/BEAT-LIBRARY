@@ -1501,3 +1501,46 @@ html.anim-mode-lite .portal-book-scene{display:none!important}
  .portal-book-fallback{transform:scale(.64) rotateY(-24deg) rotateZ(-7deg)}
 }
 @media(prefers-reduced-motion:reduce){.portal-book-fallback{animation:none!important}}
+
+
+/* Screenshot fixes: keep WebGL canvas inside the hero and the settings dialog above app chrome */
+.portal-book-scene{box-sizing:border-box!important;flex-shrink:0!important;min-width:0!important;max-width:100%!important}
+.portal-book-scene canvas.portal-book-webgl{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:100%!important;
+  min-width:0!important;object-fit:contain!important;border-radius:0!important;
+  box-shadow:none!important;pointer-events:auto!important
+}
+.portal-book-scene-full .portal-book-fallback{display:none!important}
+.portal-book-scene-full{overflow:hidden!important}
+.animation-mode-backdrop{
+  z-index:2147483000!important;position:fixed!important;inset:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important
+}
+body:has(.student-portal) .animation-mode-dialog{
+  box-sizing:border-box!important;width:min(520px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  margin:auto!important;overscroll-behavior:contain!important
+}
+body:has(.student-portal) .animation-mode-dialog,
+body:has(.student-portal) .animation-mode-option,
+body:has(.student-portal) .animation-mode-options{min-width:0!important}
+body:has(.student-portal) .animation-mode-option{height:auto!important;min-height:0!important}
+.portal-alert button{
+  margin-top:10px;padding:8px 12px;border:1px solid currentColor;border-radius:8px;
+  background:transparent;color:inherit;font-weight:800;cursor:pointer
+}
+.portal-alert p{margin:5px 0 0;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .portal-book-scene{flex-basis:145px!important;width:145px!important;height:175px!important;margin-right:-8px!important}
+ .portal-book-scene canvas.portal-book-webgl{width:100%!important;height:100%!important}
+ body:has(.student-portal) .animation-mode-dialog{padding:18px 14px!important;border-radius:23px!important}
+}
+@media(max-width:420px){
+ .portal-book-scene{flex-basis:112px!important;width:112px!important;height:150px!important;margin-right:-8px!important}
+}
