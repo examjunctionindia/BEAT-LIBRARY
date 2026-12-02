@@ -306,7 +306,6 @@ export default function StudentBookScene({ name, studentId }: { name: string; st
         </div>
       )}
       {opened && <div className="portal-book-name-page" aria-live="polite"><small>YOUR LIBRARY JOURNEY</small><b>Welcome</b><strong>{name}</strong><span>Student ID · {studentId}</span><i>Every page begins with you.</i><em>Tap to close</em></div>}
-      <span className="portal-book-scene-caption">{opened ? "TAP TO CLOSE" : "TAP TO OPEN"}</span>
     </div>
   );
 }
