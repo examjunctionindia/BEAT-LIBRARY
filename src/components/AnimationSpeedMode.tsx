@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Gauge, Sparkles, Zap, X, Check, Smartphone, SlidersHorizontal } from "lucide-react";
 
 type AnimationMode = "full" | "balanced" | "lite";
@@ -33,6 +34,7 @@ function applyMode(mode: AnimationMode) {
 }
 
 export default function AnimationSpeedMode({ placement = "floating" }: { placement?: "floating" | "inline" }) {
+  const pathname = usePathname();
   const [mode, setMode] = useState<AnimationMode>("balanced");
   const [open, setOpen] = useState(false);
   const [device, setDevice] = useState<DeviceInfo | null>(null);
@@ -54,6 +56,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
   }
 
   const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (placement === "floating" && pathname?.startsWith("/student")) return null;
 
   return (
     <>
