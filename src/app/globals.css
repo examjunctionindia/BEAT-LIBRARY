@@ -588,3 +588,78 @@ body:has(.student-app) .pwa-install-button{
 .public-bottom-nav a svg{width:19px;height:19px;stroke-width:2}
 .public-bottom-nav a.active,.public-bottom-nav a:focus-visible{color:#087f83;background:#e9f7f6;outline:none}
 @media(min-width:900px){.public-bottom-nav{left:50%;right:auto;width:min(560px,calc(100% - 32px));transform:translateX(-50%);bottom:14px;border:1px solid #e8edf4;border-radius:18px;padding-bottom:7px}}
+
+
+/* Manual animation and visual-effects modes — all effects use free CSS/browser APIs */
+.animation-mode-widget{position:fixed;z-index:75;left:18px;bottom:22px;font-family:inherit}
+.animation-mode-trigger{display:flex;align-items:center;gap:10px;min-width:146px;padding:10px 13px;border:1px solid #dfe6ef;border-radius:15px;background:rgba(255,255,255,.94);color:#172640;box-shadow:0 10px 35px rgba(11,27,48,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-align:left;transition:transform .25s,box-shadow .25s,border-color .25s}
+.animation-mode-trigger:hover{transform:translateY(-3px);border-color:#a7b6f6;box-shadow:0 15px 40px rgba(11,27,48,.2)}
+.animation-mode-trigger>svg{color:#6577ed;flex-shrink:0}
+.animation-mode-trigger>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}
+.animation-mode-trigger b{font-size:11px;font-weight:800;letter-spacing:.1px}
+.animation-mode-trigger small{font-size:9px;color:#718096}
+.animation-mode-trigger-dot{width:7px;height:7px;border-radius:50%;background:#29b6a7;box-shadow:0 0 0 4px #29b6a71c}
+.animation-mode-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:rgba(7,17,35,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow-y:auto}
+.animation-mode-dialog{position:relative;width:min(480px,100%);max-height:min(92vh,850px);overflow-y:auto;padding:28px;border:1px solid rgba(255,255,255,.7);border-radius:24px;background:linear-gradient(155deg,#fff 0%,#f7f9ff 100%);color:#172640;box-shadow:0 30px 100px rgba(3,13,30,.35);animation:animationDialogIn .32s cubic-bezier(.2,.8,.2,1) both}
+.animation-mode-close{position:absolute;top:17px;right:17px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #e6eaf2;border-radius:10px;background:#fff;color:#718096}
+.animation-mode-heading-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#e9edff,#dff7f6);color:#6275ed;box-shadow:inset 0 1px 0 #fff}
+.animation-mode-eyebrow{margin:20px 0 7px;font-size:9px;font-weight:850;letter-spacing:1.6px;color:#6879e8}
+.animation-mode-dialog h2{font-size:24px;letter-spacing:-.8px;line-height:1.15;margin:0}
+.animation-mode-intro{font-size:12px;line-height:1.7;color:#77869b;margin:10px 0 17px}
+.animation-mode-device{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #e7ebf4;border-radius:13px;background:#f7f9fc;color:#6678e8}
+.animation-mode-device span{display:flex;flex-direction:column;gap:4px}
+.animation-mode-device b{font-size:10px;color:#263650}
+.animation-mode-device small{font-size:9px;color:#8a96a8}
+.animation-mode-options{display:grid;gap:9px;margin:15px 0}
+.animation-mode-option{width:100%;display:flex;align-items:flex-start;gap:11px;padding:13px 12px;border:1px solid #e6eaf2;border-radius:14px;background:#fff;color:#172640;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.animation-mode-option:hover{transform:translateY(-2px);border-color:#bdc7fb;box-shadow:0 8px 22px #4d61d50d}
+.animation-mode-option.selected{border-color:#6a7cef;background:linear-gradient(110deg,#f4f6ff,#fff);box-shadow:0 0 0 3px #697bed14}
+.animation-mode-option-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#eff2ff;color:#6275ed}
+.animation-mode-option-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.animation-mode-option-copy>b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.animation-mode-option-copy>b small{font-size:9px;font-weight:650;color:#8a96a8}
+.animation-mode-option-copy>span{font-size:10px;line-height:1.55;color:#7d8a9d}
+.animation-mode-option-copy em{align-self:flex-start;font-size:8px;font-style:normal;font-weight:800;color:#0b8d86;background:#e5f8f5;padding:5px 7px;border-radius:6px}
+.animation-mode-check{width:21px;height:21px;flex:0 0 21px;display:grid;place-items:center;border:1px solid #dfe5ef;border-radius:50%;color:white}
+.animation-mode-option.selected .animation-mode-check{border-color:#6375e9;background:#6375e9}
+.animation-mode-accessibility{padding:10px 12px;border-radius:10px;background:#fff4df;color:#916319;font-size:10px;line-height:1.6}
+.animation-mode-footnote{font-size:9px;line-height:1.6;text-align:center;color:#8a96a8;margin:13px 0}
+.animation-mode-done{width:100%;height:44px;border:0;border-radius:12px;background:linear-gradient(100deg,#596eea,#6678f1);color:#fff;font-size:12px;font-weight:800;box-shadow:0 8px 18px #5b6ff02b;transition:transform .2s,box-shadow .2s}
+.animation-mode-done:hover{transform:translateY(-2px);box-shadow:0 12px 25px #5b6ff03b}
+@keyframes animationDialogIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.animation-atmosphere{position:fixed;inset:0;z-index:48;pointer-events:none;overflow:hidden;opacity:.34;mix-blend-mode:screen}
+.animation-atmosphere i{position:absolute;display:block;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#87f4ff 30%,#8a77ff 70%,transparent 100%);box-shadow:0 0 18px 5px #8c8dff55;animation:beatParticleFloat 12s ease-in-out infinite}
+.animation-atmosphere i:nth-child(1){left:9%;top:22%;animation-delay:-2s}
+.animation-atmosphere i:nth-child(2){left:24%;top:73%;animation-delay:-7s;transform:scale(.7)}
+.animation-atmosphere i:nth-child(3){left:48%;top:16%;animation-delay:-4s;transform:scale(.6)}
+.animation-atmosphere i:nth-child(4){left:68%;top:65%;animation-delay:-9s}
+.animation-atmosphere i:nth-child(5){left:84%;top:28%;animation-delay:-5s;transform:scale(.8)}
+.animation-atmosphere i:nth-child(6){left:92%;top:82%;animation-delay:-1s;transform:scale(.5)}
+@keyframes beatParticleFloat{0%,100%{translate:0 0;opacity:.25}50%{translate:20px -38px;opacity:1}}
+/* Full Smooth: richer depth, hover response, glow and cinematic ambient surfaces */
+html.anim-mode-full .pub-hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 35%,#dce6ff 0%,transparent 36%),linear-gradient(120deg,#f4f6ff,#fff 60%,#eaf8fb)}
+html.anim-mode-full .pub-art{perspective:1000px;transform-style:preserve-3d}
+html.anim-mode-full .pub-book{transform-style:preserve-3d;animation:beatBookFloat 6s ease-in-out infinite;box-shadow:22px 28px 55px #1726402c,0 0 45px #7189ff20}
+html.anim-mode-full .pub-float{animation:beatBookFloat 7s ease-in-out -2s infinite;transform:translateZ(65px);box-shadow:0 18px 50px #17264020}
+html.anim-mode-full .pub-facility-grid article,html.anim-mode-full .pub-plans article{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+html.anim-mode-full .pub-facility-grid article:hover,html.anim-mode-full .pub-plans article:hover{transform:perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-8px);box-shadow:0 24px 55px #1726401b;border-color:#b8c5ff}
+html.anim-mode-full .pub-cta,html.anim-mode-full .pub-owner{transition:transform .25s,box-shadow .25s;box-shadow:0 9px 25px #586be72c}
+html.anim-mode-full .pub-cta:hover,html.anim-mode-full .pub-owner:hover{transform:translateY(-3px) scale(1.02)}
+html.anim-mode-full .pub-brand svg{box-shadow:0 0 0 5px #6879e811,0 8px 24px #17264026}
+html.anim-mode-full .card,html.anim-mode-full .sw-panel,html.anim-mode-full .sw-stat,html.anim-mode-full .student-welcome-card,html.anim-mode-full .student-membership-card,html.anim-mode-full .student-payment-card,html.anim-mode-full .student-notices-card{transition:transform .3s,box-shadow .3s,border-color .3s}
+html.anim-mode-full .card:hover,html.anim-mode-full .sw-panel:hover,html.anim-mode-full .sw-stat:hover{transform:translateY(-3px);box-shadow:0 18px 45px #17264015;border-color:#c3ccff}
+html.anim-mode-full .primary,html.anim-mode-full .sw-primary,html.anim-mode-full .student-app button{transition:transform .25s,box-shadow .25s,background .25s}
+html.anim-mode-full .primary:hover,html.anim-mode-full .sw-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px #5b6ff03a}
+@keyframes beatBookFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -11px;rotate:1deg}}
+/* Balanced keeps the existing refined transitions without persistent particles */
+html.anim-mode-balanced .animation-atmosphere{display:none}
+html.anim-mode-balanced .pub-facility-grid article,html.anim-mode-balanced .pub-plans article{transition:transform .22s,box-shadow .22s}
+html.anim-mode-balanced .pub-facility-grid article:hover,html.anim-mode-balanced .pub-plans article:hover{transform:translateY(-3px)}
+/* Lite removes decorative movement and costly visual filters while preserving usability */
+html.anim-mode-lite *,html.anim-mode-lite *::before,html.anim-mode-lite *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+html.anim-mode-lite .animation-atmosphere{display:none!important}
+html.anim-mode-lite .pub-nav,html.anim-mode-lite .student-header,html.anim-mode-lite .student-bottom-nav,html.anim-mode-lite .animation-mode-trigger{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.anim-mode-lite .pub-book,html.anim-mode-lite .pub-float{animation:none!important;transform:none!important}
+html.anim-mode-lite .pub-facility-grid article:hover,html.anim-mode-lite .pub-plans article:hover,html.anim-mode-lite .card:hover,html.anim-mode-lite .sw-panel:hover,html.anim-mode-lite .sw-stat:hover{transform:none!important;box-shadow:none!important}
+@media(max-width:720px){.animation-mode-widget{left:12px;bottom:calc(80px + env(safe-area-inset-bottom))}.animation-mode-trigger{min-width:132px;padding:9px 11px;border-radius:13px}.animation-mode-dialog{padding:22px 18px;border-radius:21px}.animation-mode-dialog h2{font-size:21px}.animation-mode-option{padding:11px 9px}.animation-mode-option-copy>span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.animation-atmosphere{display:none!important}.animation-mode-dialog,.animation-mode-trigger,.animation-mode-option,.animation-mode-done{animation:none!important;transition:none!important}html.anim-mode-full .pub-book,html.anim-mode-full .pub-float{animation:none!important}}
