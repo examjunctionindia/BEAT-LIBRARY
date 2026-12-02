@@ -1781,3 +1781,11 @@ body:has(.student-portal) .animation-mode-option{height:auto!important;min-heigh
 @media(hover:none){
  .pub-facility-grid article:hover,.pub-plans article:hover{transform:none}
 }
+
+/* Mobile student hero: show the designed 3D CSS book cover instead of the blank WebGL fallback */
+@media(max-width:720px){
+  .portal-book-scene-full .portal-book-fallback{display:flex!important;z-index:2!important}
+  .portal-book-scene-full canvas.portal-book-webgl{display:none!important}
+  .portal-book-fallback-cover{backface-visibility:hidden}
+  .portal-book-fallback-pages{box-shadow:2px 3px 5px #0005}
+}
