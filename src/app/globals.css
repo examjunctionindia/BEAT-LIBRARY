@@ -848,3 +848,24 @@ html.anim-mode-full .public-bottom-nav a:active{transform:scale(.94)}
 
 /* Realistic procedural 3D hardcover hero book */
 .pub-art{isolation:isolate;perspective:1100px}.pub-3d-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1}.pub-3d-scene canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 20px 25px rgba(17,34,57,.16))}.pub-book-caption{position:absolute;left:7%;bottom:7%;z-index:2;display:flex;flex-direction:column;gap:5px;padding:10px 13px;border:1px solid #ffffff9c;border-radius:10px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);box-shadow:0 10px 30px #1b2c4a12}.pub-book-caption b{font-size:9px;letter-spacing:1.1px;color:#31465e}.pub-book-caption small{font-size:8px;letter-spacing:1.3px;color:#6879e8}@media(max-width:720px){.pub-art{height:290px;min-width:0}.pub-3d-scene canvas{filter:drop-shadow(0 10px 15px rgba(17,34,57,.12))}.pub-book-caption{left:2%;bottom:2%;padding:8px 10px}}
+
+/* Student header controls: compact inline shortcuts beside notifications */
+body:has(.student-app) .animation-mode-widget:not(.animation-mode-inline),
+body:has(.student-app) .pwa-install-button:not(.pwa-install-inline){display:none!important}
+.portal-header-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.animation-mode-widget.animation-mode-inline{position:static;left:auto;right:auto;bottom:auto;z-index:auto;display:block;flex:0 0 auto}
+.animation-mode-inline .animation-mode-trigger{width:40px;min-width:40px;height:40px;padding:0;justify-content:center;gap:0;border:1px solid var(--pline);border-radius:12px;background:var(--psurface);color:var(--ptext);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.animation-mode-inline .animation-mode-trigger>svg{width:18px;height:18px;color:var(--pmuted)}
+.animation-mode-inline .animation-mode-trigger>span:nth-child(2),.animation-mode-inline .animation-mode-trigger-dot{display:none}
+.pwa-install-button.pwa-install-inline{position:static;right:auto;bottom:auto;z-index:auto;width:40px;height:40px;flex:0 0 40px;justify-content:center;gap:0;padding:0;border:1px solid var(--pline);border-radius:12px;background:var(--psurface);color:var(--ptext);font-size:0;box-shadow:none}
+.pwa-install-inline svg{width:18px;height:18px;color:#25bad6}
+.portal-header-actions .portal-about-header{width:auto;min-width:48px;height:40px;padding:0 7px;gap:2px;font-size:11px;white-space:nowrap}
+@media(max-width:640px){
+ .portal-header-actions{gap:5px}
+ .portal-student-trigger{gap:8px}
+ .portal-student-avatar{flex-basis:48px;width:48px;height:48px}
+ .portal-student-trigger b{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+ .portal-student-trigger small{display:none}
+ .portal-header-actions .portal-icon-btn,.animation-mode-inline .animation-mode-trigger,.pwa-install-button.pwa-install-inline{width:35px;height:35px;min-width:35px;flex-basis:35px;border-radius:10px}
+ .portal-header-actions .portal-about-header{min-width:43px;width:auto;height:35px;padding:0 5px;font-size:10px}
+}
