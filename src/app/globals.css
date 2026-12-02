@@ -1544,3 +1544,23 @@ body:has(.student-portal) .animation-mode-option{height:auto!important;min-heigh
 @media(max-width:420px){
  .portal-book-scene{flex-basis:112px!important;width:112px!important;height:150px!important;margin-right:-8px!important}
 }
+
+/* Interactive personalized book opening / page-turn presentation */
+.portal-book-scene{cursor:pointer;touch-action:manipulation;outline:none}
+.portal-book-scene:focus-visible{outline:2px solid #7de4e5;outline-offset:5px;border-radius:12px}
+.portal-book-name-page{
+ position:absolute;z-index:8;left:50%;top:50%;width:min(184px,78%);min-height:190px;
+ transform:translate(-50%,-50%) rotate(-1deg);box-sizing:border-box;padding:22px 13px 15px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+ border:1px solid #d5c7a5;border-radius:2px;background:linear-gradient(135deg,#fffdf4,#f1e9d8);
+ color:#19384b;box-shadow:0 12px 28px #0005;text-align:center;pointer-events:none;
+}
+.portal-book-name-page small{font-size:7px;font-weight:800;letter-spacing:1.3px;color:#52777b}
+.portal-book-name-page b{font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.portal-book-name-page strong{max-width:100%;overflow-wrap:anywhere;font-size:17px;line-height:1.25;color:#0c6674}
+.portal-book-name-page span{font-size:9px;color:#53656a}
+.portal-book-name-page i{font-size:9px;color:#52777b}
+.portal-book-name-page em{margin-top:4px;font-size:8px;font-style:normal;color:#8c7857}
+.portal-book-scene-opened .portal-book-scene-caption{color:#e9be7b}
+.portal-book-scene-light .portal-book-name-page{box-shadow:0 10px 25px #0004}
+@media(max-width:420px){.portal-book-name-page{width:100px;min-height:132px;padding:10px 6px;gap:6px}.portal-book-name-page small{font-size:5px;letter-spacing:.5px}.portal-book-name-page b{font-size:12px}.portal-book-name-page strong{font-size:10px}.portal-book-name-page span,.portal-book-name-page i{font-size:6px}.portal-book-name-page em{font-size:6px}}
