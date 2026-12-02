@@ -8,7 +8,7 @@ import {
   Building2, Camera, Clock3, MapPin, Phone, Mail, MessageCircle,
   LifeBuoy, Settings, LockKeyhole, LogOut, Sun, Moon, ShieldCheck,
   FileText, CheckCircle2, CircleHelp, ReceiptText, Users, Wifi,
-  Coffee, Sparkles, ArrowUpRight, BookMarked, BadgeCheck
+  Coffee, Sparkles, ArrowUpRight, BookMarked, BadgeCheck, Info
 } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase-browser";
 import AnimationSpeedMode from "@/components/AnimationSpeedMode";
@@ -98,7 +98,7 @@ export default function StudentPortal(){
     <button className="portal-icon-btn" onClick={()=>open("Notifications")} aria-label="Notifications"><Bell size={19}/></button>
     <AnimationSpeedMode placement="inline"/>
     <PWAInstall placement="inline"/>
-    <button className="portal-icon-btn portal-about-header" onClick={()=>open("About Library")} aria-label="About library">About <ArrowUpRight size={15}/></button>
+    <button className="portal-icon-btn portal-about-header" onClick={()=>open("About Library")} aria-label="About library"><Info size={19}/></button>
    </div>
   </header>
   <div className="portal-shell">
