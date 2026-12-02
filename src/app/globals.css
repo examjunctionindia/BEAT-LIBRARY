@@ -1564,3 +1564,82 @@ body:has(.student-portal) .animation-mode-option{height:auto!important;min-heigh
 .portal-book-scene-opened .portal-book-scene-caption{color:#e9be7b}
 .portal-book-scene-light .portal-book-name-page{box-shadow:0 10px 25px #0004}
 @media(max-width:420px){.portal-book-name-page{width:100px;min-height:132px;padding:10px 6px;gap:6px}.portal-book-name-page small{font-size:5px;letter-spacing:.5px}.portal-book-name-page b{font-size:12px}.portal-book-name-page strong{font-size:10px}.portal-book-name-page span,.portal-book-name-page i{font-size:6px}.portal-book-name-page em{font-size:6px}}
+
+
+/* BEAT-LIBRARY visual direction: Modern University Campus + Premium Technology */
+.student-portal{
+  --campus-ink:#142b43;--campus-navy:#102b46;--campus-blue:#245d91;--campus-cyan:#25aebd;
+  --campus-paper:#f7f9fc;--campus-line:rgba(35,76,113,.13);
+  background:
+    linear-gradient(90deg,transparent 0 7%,rgba(37,91,130,.035) 7.05% 7.12%,transparent 7.18% 92.8%,rgba(37,91,130,.035) 92.86% 92.93%,transparent 93% 100%),
+    radial-gradient(ellipse at 80% 0%,rgba(37,174,189,.08),transparent 33%),
+    linear-gradient(180deg,#f6f8fb 0%,#eef3f8 55%,#f7f9fc 100%)!important;
+  color:var(--campus-ink)!important
+}
+.student-portal:before{
+  background:
+    linear-gradient(90deg,transparent 0 49.8%,rgba(28,83,126,.035) 49.9% 50.1%,transparent 50.2%),
+    radial-gradient(ellipse at 50% -12%,rgba(48,111,161,.10),transparent 48%),
+    radial-gradient(ellipse at 100% 62%,rgba(37,174,189,.065),transparent 35%)!important
+}
+.student-portal .portal-topline{
+  background:#102b46!important;color:#cbd9e8!important;border-bottom:1px solid rgba(37,174,189,.24)!important;
+  letter-spacing:1.65px!important;font-size:9px!important
+}
+.student-portal .portal-header{
+  background:rgba(250,252,255,.92)!important;border-bottom:1px solid var(--campus-line)!important;
+  box-shadow:0 5px 24px rgba(16,43,70,.035)!important
+}
+.student-portal .portal-brand b,.student-portal .portal-heading-row h1{color:#142f4b!important}
+.student-portal .portal-heading-row h1{font-weight:800!important;letter-spacing:-.8px!important}
+.student-portal .portal-heading-row>div>small{color:#52718e!important;letter-spacing:1.55px!important}
+.student-portal .portal-welcome{
+  border:1px solid rgba(112,172,194,.38)!important;border-radius:22px!important;
+  background:
+    linear-gradient(90deg,transparent 0 63%,rgba(219,242,247,.06) 63.1% 63.3%,transparent 63.4%),
+    repeating-linear-gradient(90deg,transparent 0 35px,rgba(255,255,255,.025) 35px 36px),
+    radial-gradient(ellipse at 82% 26%,rgba(50,177,194,.17),transparent 31%),
+    linear-gradient(120deg,#102b46 0%,#183d5b 58%,#1a405b 100%)!important;
+  box-shadow:0 20px 48px rgba(16,43,70,.13),inset 0 1px rgba(255,255,255,.11)!important
+}
+.student-portal .portal-welcome:before{
+  content:"";position:absolute;right:4%;top:12%;width:34%;height:82%;pointer-events:none;opacity:.26;
+  background:linear-gradient(90deg,transparent 0 8%,#9ec9d7 8.3% 8.8%,transparent 9.1% 22%,#9ec9d7 22.3% 22.8%,transparent 23.1% 37%,#9ec9d7 37.3% 37.8%,transparent 38.1% 52%,#9ec9d7 52.3% 52.8%,transparent 53.1% 67%,#9ec9d7 67.3% 67.8%,transparent 68.1% 82%,#9ec9d7 82.3% 82.8%,transparent 83.1%),
+  linear-gradient(180deg,transparent 0 10%,rgba(158,201,215,.18) 10.3% 11%,transparent 11.3% 31%,rgba(158,201,215,.18) 31.3% 32%,transparent 32.3% 52%,rgba(158,201,215,.18) 52.3% 53%,transparent 53.3% 73%,rgba(158,201,215,.18) 73.3% 74%,transparent 74.3%);
+  border-top:1px solid rgba(190,225,235,.45);border-bottom:1px solid rgba(190,225,235,.25)
+}
+.student-portal .portal-welcome-copy small{color:#9ed8e1!important;letter-spacing:1.8px!important}
+.student-portal .portal-welcome-copy h2,.student-portal .portal-welcome-copy h3{color:#f4f8fc!important}
+.student-portal .portal-welcome-copy p{color:#c5d5e2!important}
+.student-portal .portal-id-chip{border:1px solid rgba(143,208,219,.30)!important;background:rgba(8,27,46,.28)!important;color:#d9eef2!important}
+.student-portal .portal-summary-card,.student-portal .portal-feature-card,.student-portal .portal-card{
+  border-color:rgba(35,76,113,.12)!important;border-radius:17px!important;
+  box-shadow:0 9px 28px rgba(16,43,70,.055)!important;background:rgba(255,255,255,.88)!important
+}
+.student-portal .portal-summary-card:hover,.student-portal .portal-feature-card:hover{
+  border-color:rgba(37,174,189,.36)!important;box-shadow:0 14px 34px rgba(16,43,70,.09)!important
+}
+.student-portal .portal-icon-square{border-radius:10px!important}
+.student-portal .portal-bottom-nav{
+  background:rgba(250,252,255,.96)!important;border-top:1px solid rgba(35,76,113,.12)!important;
+  box-shadow:0 -8px 28px rgba(16,43,70,.045)!important
+}
+.student-portal .portal-bottom-nav button.active{background:#e4f3f6!important;color:#176f86!important}
+.student-portal .portal-icon-btn{border-color:rgba(35,76,113,.12)!important;color:#365a78!important}
+.student-portal .portal-alert,.student-portal .portal-message{border-radius:13px!important;border-color:rgba(37,174,189,.22)!important}
+.portal-dark.student-portal{
+  --campus-ink:#e4edf6;--campus-line:rgba(145,180,210,.13);
+  background:linear-gradient(180deg,#0b1b2b 0%,#102337 52%,#0b1a2a 100%)!important;color:#e4edf6!important
+}
+.portal-dark.student-portal .portal-brand b,.portal-dark.student-portal .portal-heading-row h1{color:#e8f1f8!important}
+.portal-dark.student-portal .portal-header,.portal-dark.student-portal .portal-bottom-nav{background:rgba(12,29,46,.94)!important;border-color:rgba(145,180,210,.13)!important}
+.portal-dark.student-portal .portal-summary-card,.portal-dark.student-portal .portal-feature-card,.portal-dark.student-portal .portal-card{background:rgba(18,42,64,.88)!important;border-color:rgba(145,180,210,.13)!important}
+.portal-dark.student-portal .portal-bottom-nav button.active{background:rgba(37,174,189,.16)!important;color:#8de0e8!important}
+@media(max-width:720px){
+ .student-portal .portal-welcome{border-radius:18px!important}
+ .student-portal .portal-welcome:before{right:1%;width:38%;opacity:.18}
+ .student-portal .portal-heading-row>div>small{font-size:8px!important;letter-spacing:1.1px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .student-portal .portal-summary-card,.student-portal .portal-feature-card,.student-portal .portal-icon-btn{transition:none!important}
+}
