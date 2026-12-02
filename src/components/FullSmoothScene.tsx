@@ -85,7 +85,7 @@ export default function FullSmoothScene(){
   let realisticRoot:THREE.Group|null=null;let mixer:THREE.AnimationMixer|null=null;
   let clipActions:{walk?:THREE.AnimationAction;sit?:THREE.AnimationAction;study?:THREE.AnimationAction;idle?:THREE.AnimationAction}={};
   const modelLoader=new GLTFLoader();
-  modelLoader.load("/models/library-student.glb",(gltf)=>{
+  modelLoader.load("https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb",(gltf)=>{
    realisticRoot=new THREE.Group();realisticRoot.add(gltf.scene);
    const bounds=new THREE.Box3().setFromObject(gltf.scene);const size=bounds.getSize(new THREE.Vector3());const center=bounds.getCenter(new THREE.Vector3());
    const targetHeight=1.72;const scale=targetHeight/Math.max(size.y,.01);gltf.scene.scale.setScalar(scale);gltf.scene.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
@@ -142,5 +142,5 @@ export default function FullSmoothScene(){
   };animate();
   return()=>{cancelAnimationFrame(raf);observer.disconnect();scene.traverse(o=>{const m=o as THREE.Mesh;if(m.geometry)m.geometry.dispose();if(m.material){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach((x:THREE.Material)=>{const mapped=x as THREE.Material&{map?:THREE.Texture};mapped.map?.dispose();x.dispose();});}});renderer.dispose();renderer.domElement.remove();};
  },[]);
- return <div className="pub-3d-scene" ref={hostRef} aria-hidden="true"/>;
+ return <div className="pub-3d-scene" ref={hostRef} aria-hidden="true" title="3D character: Cesium Man by Cesium, licensed CC BY 4.0"/>;
 }
