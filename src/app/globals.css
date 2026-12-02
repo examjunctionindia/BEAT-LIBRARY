@@ -1177,3 +1177,26 @@ body:has(.student-portal) .animation-mode-close{
  body:has(.student-portal) .animation-mode-dialog h2{font-size:clamp(16px,4.2vw,20px)!important}
  body:has(.student-portal) .animation-mode-close{width:30px!important;height:30px!important}
 }
+
+
+/* Compact vertical size of mode cards as requested */
+body:has(.student-portal) .animation-mode-option{
+  padding:7px 9px!important;gap:8px!important;border-radius:17px!important
+}
+body:has(.student-portal) .animation-mode-option-icon{
+  flex:0 0 36px!important;width:36px!important;height:36px!important;border-radius:12px!important
+}
+body:has(.student-portal) .animation-mode-option-icon svg{width:23px!important;height:23px!important}
+body:has(.student-portal) .animation-mode-option-copy{gap:3px!important}
+body:has(.student-portal) .animation-mode-option-copy>b{font-size:15px!important;line-height:1.15!important}
+body:has(.student-portal) .animation-mode-option-copy>span{font-size:10.5px!important;line-height:1.25!important}
+body:has(.student-portal) .animation-mode-option-copy em{font-size:9px!important;padding:3px 7px!important;margin-top:1px!important}
+body:has(.student-portal) .animation-mode-check{flex:0 0 27px!important;width:27px!important;height:27px!important}
+@media(max-width:420px){
+ body:has(.student-portal) .animation-mode-option{padding:6px 8px!important;gap:7px!important}
+ body:has(.student-portal) .animation-mode-option-icon{flex-basis:33px!important;width:33px!important;height:33px!important}
+ body:has(.student-portal) .animation-mode-option-icon svg{width:21px!important;height:21px!important}
+ body:has(.student-portal) .animation-mode-option-copy>b{font-size:14px!important}
+ body:has(.student-portal) .animation-mode-option-copy>span{font-size:9.5px!important;line-height:1.22!important}
+ body:has(.student-portal) .animation-mode-check{flex-basis:25px!important;width:25px!important;height:25px!important}
+}
