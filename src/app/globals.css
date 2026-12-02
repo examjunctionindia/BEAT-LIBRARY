@@ -1200,3 +1200,61 @@ body:has(.student-portal) .animation-mode-check{flex:0 0 27px!important;width:27
  body:has(.student-portal) .animation-mode-option-copy>span{font-size:9.5px!important;line-height:1.22!important}
  body:has(.student-portal) .animation-mode-check{flex-basis:25px!important;width:25px!important;height:25px!important}
 }
+
+
+/* BEAT-LIBRARY distinctive UI polish across public + management screens */
+html.anim-mode-full .app{
+  background:
+    radial-gradient(ellipse at 4% 4%,rgba(101,124,255,.07),transparent 27%),
+    radial-gradient(ellipse at 95% 40%,rgba(32,185,201,.055),transparent 30%),
+    var(--bg)
+}
+html.anim-mode-full .topbar,html.anim-mode-full .header,html.anim-mode-full .workspace-topbar{
+  backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)
+}
+html.anim-mode-full .card,html.anim-mode-full .sw-panel,html.anim-mode-full .sw-stat,
+html.anim-mode-full .workspace-card,html.anim-mode-full .management-card,
+html.anim-mode-full .dashboard-card{
+  position:relative;isolation:isolate;transform-style:preserve-3d;
+  border-color:rgba(128,148,205,.26);
+  box-shadow:0 12px 34px rgba(25,43,79,.075),inset 0 1px rgba(255,255,255,.85);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s,background .32s
+}
+html.anim-mode-full .card:hover,html.anim-mode-full .sw-panel:hover,
+html.anim-mode-full .sw-stat:hover,html.anim-mode-full .workspace-card:hover,
+html.anim-mode-full .management-card:hover,html.anim-mode-full .dashboard-card:hover{
+  transform:perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+  border-color:rgba(104,130,235,.48);box-shadow:0 22px 48px rgba(29,51,97,.13)
+}
+html.anim-mode-full .app button:not(.no-motion),
+html.anim-mode-full .app a:not(.no-motion){
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease
+}
+html.anim-mode-full .app button:not(.no-motion):active{transform:scale(.97)}
+html.anim-mode-full .app input:focus,html.anim-mode-full .app select:focus,
+html.anim-mode-full .app textarea:focus{
+  outline:none;border-color:#7b8df0!important;box-shadow:0 0 0 3px rgba(105,124,238,.14),0 0 18px rgba(105,124,238,.08)
+}
+html.anim-mode-full .app table tbody tr{transition:background .2s,transform .2s}
+html.anim-mode-full .app table tbody tr:hover{background:rgba(102,126,235,.055)}
+html.anim-mode-full .app .brand-icon,html.anim-mode-full .app .brand-mark{
+  box-shadow:0 0 0 5px rgba(104,124,235,.12),0 10px 25px rgba(29,51,97,.2)
+}
+html.anim-mode-balanced .app .card,html.anim-mode-balanced .app .sw-panel,
+html.anim-mode-balanced .app .sw-stat,html.anim-mode-balanced .app .workspace-card,
+html.anim-mode-balanced .app .management-card,html.anim-mode-balanced .app .dashboard-card{
+  transition:transform .22s,box-shadow .22s,border-color .22s
+}
+html.anim-mode-balanced .app .card:hover,html.anim-mode-balanced .app .sw-panel:hover,
+html.anim-mode-balanced .app .sw-stat:hover,html.anim-mode-balanced .app .workspace-card:hover,
+html.anim-mode-balanced .app .management-card:hover,html.anim-mode-balanced .app .dashboard-card:hover{
+  transform:translateY(-2px);box-shadow:0 10px 26px rgba(25,43,79,.08)
+}
+@media(max-width:720px){
+ html.anim-mode-full .app .card:hover,html.anim-mode-full .app .sw-panel:hover,
+ html.anim-mode-full .app .sw-stat:hover,html.anim-mode-full .app .workspace-card:hover,
+ html.anim-mode-full .app .management-card:hover,html.anim-mode-full .app .dashboard-card:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html.anim-mode-full .app *,html.anim-mode-balanced .app *{animation:none!important;transition:none!important}
+}
