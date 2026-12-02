@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Gauge, Sparkles, Zap, X, Check, Smartphone, SlidersHorizontal } from "lucide-react";
+import { Gauge, Sparkles, Zap, X, Check, Smartphone } from "lucide-react";
 
 type AnimationMode = "full" | "balanced" | "lite";
 type DeviceInfo = { ram?: number; recommendation: AnimationMode; label: string };
@@ -62,7 +62,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
     <>
       <div className={`animation-mode-widget ${placement === "inline" ? "animation-mode-inline" : ""}`}>
         <button className="animation-mode-trigger" type="button" onClick={() => setOpen(true)} aria-label="Animation and speed settings">
-          <SlidersHorizontal size={17} />
+          <Gauge size={18} strokeWidth={2.2} />
           <span><b>Effects</b><small>{ready ? modes.find((item) => item.id === mode)?.title : "Balanced"}</small></span>
           <span className="animation-mode-trigger-dot" />
         </button>
@@ -74,7 +74,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
         <div className="animation-mode-backdrop" role="presentation" onClick={() => setOpen(false)}>
           <section className="animation-mode-dialog" role="dialog" aria-modal="true" aria-labelledby="animation-mode-title" onClick={(event) => event.stopPropagation()}>
             <div className="animation-mode-modal-top">
-              <div className="animation-mode-heading-icon"><SlidersHorizontal size={21} /></div>
+              <div className="animation-mode-heading-icon"><Sparkles size={21} strokeWidth={2.1} /></div>
               <div className="animation-mode-title-wrap">
                 <p className="animation-mode-eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
                 <h2 id="animation-mode-title">Animation &amp; Speed Mode</h2>
