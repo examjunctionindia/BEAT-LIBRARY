@@ -1403,3 +1403,43 @@ html.anim-mode-full .portal-feature-card,html.anim-mode-full .portal-detail-card
 @media(prefers-reduced-motion:reduce){
   .student-portal:before,.student-portal:after,.portal-welcome:after,.portal-3d-book{animation:none!important}
 }
+
+
+/* Free CSS 3D animation upgrade — no paid assets or extra libraries */
+.portal-3d-book{transform-style:preserve-3d!important;perspective:1000px!important;will-change:transform}
+.portal-book-cover{transform:perspective(700px) rotateY(-13deg) translateZ(8px)!important;transform-origin:left center!important;transform-style:preserve-3d!important}
+.portal-book-spine{transform:rotateY(-12deg) translateZ(-2px)!important;transform-origin:left center!important}
+html.anim-mode-full .portal-3d-book{animation:beatFreeBook3D 7s ease-in-out infinite!important}
+html.anim-mode-balanced .portal-3d-book{animation:beatFreeBookFloat 8s ease-in-out infinite!important}
+html.anim-mode-full .portal-welcome{transform-style:preserve-3d!important}
+html.anim-mode-full .portal-welcome-copy{transform:translateZ(12px)}
+html.anim-mode-full .portal-summary-card,html.anim-mode-full .portal-feature-card{
+  transform-style:preserve-3d!important;backface-visibility:hidden!important
+}
+@media(hover:hover) and (pointer:fine){
+ html.anim-mode-full .portal-summary-card:hover,html.anim-mode-full .portal-feature-card:hover{
+  transform:perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-5px)!important
+ }
+}
+html.anim-mode-full .student-portal:before{animation:beatFreeAurora 26s ease-in-out infinite alternate!important}
+html.anim-mode-balanced .student-portal:before{animation:none!important}
+@keyframes beatFreeBook3D{
+  0%,100%{transform:perspective(1000px) translateY(0) rotateX(3deg) rotateY(-16deg) rotateZ(-2deg)}
+  25%{transform:perspective(1000px) translateY(-8px) rotateX(-2deg) rotateY(5deg) rotateZ(1deg)}
+  50%{transform:perspective(1000px) translateY(-13px) rotateX(4deg) rotateY(18deg) rotateZ(2deg)}
+  75%{transform:perspective(1000px) translateY(-5px) rotateX(-3deg) rotateY(-4deg) rotateZ(-1deg)}
+}
+@keyframes beatFreeBookFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(-1deg)}}
+@keyframes beatFreeAurora{
+  0%{background-position:50% -10%,0% 55%,100% 72%}
+  100%{background-position:55% 8%,18% 48%,82% 65%}
+}
+@media(max-width:600px){
+ html.anim-mode-full .portal-3d-book{animation-duration:9s!important}
+ html.anim-mode-full .portal-book-cover{transform:perspective(600px) rotateY(-10deg) translateZ(5px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.anim-mode-full .student-portal:before,html.anim-mode-full .portal-3d-book,
+ html.anim-mode-balanced .portal-3d-book{animation:none!important}
+ .portal-book-cover{transform:none!important}
+}
