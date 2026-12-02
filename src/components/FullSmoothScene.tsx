@@ -2,62 +2,77 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-function coverTexture(){
- const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=1400;
- const c=canvas.getContext("2d")!;
- const g=c.createLinearGradient(0,0,1024,1400);g.addColorStop(0,"#13253b");g.addColorStop(.48,"#263f5b");g.addColorStop(1,"#0d1c2e");c.fillStyle=g;c.fillRect(0,0,1024,1400);
- // subtle book-cloth grain
- for(let i=0;i<18000;i++){const x=Math.random()*1024,y=Math.random()*1400;c.fillStyle=Math.random()>.5?"rgba(255,255,255,.025)":"rgba(0,0,0,.035)";c.fillRect(x,y,1+Math.random()*2,1);}
- c.strokeStyle="#c8ad75";c.lineWidth=5;c.strokeRect(48,48,928,1304);c.strokeStyle="rgba(224,199,146,.45)";c.lineWidth=2;c.strokeRect(66,66,892,1268);
- c.textAlign="center";c.fillStyle="#d9c28f";c.font="600 54px Georgia";c.fillText("SPIDY",512,210);c.font="26px Georgia";c.fillText("PHYSICAL LIBRARY",512,260);
- // embossed ornamental book emblem
- c.strokeStyle="#d7c18f";c.lineWidth=10;c.beginPath();c.moveTo(340,570);c.quadraticCurveTo(430,520,512,590);c.quadraticCurveTo(594,520,684,570);c.lineTo(684,780);c.quadraticCurveTo(594,730,512,800);c.quadraticCurveTo(430,730,340,780);c.closePath();c.stroke();
- c.beginPath();c.moveTo(512,590);c.lineTo(512,800);c.stroke();
- c.fillStyle="#f0e3c5";c.font="bold 48px Georgia";c.fillText("FOCUS",512,960);c.font="30px Georgia";c.fillText("LEARN  ·  GROW",512,1018);
- c.fillStyle="#c4b28a";c.font="22px Georgia";c.fillText("A PLACE FOR YOUR NEXT CHAPTER",512,1190);
- const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;return tex;
-}
-function pageEdgeTexture(){
- const canvas=document.createElement("canvas");canvas.width=512;canvas.height=1024;const c=canvas.getContext("2d")!;
- c.fillStyle="#f2ead8";c.fillRect(0,0,512,1024);
- for(let y=4;y<1024;y+=5){c.fillStyle="rgba(118,92,55,.13)";c.fillRect(0,y,512,1);}
- const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;return tex;
-}
+/** A small, code-built 3D study hall / campus scene. No book model or paid assets. */
 export default function FullSmoothScene(){
  const hostRef=useRef<HTMLDivElement|null>(null);
  useEffect(()=>{
   const host=hostRef.current;if(!host)return;
-  let renderer:THREE.WebGLRenderer;try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});}catch{return;}
-  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,.05,7.7);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth||320,host.clientHeight||300);renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;host.appendChild(renderer.domElement);
-  scene.add(new THREE.HemisphereLight(0xeaf2ff,0x17243a,2.0));
-  const key=new THREE.DirectionalLight(0xffe6b7,3.5);key.position.set(-3,4,6);scene.add(key);
-  const fill=new THREE.PointLight(0x6b9bff,28,15);fill.position.set(3,1,4);scene.add(fill);
-  const rim=new THREE.PointLight(0x45d8c8,18,12);rim.position.set(-3,-2,-2);scene.add(rim);
-  const book=new THREE.Group();scene.add(book);
-  const pageMat=new THREE.MeshStandardMaterial({map:pageEdgeTexture(),color:0xffffff,roughness:.92});
-  const pages=new THREE.Mesh(new THREE.BoxGeometry(2.02,2.68,.145),pageMat);pages.position.set(.015,0,0);book.add(pages);
-  const coverMat=new THREE.MeshStandardMaterial({color:0x182b43,roughness:.78,metalness:.08});
-  const front=new THREE.Mesh(new THREE.BoxGeometry(2.2,2.88,.075),coverMat);front.position.set(0,0,.115);book.add(front);
-  const back=new THREE.Mesh(new THREE.BoxGeometry(2.2,2.88,.075),coverMat);back.position.set(0,0,-.115);book.add(back);
-  const spine=new THREE.Mesh(new THREE.BoxGeometry(.13,2.88,.29),new THREE.MeshStandardMaterial({color:0x102139,roughness:.7}));spine.position.set(-1.065,0,0);book.add(spine);
-  const cover=new THREE.Mesh(new THREE.PlaneGeometry(2.12,2.78),new THREE.MeshStandardMaterial({map:coverTexture(),roughness:.82,metalness:.08}));cover.position.set(.015,0,.155);book.add(cover);
-  // Rounded-looking gold corner ornaments and fine cover border
-  const gold=new THREE.MeshBasicMaterial({color:0xcab17b,transparent:true,opacity:.78});
-  const border=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.0,-1.31,.16),new THREE.Vector3(1.0,-1.31,.16),new THREE.Vector3(1.0,1.31,.16),new THREE.Vector3(-1.0,1.31,.16)]),gold);book.add(border);
-  // Thin visible page signatures along the fore-edge
-  const pageLines=new THREE.Group();for(let i=0;i<17;i++){const line=new THREE.Mesh(new THREE.BoxGeometry(.012,2.58,.002),new THREE.MeshBasicMaterial({color:i%3===0?0xd3c3a2:0xb8aa91,transparent:true,opacity:.48}));line.position.set(1.03,-.02,-.065+i*.008);pageLines.add(line);}book.add(pageLines);
-  book.rotation.set(.06,-.32,-.04);book.scale.set(.94,.94,.94);
-  // Soft studio shadow under the book
-  const shadowCanvas=document.createElement("canvas");shadowCanvas.width=256;shadowCanvas.height=128;const ctx=shadowCanvas.getContext("2d")!;const grad=ctx.createRadialGradient(128,64,4,128,64,120);grad.addColorStop(0,"rgba(13,28,50,.32)");grad.addColorStop(1,"rgba(13,28,50,0)");ctx.fillStyle=grad;ctx.fillRect(0,0,256,128);
-  const shadowTex=new THREE.CanvasTexture(shadowCanvas);const shadow=new THREE.Mesh(new THREE.PlaneGeometry(4.3,1.8),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));shadow.position.set(0,-1.68,-.55);scene.add(shadow);
-  const floaters=new THREE.Group();scene.add(floaters);
-  const mats=[0x9eb8ff,0x72d6d0,0xd8c08b].map(color=>new THREE.MeshStandardMaterial({color,metalness:.42,roughness:.3,transparent:true,opacity:.8}));
-  for(let i=0;i<8;i++){const geo=i%2?new THREE.IcosahedronGeometry(.075+Math.random()*.06,1):new THREE.SphereGeometry(.055+Math.random()*.06,16,12);const m=new THREE.Mesh(geo,mats[i%3]);m.position.set((Math.random()-.5)*4.5,(Math.random()-.5)*3.8,(Math.random()-.5)*1.8);m.userData={phase:Math.random()*6.28,speed:.25+Math.random()*.4,y:m.position.y};floaters.add(m);}
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.009,8,140),new THREE.MeshBasicMaterial({color:0x91a9ff,transparent:true,opacity:.22}));ring.rotation.set(.85,.2,.1);ring.position.z=-.65;scene.add(ring);
-  const resize=()=>{const w=host.clientWidth||320,h=host.clientHeight||300;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};const observer=new ResizeObserver(resize);observer.observe(host);resize();
-  const clock=new THREE.Clock();let raf=0,frame=0;const animate=()=>{raf=requestAnimationFrame(animate);frame++;const mode=document.documentElement.dataset.animationMode||"balanced";if(mode==="lite"||frame%2)return;const t=clock.getElapsedTime();const speed=mode==="full-smooth"?1:.45;book.position.y=Math.sin(t*.65)*.045*speed;book.rotation.y=-.32+Math.sin(t*.3)*.09*speed;book.rotation.x=.06+Math.sin(t*.24)*.035*speed;floaters.rotation.y=t*.035*speed;floaters.children.forEach(o=>{const d=o.userData;o.position.y=d.y+Math.sin(t*d.speed+d.phase)*.13*speed;o.rotation.x+=.003*speed;o.rotation.y+=.004*speed;});ring.rotation.z=t*.055*speed;renderer.render(scene,camera);};animate();
-  return()=>{cancelAnimationFrame(raf);observer.disconnect();scene.traverse(o=>{const m=o as THREE.Mesh;if(m.geometry)m.geometry.dispose();if(m.material){const mats=Array.isArray(m.material)?m.material:[m.material];mats.forEach((x: THREE.Material)=>{const withMap=x as THREE.Material & {map?:THREE.Texture};withMap.map?.dispose();x.dispose();});}});renderer.dispose();renderer.domElement.remove();};
+  let renderer:THREE.WebGLRenderer;
+  try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});}catch{return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.setSize(host.clientWidth||320,host.clientHeight||300);
+  renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(37,1,.1,100);camera.position.set(0,2.25,8.7);camera.lookAt(0,1.15,0);
+  scene.add(new THREE.HemisphereLight(0xeaf4ff,0x18283c,2.1));
+  const key=new THREE.DirectionalLight(0xffe8c8,3.2);key.position.set(-4,6,5);scene.add(key);
+  const cyan=new THREE.PointLight(0x4de0d1,24,15);cyan.position.set(3,2.2,1.5);scene.add(cyan);
+  const blue=new THREE.PointLight(0x638cff,18,13);blue.position.set(-3,2.5,-2);scene.add(blue);
+  const room=new THREE.Group();scene.add(room);
+  const mat=(color:number,roughness=.72,metalness=.05,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity});
+  const wall=mat(0x203b53),trim=mat(0x9bb9c8,.42,.35),floorMat=mat(0x183047,.48,.2),deskMat=mat(0x34536a,.38,.25),chairMat=mat(0x10243a,.42,.18),glass=new THREE.MeshStandardMaterial({color:0x8fe8e4,roughness:.2,metalness:.25,transparent:true,opacity:.24,emissive:0x1c7e86,emissiveIntensity:.45}),glow= new THREE.MeshBasicMaterial({color:0x73e7df,transparent:true,opacity:.75});
+  const box=(g:THREE.Group,w:number,h:number,d:number,m:THREE.Material,x:number,y:number,z:number)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;};
+  // Architectural floor and back wall
+  box(room,9,.18,7,floorMat,0,-.1,-.4);
+  box(room,9,4,.18,wall,0,1.9,-3.85);
+  // Tall campus windows with mullions and luminous panes
+  for(let i=0;i<5;i++){
+   const x=-3.35+i*1.68;
+   box(room,1.38,2.35,.035,glass,x,2.15,-3.72);
+   box(room,.045,2.42,.07,trim,x,2.15,-3.67);
+   box(room,1.42,.055,.07,trim,x,2.15,-3.67);
+   box(room,1.42,.045,.07,trim,x,1.02,-3.67);
+  }
+  // Side columns, ceiling beams and warm architectural lighting
+  for(const x of [-4.1,-2.05,0,2.05,4.1])box(room,.09,3.7,.12,trim,x,1.82,-3.55);
+  box(room,9,.12,.18,trim,0,3.8,-3.55);
+  const lightStrip=new THREE.Mesh(new THREE.BoxGeometry(4.6,.025,.035),new THREE.MeshBasicMaterial({color:0xffdfad}));lightStrip.position.set(0,3.52,-2.9);room.add(lightStrip);
+  // Study desks and chairs arranged like a real reading hall
+  const deskPositions=[[-2.2,1.0],[0,1.0],[2.2,1.0],[-1.1,-.85],[1.1,-.85]];
+  deskPositions.forEach(([x,z],i)=>{
+   box(room,1.55,.12,.78,deskMat,x,.82,z);
+   for(const dx of [-.64,.64])for(const dz of [-.29,.29])box(room,.055,.72,.055,trim,x+dx,.43,z+dz);
+   // chair behind each desk
+   const cx=x,cz=z+.63;
+   box(room,.62,.09,.55,chairMat,cx,.48,cz);
+   box(room,.62,.68,.09,chairMat,cx,.82,cz+.25);
+   for(const dx of [-.25,.25])for(const dz of [-.2,.2])box(room,.045,.45,.045,trim,cx+dx,.22,cz+dz);
+   // discreet cyan desk edge
+   box(room,1.48,.018,.018,glow,x,.89,z-.37);
+  });
+  // Stylized indoor plants at the edges, built from simple geometry
+  const plantMat=mat(0x3eaa91,.55,.05);
+  [-3.7,3.7].forEach((x,idx)=>{
+   const pot=mat(0x587183,.6,.1);const p=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,.42,16),pot);p.position.set(x,.2,-.15);room.add(p);
+   for(let j=0;j<6;j++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.13,.72,8),plantMat);leaf.position.set(x+(j%2?-.18:.18),.72+j*.045,-.15+(j-3)*.035);leaf.rotation.z=(j-2.5)*.25;leaf.rotation.x=(idx?-.2:.2);room.add(leaf);}
+  });
+  // A refined floating campus-tech halo, not a book or book-shaped object
+  const halo=new THREE.Group();scene.add(halo);
+  const ring1=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,8,160),new THREE.MeshBasicMaterial({color:0x77e4dc,transparent:true,opacity:.42}));ring1.rotation.x=.95;ring1.rotation.y=-.2;ring1.position.set(0,1.7,-1.2);halo.add(ring1);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.15,.009,8,160),new THREE.MeshBasicMaterial({color:0x8aaaff,transparent:true,opacity:.3}));ring2.rotation.x=1.12;ring2.rotation.y=.25;ring2.position.set(0,1.7,-1.15);halo.add(ring2);
+  const particles=new THREE.Group();scene.add(particles);
+  const particleMat=[0x9edcff,0x74e4d6,0xd9c18b].map(c=>new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.3,transparent:true,opacity:.75}));
+  for(let i=0;i<22;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,10,8),particleMat[i%3]);o.position.set((Math.random()-.5)*7,Math.random()*3.5,(Math.random()-.5)*5-1);o.userData={baseY:o.position.y,phase:Math.random()*6.28,speed:.2+Math.random()*.45};particles.add(o);}
+  const resize=()=>{const w=host.clientWidth||320,h=host.clientHeight||300;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};
+  const observer=new ResizeObserver(resize);observer.observe(host);resize();
+  const clock=new THREE.Clock();let raf=0,frame=0;
+  const animate=()=>{raf=requestAnimationFrame(animate);frame++;const mode=document.documentElement.dataset.animationMode||"balanced";const t=clock.getElapsedTime();const active=mode!=="lite"&&frame%2===0;const speed=mode==="full-smooth"?1:.42;
+   if(active){halo.rotation.y=Math.sin(t*.18)*.08;ring1.rotation.z=t*.045*speed;ring2.rotation.z=-t*.035*speed;particles.children.forEach(o=>{const d=o.userData;o.position.y=d.baseY+Math.sin(t*d.speed+d.phase)*.12*speed;o.rotation.y+=.002*speed;});}
+   renderer.render(scene,camera);
+  };animate();
+  return()=>{cancelAnimationFrame(raf);observer.disconnect();scene.traverse(o=>{const m=o as THREE.Mesh;if(m.geometry)m.geometry.dispose();if(m.material){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach((x:THREE.Material)=>{const mapped=x as THREE.Material&{map?:THREE.Texture};mapped.map?.dispose();x.dispose();});}});renderer.dispose();renderer.domElement.remove();};
  },[]);
  return <div className="pub-3d-scene" ref={hostRef} aria-hidden="true"/>;
 }
