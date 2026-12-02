@@ -70,11 +70,15 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
       {open && (
         <div className="animation-mode-backdrop" role="presentation" onClick={() => setOpen(false)}>
           <section className="animation-mode-dialog" role="dialog" aria-modal="true" aria-labelledby="animation-mode-title" onClick={(event) => event.stopPropagation()}>
-            <button className="animation-mode-close" type="button" onClick={() => setOpen(false)} aria-label="Close settings"><X size={19} /></button>
-            <div className="animation-mode-heading-icon"><SlidersHorizontal size={22} /></div>
-            <p className="animation-mode-eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
-            <h2 id="animation-mode-title">Animation &amp; Speed Mode</h2>
-            <p className="animation-mode-intro">Choose how much motion and visual effects you want on this device.</p>
+            <div className="animation-mode-modal-top">
+              <div className="animation-mode-heading-icon"><SlidersHorizontal size={21} /></div>
+              <div className="animation-mode-title-wrap">
+                <p className="animation-mode-eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
+                <h2 id="animation-mode-title">Animation &amp; Speed Mode</h2>
+              </div>
+              <button className="animation-mode-close" type="button" onClick={() => setOpen(false)} aria-label="Close settings"><X size={19} /></button>
+            </div>
+            <p className="animation-mode-intro">Choose the motion and visual effects that feel right on this device.</p>
 
             <div className="animation-mode-device">
               <Smartphone size={17} />
@@ -84,15 +88,19 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
             <div className="animation-mode-options">
               {modes.map(({ id, title, subtitle, description, Icon }) => (
                 <button key={id} type="button" className={`animation-mode-option ${mode === id ? "selected" : ""}`} onClick={() => chooseMode(id)} aria-pressed={mode === id}>
-                  <span className="animation-mode-option-icon"><Icon size={19} /></span>
-                  <span className="animation-mode-option-copy"><b>{title}<small>{subtitle}</small></b><span>{description}</span>{device?.recommendation === id && <em>Recommended for this device</em>}</span>
-                  <span className="animation-mode-check">{mode === id && <Check size={15} />}</span>
+                  <span className="animation-mode-option-icon"><Icon size={20} /></span>
+                  <span className="animation-mode-option-copy">
+                    <b>{title}<small>{subtitle}</small></b>
+                    <span>{description}</span>
+                    {device?.recommendation === id && <em>Recommended for this device</em>}
+                  </span>
+                  <span className="animation-mode-check">{mode === id && <Check size={16} />}</span>
                 </button>
               ))}
             </div>
 
-            {reducedMotion && <p className="animation-mode-accessibility">Your device has Reduced Motion enabled. Some animated effects will stay minimized for comfort.</p>}
-            <p className="animation-mode-footnote">Your choice is saved on this device and applies instantly—no reload needed.</p>
+            {reducedMotion && <p className="animation-mode-accessibility">Reduced Motion is enabled on your device. Some effects will remain minimized.</p>}
+            <p className="animation-mode-footnote">Your choice is saved on this device and applies instantly.</p>
             <button className="animation-mode-done" type="button" onClick={() => setOpen(false)}>Done</button>
           </section>
         </div>
