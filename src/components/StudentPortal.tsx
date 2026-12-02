@@ -71,7 +71,7 @@ export default function StudentPortal(){
    const {data:rows,error:rowsError}=await supabase.from("seat_assignments").select("id, seat_id, shift_id, start_date, end_date, status, library_seats(seat_number), library_shifts(name,start_time,end_time)").eq("student_id",profile.id).order("start_date",{ascending:false});
    if(rowsError)throw rowsError;
    if(live){setStudent(profile as Student);setMobile(user.phone??"");setStudentPhoto(String(user.user_metadata?.avatar_url??user.user_metadata?.picture??""));setAssignments((rows??[]) as unknown as Assignment[]);setError("");}
-  }catch(e){if(live)setError(e instanceof Error?e.message:"Student details could not be loaded.");}
+  }catch(e){if(live){const detail=e&&typeof e==="object"&&"message" in e?String((e as {message?:unknown}).message??""):e instanceof Error?e.message:"";setError(detail||"Student details could not be loaded. Please retry or contact library staff.");}}
   finally{if(live)setLoading(false);}
  };void load();return()=>{live=false}},[]);
  useEffect(()=>{const saved=localStorage.getItem("beat-student-theme");if(saved==="Dark"||saved==="Light"||saved==="System")setTheme(saved)},[]);
@@ -107,7 +107,7 @@ export default function StudentPortal(){
    <section className="portal-content">
     <div className="portal-heading-row"><div><small>SPIDY PHYSICAL LIBRARY / STUDENT</small><h1>{page}</h1><p>Everything important for your library routine.</p></div></div>
     {loading&&<div className="portal-message"><Sparkles size={16}/> Loading your student information…</div>}
-    {error&&<div className="portal-alert" role="alert">{error}</div>}
+    {error&&<div className="portal-alert" role="alert"><div><b>Student details could not be loaded</b><p>{error}</p><button type="button" onClick={()=>window.location.reload()}>Retry</button></div></div>}
     {settingNotice&&<div className="portal-message" role="status">{settingNotice}</div>}
 
     {page==="Home"&&<div className="portal-grid">
