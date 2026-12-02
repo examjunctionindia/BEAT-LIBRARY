@@ -2,15 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Gauge, Sparkles, Zap, X, Check, Smartphone } from "lucide-react";
-
+import { Rocket, Scale, Zap, X, Check, Sparkles } from "lucide-react";
 type AnimationMode = "full" | "balanced" | "lite";
 type DeviceInfo = { ram?: number; recommendation: AnimationMode; label: string };
 
 const MODE_STORAGE_KEY = "beat-library-animation-mode";
-const modes: { id: AnimationMode; title: string; subtitle: string; description: string; Icon: typeof Sparkles }[] = [
-  { id: "full", title: "Full Smooth", subtitle: "Maximum effects", description: "3D depth, animated glow, floating atmosphere, rich transitions and interactive motion.", Icon: Sparkles },
-  { id: "balanced", title: "Balanced", subtitle: "Smooth & optimized", description: "A polished mix of motion and visual effects with lighter animation intensity.", Icon: Gauge },
+const modes: { id: AnimationMode; title: string; subtitle: string; description: string; Icon: typeof Rocket }[] = [
+  { id: "full", title: "Full Smooth", subtitle: "Maximum effects", description: "3D depth, animated glow, floating atmosphere, rich transitions and interactive motion.", Icon: Rocket },
+  { id: "balanced", title: "Balanced", subtitle: "Smooth & optimized", description: "A polished mix of motion and visual effects with lighter animation intensity.", Icon: Scale },
   { id: "lite", title: "Lite", subtitle: "Fastest experience", description: "Minimal motion and decorative effects for a lighter, faster interface.", Icon: Zap },
 ];
 
@@ -62,7 +61,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
     <>
       <div className={`animation-mode-widget ${placement === "inline" ? "animation-mode-inline" : ""}`}>
         <button className="animation-mode-trigger" type="button" onClick={() => setOpen(true)} aria-label="Animation and speed settings">
-          <Gauge size={18} strokeWidth={2.2} />
+          <Zap size={20} strokeWidth={2.4} />
           <span><b>Effects</b><small>{ready ? modes.find((item) => item.id === mode)?.title : "Balanced"}</small></span>
           <span className="animation-mode-trigger-dot" />
         </button>
@@ -74,19 +73,13 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
         <div className="animation-mode-backdrop" role="presentation" onClick={() => setOpen(false)}>
           <section className="animation-mode-dialog" role="dialog" aria-modal="true" aria-labelledby="animation-mode-title" onClick={(event) => event.stopPropagation()}>
             <div className="animation-mode-modal-top">
-              <div className="animation-mode-heading-icon"><Sparkles size={21} strokeWidth={2.1} /></div>
+              <div className="animation-mode-heading-icon"><Zap size={29} fill="currentColor" strokeWidth={1.8} /></div>
               <div className="animation-mode-title-wrap">
-                <p className="animation-mode-eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
-                <h2 id="animation-mode-title">Animation &amp; Speed Mode</h2>
+                <h2 id="animation-mode-title"><span>Animation &amp; Speed</span> Mode</h2>
               </div>
               <button className="animation-mode-close" type="button" onClick={() => setOpen(false)} aria-label="Close settings"><X size={19} /></button>
             </div>
             <p className="animation-mode-intro">Choose the motion and visual effects that feel right on this device.</p>
-
-            <div className="animation-mode-device">
-              <Smartphone size={17} />
-              <span><b>{device?.label ?? "Checking device…"}</b><small>Suggested: {modes.find((item) => item.id === (device?.recommendation ?? "balanced"))?.title}</small></span>
-            </div>
 
             <div className="animation-mode-options">
               {modes.map(({ id, title, subtitle, description, Icon }) => (
@@ -102,9 +95,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
               ))}
             </div>
 
-            {reducedMotion && <p className="animation-mode-accessibility">Reduced Motion is enabled on your device. Some effects will remain minimized.</p>}
-            <p className="animation-mode-footnote">Your choice is saved on this device and applies instantly.</p>
-            <button className="animation-mode-done" type="button" onClick={() => setOpen(false)}>Done</button>
+            {reducedMotion && <p className="animation-mode-accessibility">Reduced Motion is enabled. Some effects will remain minimized.</p>}
           </section>
         </div>
       )}
