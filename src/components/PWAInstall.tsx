@@ -7,7 +7,7 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{outcome:"accepted"|"dismissed"}>;
 };
 
-export default function PWAInstall(){
+export default function PWAInstall({placement="floating"}:{placement?:"floating"|"inline"}){
   const [promptEvent,setPromptEvent]=useState<InstallPromptEvent|null>(null);
   const [installed,setInstalled]=useState(false);
 
@@ -40,7 +40,7 @@ export default function PWAInstall(){
     if(choice.outcome==="accepted") setPromptEvent(null);
   };
 
-  return <button className="pwa-install-button" onClick={install} aria-label="Install SPIDY app">
+  return <button className={`pwa-install-button ${placement==="inline"?"pwa-install-inline":""}`} onClick={install} aria-label="Install SPIDY app">
     <Download size={18}/><span>Install App</span>
   </button>;
 }
