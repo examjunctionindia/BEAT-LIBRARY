@@ -119,7 +119,7 @@ export default function FullSmoothScene(){
    camera.position.set(THREE.MathUtils.lerp(3.4,.8,smooth(0,68,phase)),THREE.MathUtils.lerp(3.4,2.6,smooth(0,68,phase)),camZ);
    camera.lookAt(0,1.1,THREE.MathUtils.lerp(-3,-20,smooth(0,68,phase)));
    if(phase>=78){camera.position.x=THREE.MathUtils.lerp(.8,3.4,smooth(78,100,phase));camera.position.z=THREE.MathUtils.lerp(-16,10,smooth(78,100,phase));camera.lookAt(0,1.1,THREE.MathUtils.lerp(-20,-3,smooth(78,100,phase)));}
-   outside.visible=phase<78;hall.visible=phase>30&&phase<100;
+   outside.visible=true;hall.visible=true;
    fill.intensity=lite?9:18;
    if(!lite&&!reduced){student.rotation.z=Math.sin(t*1.4)*.015;renderer.render(scene,camera);}else{renderer.render(scene,camera);}
   };animate();
