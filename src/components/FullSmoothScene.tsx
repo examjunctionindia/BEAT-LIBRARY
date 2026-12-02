@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 /** Continuous, code-built campus-to-reading-hall journey. Uses free procedural geometry. */
 export default function FullSmoothScene(){
@@ -79,6 +80,22 @@ export default function FullSmoothScene(){
   });
   // A simple animated student silhouette, with backpack and articulated legs/arms.
   const student=new THREE.Group();scene.add(student);
+  // Optional realistic character asset: add a licensed rigged GLB at public/models/library-student.glb.
+  // The procedural student remains as a fallback until the asset loads successfully.
+  let realisticRoot:THREE.Group|null=null;let mixer:THREE.AnimationMixer|null=null;
+  let clipActions:{walk?:THREE.AnimationAction;sit?:THREE.AnimationAction;study?:THREE.AnimationAction;idle?:THREE.AnimationAction}={};
+  const modelLoader=new GLTFLoader();
+  modelLoader.load("/models/library-student.glb",(gltf)=>{
+   realisticRoot=new THREE.Group();realisticRoot.add(gltf.scene);
+   const bounds=new THREE.Box3().setFromObject(gltf.scene);const size=bounds.getSize(new THREE.Vector3());const center=bounds.getCenter(new THREE.Vector3());
+   const targetHeight=1.72;const scale=targetHeight/Math.max(size.y,.01);gltf.scene.scale.setScalar(scale);gltf.scene.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+   gltf.scene.traverse((o)=>{const mesh=o as THREE.Mesh;if(mesh.isMesh){mesh.castShadow=true;mesh.receiveShadow=true;}});
+   scene.add(realisticRoot);student.visible=false;mixer=new THREE.AnimationMixer(gltf.scene);
+   const find=(re:RegExp)=>gltf.animations.find(a=>re.test(a.name));
+   const walk=find(/walk|walking/i),sit=find(/sit|sitting/i),study=find(/write|study|reading|typing/i),idle=find(/idle|stand|breath/i);
+   if(walk)clipActions.walk=mixer.clipAction(walk);if(sit)clipActions.sit=mixer.clipAction(sit);if(study)clipActions.study=mixer.clipAction(study);if(idle)clipActions.idle=mixer.clipAction(idle);
+   const first=clipActions.walk||clipActions.idle||clipActions.sit||clipActions.study;if(first)first.play();
+  },undefined,(err)=>{console.info("Optional realistic student GLB not loaded; using built-in character.",err);});
   const skin=mat(0xb87953),shirt=mat(0x2d6674),pants=mat(0x26394d),bag=mat(0x9a6d42),shoe=mat(0x172a36);
   const torso=box(student,.48,.72,.28,shirt,0,1.12,0);
   const head=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),skin);head.position.set(0,1.67,0);student.add(head);
@@ -101,7 +118,7 @@ export default function FullSmoothScene(){
   const seat=new THREE.Group();hall.add(seat);seat.position.set(0,0,-18.2);
   box(seat,.72,.1,.58,chairMat,0,.48,.65);box(seat,.72,.7,.1,chairMat,0,.83,.91);
   const resize=()=>{const w=host.clientWidth||320,h=host.clientHeight||300;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};const observer=new ResizeObserver(resize);observer.observe(host);resize();
-  const clock=new THREE.Clock();let raf=0,frame=0;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clock=new THREE.Clock();let raf=0,frame=0;let activeAction:THREE.AnimationAction|null=null;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const smooth=(a:number,b:number,x:number)=>{const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
   const animate=()=>{raf=requestAnimationFrame(animate);frame++;const mode=document.documentElement.dataset.animationMode||"balanced";const lite=mode==="lite";const t=clock.getElapsedTime();const cycle=reduced?22:(lite?36:(mode==="full-smooth"?32:34));const p=(t%cycle)/cycle;const phase=p*100;
    // Walk toward the library, enter the open doorway, sit and study, then stroll back outside.
