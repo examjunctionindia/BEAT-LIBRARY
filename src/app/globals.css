@@ -988,3 +988,101 @@ body:has(.student-portal) .animation-mode-done{display:none!important}
  body:has(.student-portal) .animation-mode-option-copy>b{font-size:14px!important}
  body:has(.student-portal) .animation-mode-option-copy>span{font-size:11px!important}
 }
+
+
+/* Student animation mode — neon navy/gold reference finish */
+body:has(.student-portal) .animation-mode-inline .animation-mode-trigger{
+  border:1px solid #f4c84a!important;background:#080d1d!important;color:#fff!important;
+  box-shadow:0 0 10px #f5c54245,inset 0 0 12px #f5c54210!important;border-radius:13px!important
+}
+body:has(.student-portal) .animation-mode-inline .animation-mode-trigger>svg{color:#ffd54a!important;filter:drop-shadow(0 0 5px #ffcc3a)}
+body:has(.student-portal) .portal-header-actions .portal-icon-btn,
+body:has(.student-portal) .portal-header-actions .pwa-install-inline{
+  background:#080d1d!important;color:#f4f7ff!important;border:1px solid #3b91ff!important;
+  box-shadow:0 0 10px #258cff30,inset 0 0 10px #258cff10!important;border-radius:13px!important
+}
+body:has(.student-portal) .portal-header-actions .portal-icon-btn.portal-about-header{
+  border-color:#a64bff!important;box-shadow:0 0 10px #a64bff35,inset 0 0 10px #a64bff12!important
+}
+body:has(.student-portal) .portal-header-actions .pwa-install-inline{border-color:#258cff!important}
+body:has(.student-portal) .animation-mode-backdrop{
+  background:rgba(1,4,13,.78)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important
+}
+body:has(.student-portal) .animation-mode-dialog{
+  width:min(560px,100%)!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  padding:25px 24px!important;border:2px solid #f5c849!important;border-radius:32px!important;
+  background:radial-gradient(ellipse at 50% 0%,#142144 0%,#0b1228 48%,#070c1b 100%)!important;
+  color:#f8faff!important;box-shadow:0 0 18px #f5c8492b,0 0 65px #1c4d9d35,inset 0 0 24px #12234b55!important
+}
+body:has(.student-portal) .animation-mode-modal-top{
+  grid-template-columns:54px minmax(0,1fr) 42px!important;gap:13px!important;margin-bottom:14px!important
+}
+body:has(.student-portal) .animation-mode-heading-icon{
+  width:54px!important;height:54px!important;border-radius:18px!important;background:transparent!important;
+  color:#ffd84c!important;box-shadow:none!important;filter:drop-shadow(0 0 9px #ffca3b75)!important
+}
+body:has(.student-portal) .animation-mode-title-wrap .animation-mode-eyebrow{display:none!important}
+body:has(.student-portal) .animation-mode-dialog h2{
+  font-size:clamp(20px,5.3vw,29px)!important;line-height:1.15!important;letter-spacing:-.6px!important;color:#f5f7ff!important
+}
+body:has(.student-portal) .animation-mode-dialog h2 span{color:#ffd64a!important}
+body:has(.student-portal) .animation-mode-close{
+  width:42px!important;height:42px!important;border-radius:50%!important;background:#111b36!important;
+  border:1px solid #34466e!important;color:#e4eaff!important;box-shadow:0 0 10px #2d5aab22!important
+}
+body:has(.student-portal) .animation-mode-intro{
+  text-align:center!important;color:#aebce5!important;font-size:clamp(12px,3.3vw,16px)!important;
+  line-height:1.45!important;margin:0 0 18px!important
+}
+body:has(.student-portal) .animation-mode-options{gap:12px!important;margin:0!important}
+body:has(.student-portal) .animation-mode-option{
+  display:grid!important;grid-template-columns:58px minmax(0,1fr) 40px!important;align-items:center!important;
+  gap:13px!important;padding:17px 15px!important;border:1px solid #344e83!important;border-radius:25px!important;
+  background:linear-gradient(120deg,#101a35,#0a1227)!important;color:#f7f9ff!important;
+  box-shadow:inset 0 0 14px #17294a22!important;transition:border-color .2s,box-shadow .2s,transform .2s!important
+}
+body:has(.student-portal) .animation-mode-option:hover{transform:translateY(-1px)!important;border-color:#6287d0!important}
+body:has(.student-portal) .animation-mode-option.selected{
+  border:2px solid #ffd34a!important;background:linear-gradient(120deg,#131f3e,#0b142b)!important;
+  box-shadow:0 0 13px #ffca3b4a,inset 0 0 16px #ffca3b0c!important
+}
+body:has(.student-portal) .animation-mode-option-icon{
+  width:58px!important;height:58px!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#0e3473,#101d48)!important;border:1px solid #277ee9!important;
+  color:#e9f4ff!important;box-shadow:0 0 10px #1b79e533!important
+}
+body:has(.student-portal) .animation-mode-option:nth-child(3) .animation-mode-option-icon{
+  background:linear-gradient(145deg,#25165d,#111a4b)!important;border-color:#6650e7!important;color:#c7a4ff!important
+}
+body:has(.student-portal) .animation-mode-option-copy{gap:8px!important}
+body:has(.student-portal) .animation-mode-option-copy>b{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;
+  gap:8px!important;font-size:clamp(16px,4.4vw,23px)!important;color:#f9fbff!important
+}
+body:has(.student-portal) .animation-mode-option-copy>b small{display:none!important}
+body:has(.student-portal) .animation-mode-option-copy>span{
+  font-size:clamp(11px,3.2vw,15px)!important;line-height:1.45!important;color:#aebce6!important
+}
+body:has(.student-portal) .animation-mode-option-copy em{
+  display:inline-flex!important;align-items:center!important;gap:5px!important;padding:5px 9px!important;
+  border:1px solid #a77b20!important;border-radius:999px!important;background:#251e27!important;
+  color:#ffd34b!important;font-size:10px!important;font-weight:800!important
+}
+body:has(.student-portal) .animation-mode-option.selected .animation-mode-option-copy em:before{content:"✦";font-size:13px}
+body:has(.student-portal) .animation-mode-check{
+  width:38px!important;height:38px!important;border:2px solid #8a98bd!important;border-radius:50%!important;
+  background:transparent!important;color:#07101f!important
+}
+body:has(.student-portal) .animation-mode-option.selected .animation-mode-check{
+  border-color:#ffd34a!important;background:#ffd34a!important;box-shadow:0 0 13px #ffd34a45!important
+}
+body:has(.student-portal) .animation-mode-accessibility{background:#241d2b!important;color:#f5d78a!important}
+@media(max-width:420px){
+ body:has(.student-portal) .animation-mode-dialog{padding:19px 15px!important;border-radius:25px!important}
+ body:has(.student-portal) .animation-mode-modal-top{grid-template-columns:43px minmax(0,1fr) 34px!important;gap:9px!important}
+ body:has(.student-portal) .animation-mode-heading-icon{width:43px!important;height:43px!important}
+ body:has(.student-portal) .animation-mode-close{width:34px!important;height:34px!important}
+ body:has(.student-portal) .animation-mode-option{grid-template-columns:43px minmax(0,1fr) 30px!important;gap:9px!important;padding:13px 10px!important;border-radius:20px!important}
+ body:has(.student-portal) .animation-mode-option-icon{width:43px!important;height:43px!important;border-radius:14px!important}
+ body:has(.student-portal) .animation-mode-check{width:29px!important;height:29px!important}
+}
