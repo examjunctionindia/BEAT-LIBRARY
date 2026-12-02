@@ -294,17 +294,15 @@ export default function StudentBookScene({ name, studentId }: { name: string; st
 
   return (
     <div className={`portal-book-scene ${fullMode ? "portal-book-scene-full" : "portal-book-scene-light"} ${opened ? "portal-book-opened" : ""}`} ref={hostRef} role="button" tabIndex={0} aria-label={opened ? `Close book for ${name}` : `Open student book for ${name}`} onClick={() => setOpened(v => !v)} onKeyDown={event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();setOpened(v=>!v);} }}>
-      {!fullMode && (
-        <div className="portal-book-fallback">
-          <div className="portal-book-fallback-pages" />
-          <div className="portal-book-fallback-cover">
-            <span>THE STUDY EDITION</span>
-            <b>FOCUS<br /><em>&amp; GROW</em></b>
-            <i>✦</i>
-          </div>
-          <div className="portal-book-fallback-spine" />
+      <div className="portal-book-fallback" aria-hidden="true">
+        <div className="portal-book-fallback-pages" />
+        <div className="portal-book-fallback-cover">
+          <span>THE STUDY EDITION</span>
+          <b>FOCUS<br /><em>&amp; GROW</em></b>
+          <i>✦</i>
         </div>
-      )}
+        <div className="portal-book-fallback-spine" />
+      </div>
       {opened && <div className="portal-book-name-page" aria-live="polite"><small>YOUR LIBRARY JOURNEY</small><b>Welcome</b><strong>{name}</strong><span>Student ID · {studentId}</span><i>Every page begins with you.</i><em>Tap to close</em></div>}
     </div>
   );
