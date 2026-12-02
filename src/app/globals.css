@@ -1132,3 +1132,15 @@ body:has(.student-portal) .animation-mode-check{
  body:has(.student-portal) .animation-mode-option-copy>span{font-size:11px!important;line-height:1.35!important}
  body:has(.student-portal) .animation-mode-check{flex-basis:28px!important;width:28px!important;height:28px!important}
 }
+
+
+/* Colorful mode icons and recommended sparkle like the supplied reference */
+body:has(.student-portal) .animation-mode-option-icon svg{filter:drop-shadow(0 0 4px currentColor)!important}
+body:has(.student-portal) .animation-mode-option:nth-child(1) .animation-mode-option-icon{color:#eaf4ff!important;background:linear-gradient(145deg,#1554a6,#0c204e)!important;border-color:#258cff!important}
+body:has(.student-portal) .animation-mode-option:nth-child(1) .animation-mode-option-icon svg{color:#f4f8ff!important;filter:drop-shadow(0 0 3px #55aaff)!important}
+body:has(.student-portal) .animation-mode-option:nth-child(2) .animation-mode-option-icon{color:#f2f6ff!important;background:linear-gradient(145deg,#1554a6,#0c204e)!important;border-color:#258cff!important}
+body:has(.student-portal) .animation-mode-option:nth-child(2) .animation-mode-option-icon svg{color:#f4f8ff!important;filter:drop-shadow(0 0 3px #6aaaff)!important}
+body:has(.student-portal) .animation-mode-option:nth-child(3) .animation-mode-option-icon{color:#c9a8ff!important;background:linear-gradient(145deg,#281767,#111a4b)!important;border-color:#7658f4!important}
+body:has(.student-portal) .animation-mode-option:nth-child(3) .animation-mode-option-icon svg{color:#c9a8ff!important;filter:drop-shadow(0 0 5px #8b5cff)!important}
+body:has(.student-portal) .animation-mode-option-copy em{white-space:nowrap!important}
+body:has(.student-portal) .animation-mode-option-copy em:before{content:"✦"!important;color:#ffd34b!important;font-size:14px!important;margin-right:3px!important}
