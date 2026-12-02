@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { Rocket, Scale, Zap, X, Check, Sparkles } from "lucide-react";
 type AnimationMode = "full" | "balanced" | "lite";
@@ -69,7 +70,7 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
 
       {mode === "full" && <div className="animation-atmosphere" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>}
 
-      {open && (
+      {open && typeof document !== "undefined" && createPortal(
         <div className="animation-mode-backdrop" role="presentation" onClick={() => setOpen(false)}>
           <section className="animation-mode-dialog" role="dialog" aria-modal="true" aria-labelledby="animation-mode-title" onClick={(event) => event.stopPropagation()}>
             <div className="animation-mode-modal-top">
@@ -97,7 +98,8 @@ export default function AnimationSpeedMode({ placement = "floating" }: { placeme
 
             {reducedMotion && <p className="animation-mode-accessibility">Reduced Motion is enabled. Some effects will remain minimized.</p>}
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
