@@ -1443,3 +1443,61 @@ html.anim-mode-balanced .student-portal:before{animation:none!important}
  html.anim-mode-balanced .portal-3d-book{animation:none!important}
  .portal-book-cover{transform:none!important}
 }
+
+
+/* Student home: purposeful cinematic 3D study scene (free Three.js + procedural cover) */
+.portal-welcome{min-height:285px!important;padding:30px 34px!important;position:relative!important;isolation:isolate!important}
+.portal-welcome-copy{max-width:52%!important}
+.portal-welcome-copy h2{font-size:clamp(24px,3vw,34px)!important}
+.portal-welcome-copy h3{font-size:clamp(28px,3.5vw,40px)!important}
+.portal-book-scene{
+  position:relative!important;z-index:2!important;flex:0 0 270px!important;width:270px!important;height:250px!important;
+  display:grid!important;place-items:center!important;overflow:visible!important;isolation:isolate!important;
+  perspective:1100px!important;transform-style:preserve-3d!important
+}
+.portal-book-webgl{display:block!important;width:100%!important;height:100%!important;outline:0!important}
+.portal-book-scene:before{
+  content:"";position:absolute;z-index:-1;left:9%;right:5%;top:9%;bottom:4%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(36,194,207,.24),rgba(62,109,211,.12) 38%,transparent 72%);
+  filter:blur(10px);pointer-events:none
+}
+.portal-book-scene:after{
+  content:"";position:absolute;z-index:-1;left:20%;right:12%;bottom:7%;height:13%;
+  border-radius:50%;background:rgba(0,0,0,.32);filter:blur(16px);transform:rotate(-8deg)
+}
+.portal-book-scene-caption{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  color:rgba(167,231,235,.78);font-size:8px;font-weight:800;letter-spacing:2.1px;white-space:nowrap
+}
+.portal-book-fallback{position:absolute;width:146px;height:190px;transform:rotateY(-24deg) rotateZ(-7deg);transform-style:preserve-3d;animation:beatFallbackBook 7s ease-in-out infinite}
+.portal-book-fallback-pages{position:absolute;inset:5px 0 5px 14px;background:repeating-linear-gradient(90deg,#f1f0e9 0 3px,#d7dce0 3px 4px);border-radius:3px 7px 7px 3px;transform:translateZ(-7px)}
+.portal-book-fallback-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border:1px solid #69d7d7;border-radius:4px 9px 9px 4px;background:radial-gradient(circle at 78% 14%,rgba(92,224,223,.25),transparent 38%),linear-gradient(145deg,#176c78,#0b3b50 55%,#071c32);color:#d9f7f1;box-shadow:12px 15px 0 #173849,18px 25px 38px #0006;transform:translateZ(9px)}
+.portal-book-fallback-cover span{font-size:7px;letter-spacing:1.5px}
+.portal-book-fallback-cover b{text-align:center;font-size:27px;line-height:1.12;letter-spacing:1px}
+.portal-book-fallback-cover em{color:#8ce5e5;font-style:normal}
+.portal-book-fallback-cover i{font-style:normal;color:#e9be7b}
+.portal-book-fallback-spine{position:absolute;left:-10px;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#052434,#1b7d86);transform:rotateY(-28deg);transform-origin:right;border-radius:3px 0 0 3px}
+.portal-book-scene-light .portal-book-scene-caption{color:#2d7e89}
+@keyframes beatFallbackBook{0%,100%{transform:translateY(0) rotateY(-24deg) rotateZ(-7deg)}50%{transform:translateY(-8px) rotateY(-12deg) rotateZ(-4deg)}}
+html.anim-mode-balanced .portal-book-scene{transform:scale(.94)!important}
+html.anim-mode-lite .portal-book-scene{display:none!important}
+.portal-welcome-copy .portal-id-chip{position:relative;z-index:4}
+.portal-welcome-copy h2,.portal-welcome-copy h3,.portal-welcome-copy p{position:relative;z-index:3}
+.portal-welcome{overflow:hidden!important}
+@media(max-width:720px){
+ .portal-welcome{min-height:250px!important;padding:24px 20px!important;gap:0!important}
+ .portal-welcome-copy{max-width:58%!important}
+ .portal-book-scene{flex-basis:185px!important;width:185px!important;height:205px!important;margin-right:-22px!important}
+ .portal-book-fallback{transform:scale(.78) rotateY(-24deg) rotateZ(-7deg)}
+ .portal-welcome-copy p{max-width:210px!important}
+}
+@media(max-width:420px){
+ .portal-welcome{padding:21px 16px!important;min-height:232px!important}
+ .portal-welcome-copy{max-width:62%!important}
+ .portal-book-scene{flex-basis:130px!important;width:130px!important;height:172px!important;margin-right:-20px!important}
+ .portal-welcome-copy h2{font-size:21px!important}
+ .portal-welcome-copy h3{font-size:24px!important}
+ .portal-welcome-copy p{font-size:10px!important;max-width:150px!important}
+ .portal-book-fallback{transform:scale(.64) rotateY(-24deg) rotateZ(-7deg)}
+}
+@media(prefers-reduced-motion:reduce){.portal-book-fallback{animation:none!important}}
