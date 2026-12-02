@@ -173,8 +173,8 @@ export default function StudentBookScene({ name, studentId }: { name: string; st
       nameCtx.strokeStyle="#b99a63"; nameCtx.lineWidth=4; nameCtx.beginPath(); nameCtx.moveTo(160,620); nameCtx.lineTo(480,620); nameCtx.stroke(); nameCtx.fillStyle="#52777b"; nameCtx.font="italic 28px Arial"; nameCtx.fillText("Every page begins with you.",320,690);
     }
     const nameTexture = new THREE.CanvasTexture(nameCanvas); nameTexture.colorSpace=THREE.SRGBColorSpace;
-    const namePage = new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.96),new THREE.MeshStandardMaterial({map:nameTexture,roughness:0.92,side:THREE.DoubleSide})); namePage.position.set(0.02,0,0.075); book.add(namePage);
-    const turningPage = new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.96),new THREE.MeshStandardMaterial({color:0xf7f2e6,roughness:0.9,side:THREE.DoubleSide})); turningPage.position.set(0.74,0,0.28); pageTurnPivot.add(turningPage);
+    const namePage = new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.96),new THREE.MeshStandardMaterial({map:nameTexture,roughness:0.92,side:THREE.DoubleSide})); namePage.position.set(0.02,0,0.35); book.add(namePage);
+    const turningPage = new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.96),new THREE.MeshStandardMaterial({color:0xf7f2e6,roughness:0.9,side:THREE.DoubleSide})); turningPage.position.set(0.74,0,0.36); pageTurnPivot.add(turningPage);
 
     const framePoints = [
       new THREE.Vector3(-0.77, -1.01, 0.19),
