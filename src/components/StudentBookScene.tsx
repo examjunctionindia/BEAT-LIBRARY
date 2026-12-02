@@ -7,9 +7,10 @@ import * as THREE from "three";
  * A small, self-contained 3D book scene for the student home hero.
  * WebGL runs only in Full Smooth mode. Balanced/Lite use a CSS fallback.
  */
-export default function StudentBookScene() {
+export default function StudentBookScene({ name, studentId }: { name: string; studentId: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [fullMode, setFullMode] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   useEffect(() => {
     const syncMode = () => setFullMode(document.documentElement.dataset.animationMode === "full");
@@ -73,6 +74,8 @@ export default function StudentBookScene() {
     scene.add(warmLight);
 
     const book = new THREE.Group();
+    const coverPivot = new THREE.Group(); coverPivot.position.x = -0.82; book.add(coverPivot);
+    const pageTurnPivot = new THREE.Group(); pageTurnPivot.position.x = -0.76; book.add(pageTurnPivot);
     book.position.set(0.03, 0.02, 0);
     scene.add(book);
 
@@ -84,7 +87,7 @@ export default function StudentBookScene() {
     const coverMaterial = new THREE.MeshStandardMaterial({ color: 0x0c4352, roughness: 0.43, metalness: 0.16 });
     const frontCover = new THREE.Mesh(new THREE.BoxGeometry(1.68, 2.18, 0.075), coverMaterial);
     frontCover.position.set(0, 0, 0.145);
-    book.add(frontCover);
+    frontCover.position.x = 0.82; coverPivot.add(frontCover);
 
     const backCover = new THREE.Mesh(new THREE.BoxGeometry(1.68, 2.18, 0.075), new THREE.MeshStandardMaterial({ color: 0x082b3d, roughness: 0.62, metalness: 0.1 }));
     backCover.position.set(0, 0, -0.145);
@@ -158,7 +161,20 @@ export default function StudentBookScene() {
       new THREE.MeshStandardMaterial({ map: coverTexture, roughness: 0.52, metalness: 0.08 })
     );
     coverFace.position.set(0.015, 0, 0.186);
-    book.add(coverFace);
+    coverFace.position.x = 0.82; coverPivot.add(coverFace);
+
+    const nameCanvas = document.createElement("canvas"); nameCanvas.width = 640; nameCanvas.height = 840;
+    const nameCtx = nameCanvas.getContext("2d");
+    if (nameCtx) {
+      nameCtx.fillStyle="#f8f4e9"; nameCtx.fillRect(0,0,640,840); nameCtx.strokeStyle="#d5c7a5"; nameCtx.lineWidth=4; nameCtx.strokeRect(28,28,584,784);
+      nameCtx.fillStyle="#52777b"; nameCtx.textAlign="center"; nameCtx.font="600 30px Arial"; nameCtx.fillText("YOUR LIBRARY JOURNEY",320,150);
+      nameCtx.fillStyle="#19384b"; nameCtx.font="bold 48px Arial"; nameCtx.fillText("WELCOME",320,300); nameCtx.fillStyle="#0c6674"; nameCtx.font="bold 42px Arial"; nameCtx.fillText((name||"STUDENT").trim().slice(0,26),320,390,560);
+      nameCtx.fillStyle="#53656a"; nameCtx.font="28px Arial"; nameCtx.fillText("STUDENT ID",320,490); nameCtx.fillStyle="#19384b"; nameCtx.font="bold 32px Arial"; nameCtx.fillText((studentId||"").slice(0,24),320,545);
+      nameCtx.strokeStyle="#b99a63"; nameCtx.lineWidth=4; nameCtx.beginPath(); nameCtx.moveTo(160,620); nameCtx.lineTo(480,620); nameCtx.stroke(); nameCtx.fillStyle="#52777b"; nameCtx.font="italic 28px Arial"; nameCtx.fillText("Every page begins with you.",320,690);
+    }
+    const nameTexture = new THREE.CanvasTexture(nameCanvas); nameTexture.colorSpace=THREE.SRGBColorSpace;
+    const namePage = new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.96),new THREE.MeshStandardMaterial({map:nameTexture,roughness:0.92,side:THREE.DoubleSide})); namePage.position.set(0.02,0,0.265); book.add(namePage);
+    const turningPage = new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.96),new THREE.MeshStandardMaterial({color:0xf7f2e6,roughness:0.9,side:THREE.DoubleSide})); turningPage.position.set(0.74,0,0.28); pageTurnPivot.add(turningPage);
 
     const framePoints = [
       new THREE.Vector3(-0.77, -1.01, 0.19),
@@ -236,10 +252,13 @@ export default function StudentBookScene() {
       const time = now * 0.001;
       pointer.x += (pointer.tx - pointer.x) * 0.035;
       pointer.y += (pointer.ty - pointer.y) * 0.035;
-      book.rotation.x = Math.sin(time * 0.62) * 0.045 - pointer.y * 0.09;
-      book.rotation.y = Math.sin(time * 0.42) * 0.2 + pointer.x * 0.12 - 0.16;
-      book.rotation.z = Math.sin(time * 0.55) * 0.035;
-      book.position.y = Math.sin(time * 0.82) * 0.075;
+      const target = opened ? 1 : 0; const current = (book.userData.openProgress ?? 0) as number;
+      const next = current + (target-current)*0.055; book.userData.openProgress = Math.abs(next-target)<0.001?target:next; const progress=book.userData.openProgress as number;
+      coverPivot.rotation.y=progress*2.42; pageTurnPivot.rotation.y=Math.max(0,Math.min(1,(progress-0.28)/0.72))*2.72;
+      book.rotation.x = Math.sin(time * 0.62) * 0.025 - pointer.y * 0.07;
+      book.rotation.y = Math.sin(time * 0.42) * 0.12 + pointer.x * 0.08 - 0.12;
+      book.rotation.z = Math.sin(time * 0.55) * 0.02;
+      book.position.y = Math.sin(time * 0.82) * 0.045;
       ringA.rotation.z += 0.0019;
       ringB.rotation.y += 0.0012;
       particles.rotation.y = Math.sin(time * 0.12) * 0.08;
@@ -267,13 +286,14 @@ export default function StudentBookScene() {
         }
       });
       coverTexture.dispose();
+      nameTexture.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [fullMode]);
+  }, [fullMode, name, studentId, opened]);
 
   return (
-    <div className={`portal-book-scene ${fullMode ? "portal-book-scene-full" : "portal-book-scene-light"}`} ref={hostRef} aria-hidden="true">
+    <div className={`portal-book-scene ${fullMode ? "portal-book-scene-full" : "portal-book-scene-light"} ${opened ? "portal-book-opened" : ""}`} ref={hostRef} role="button" tabIndex={0} aria-label={opened ? `Close book for ${name}` : `Open student book for ${name}`} onClick={() => setOpened(v => !v)} onKeyDown={event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();setOpened(v=>!v);} }}>
       {!fullMode && (
         <div className="portal-book-fallback">
           <div className="portal-book-fallback-pages" />
@@ -285,7 +305,8 @@ export default function StudentBookScene() {
           <div className="portal-book-fallback-spine" />
         </div>
       )}
-      <span className="portal-book-scene-caption">FOCUS · LEARN · GROW</span>
+      {opened && <div className="portal-book-name-page" aria-live="polite"><small>YOUR LIBRARY JOURNEY</small><b>Welcome</b><strong>{name}</strong><span>Student ID · {studentId}</span><i>Every page begins with you.</i><em>Tap to close</em></div>}
+      <span className="portal-book-scene-caption">{opened ? "TAP TO CLOSE" : "TAP TO OPEN"}</span>
     </div>
   );
 }
