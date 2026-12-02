@@ -32,7 +32,7 @@ function applyMode(mode: AnimationMode) {
   root.classList.add(`anim-mode-${mode}`);
 }
 
-export default function AnimationSpeedMode() {
+export default function AnimationSpeedMode({ placement = "floating" }: { placement?: "floating" | "inline" }) {
   const [mode, setMode] = useState<AnimationMode>("balanced");
   const [open, setOpen] = useState(false);
   const [device, setDevice] = useState<DeviceInfo | null>(null);
@@ -57,7 +57,7 @@ export default function AnimationSpeedMode() {
 
   return (
     <>
-      <div className="animation-mode-widget">
+      <div className={`animation-mode-widget ${placement === "inline" ? "animation-mode-inline" : ""}`}>
         <button className="animation-mode-trigger" type="button" onClick={() => setOpen(true)} aria-label="Animation and speed settings">
           <SlidersHorizontal size={17} />
           <span><b>Effects</b><small>{ready ? modes.find((item) => item.id === mode)?.title : "Balanced"}</small></span>
