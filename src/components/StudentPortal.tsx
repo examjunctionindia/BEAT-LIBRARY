@@ -258,6 +258,60 @@ html.anim-mode-balanced .portal-feature-card:hover{transform:translateY(-2px);bo
  html.anim-mode-full .portal-welcome-copy h3{animation:none!important}
 }
 
-  `}</style>
+  `}
+/* NEXT-LEVEL ambient background: animated holographic grid, nebulae and orbiting book rings */
+html.anim-mode-full .student-portal:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12% 22%,rgba(111,127,255,.16) 0 1px,transparent 2px),
+    radial-gradient(circle at 76% 18%,rgba(63,220,230,.18) 0 1px,transparent 2px),
+    radial-gradient(circle at 48% 72%,rgba(174,121,255,.14) 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 82%,rgba(91,164,255,.14) 0 1px,transparent 2px),
+    linear-gradient(rgba(95,125,218,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(95,125,218,.055) 1px,transparent 1px),
+    radial-gradient(ellipse at 14% 36%,rgba(70,95,255,.12),transparent 34%),
+    radial-gradient(ellipse at 84% 58%,rgba(20,194,204,.10),transparent 35%);
+  background-size:190px 190px,230px 230px,270px 270px,310px 310px,46px 46px,46px 46px,100% 100%,100% 100%;
+  background-position:0 0,40px 70px,100px 20px,20px 130px,0 0,0 0,0 0,0 0;
+  opacity:.82;animation:beatHoloDrift 28s linear infinite
+}
+html.anim-mode-full .portal-3d-book:before,
+html.anim-mode-full .portal-3d-book:after{
+  content:"";position:absolute;pointer-events:none;border:1px solid rgba(87,190,255,.55);
+  border-radius:50%;left:-30%;right:-28%;top:27%;height:54%;
+  transform:rotateX(66deg) rotateZ(-24deg);
+  box-shadow:0 0 14px rgba(75,168,255,.12),inset 0 0 12px rgba(75,168,255,.08);
+  z-index:0;animation:beatBookOrbit 9s linear infinite
+}
+html.anim-mode-full .portal-3d-book:after{
+  left:-18%;right:-38%;top:18%;height:70%;
+  border-color:rgba(171,119,255,.48);transform:rotateX(68deg) rotateZ(32deg);
+  animation-duration:13s;animation-direction:reverse
+}
+html.anim-mode-full .portal-book-cover,
+html.anim-mode-full .portal-book-spine{z-index:1}
+@keyframes beatHoloDrift{
+  0%{background-position:0 0,40px 70px,100px 20px,20px 130px,0 0,0 0,0 0,0 0}
+  50%{background-position:90px -60px,-70px 150px,180px -90px,120px 40px,23px -23px,-23px 23px,0 0,0 0}
+  100%{background-position:190px -190px,270px 300px,370px -250px,330px -180px,46px -46px,-46px 46px,0 0,0 0}
+}
+@keyframes beatBookOrbit{0%{filter:hue-rotate(0deg);opacity:.62}50%{filter:hue-rotate(35deg);opacity:1}100%{filter:hue-rotate(0deg);opacity:.62}}
+html.anim-mode-balanced .student-portal:after{opacity:.25;background-size:260px 260px,280px 280px,320px 320px,340px 340px,60px 60px,60px 60px,100% 100%,100% 100%;animation:none}
+html.anim-mode-balanced .portal-3d-book:before,
+html.anim-mode-balanced .portal-3d-book:after{animation:none;opacity:.35}
+html.anim-mode-lite .student-portal:before,
+html.anim-mode-lite .student-portal:after,
+html.anim-mode-lite .portal-3d-book:before,
+html.anim-mode-lite .portal-3d-book:after{display:none!important}
+@media(max-width:600px){
+ html.anim-mode-full .student-portal:after{background-size:230px 230px,270px 270px,300px 300px,340px 340px,38px 38px,38px 38px,100% 100%,100% 100%;opacity:.55}
+ html.anim-mode-full .portal-3d-book:before,html.anim-mode-full .portal-3d-book:after{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+ html.anim-mode-full .student-portal:after,html.anim-mode-full .portal-3d-book:before,
+ html.anim-mode-full .portal-3d-book:after{animation:none!important}
+}
+
+  </style>
  </main>;
 }
